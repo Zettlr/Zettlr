@@ -188,6 +188,7 @@ import type { FSALEventPayload, FSALEventPayloadChange } from 'source/app/servic
 import { getSorter } from 'source/common/util/directory-sorter'
 import type { WritingTarget } from 'source/app/service-providers/targets'
 import { filterDescriptorChildren } from './util/filter-children'
+import { collectDirectorySubtree } from './util/collect-directory-subtree'
 import getDocumentTitle from '../util/get-document-title'
 import { DocumentType } from '@dts/common/documents'
 
@@ -725,9 +726,26 @@ function handleOperationFinish (newName: string): void {
 }
 
 /**
- * Helper function to toggle the collapsed status on a directory item with children
+ * Toggles a directory's collapsed state.
+ * Holding Alt/Option recursively toggles
+ * the entire directory subtree.
  */
-function maybeUncollapse (): void {
+function maybeUncollapse (event: MouseEvent): void {
+  if (event.altKey && props.item.type === 'directory') {
+    const subtree = collectDirectorySubtree(
+      props.item.path,
+      workspaceStore.descriptorMap.values()
+    )
+
+    const expanded = windowStateStore.uncollapsedDirectories
+
+    windowStateStore.uncollapsedDirectories = collapsed.value
+      ? [...new Set([ ...expanded, ...subtree ])]
+      : expanded.filter(path => !subtree.has(path))
+
+    return
+  }
+
   if (filteredChildren.value.length === 0) {
     return
   }
