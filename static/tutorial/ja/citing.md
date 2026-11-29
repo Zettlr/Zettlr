@@ -18,7 +18,7 @@ Zettlr で引用を始めるには、参考文献データベースを設定す�
 
 Zettlr はすぐにファイルを読み込み、引用できるようになります。次の引用符で囲まれた文章を見てみましょう。これには確かに引用が必要です。
 
-> Es findet hier also ein Widerstreit statt, Recht wider Recht, beide gleichmäßig durch das Gesetz des Warenaustauschs besiegelt. **Zwischen gleichen Rechten entscheidet die Gewalt.** Und so stellt sich in der Geschichte der kapitalistischen Produktion die Normierung des Arbeitstags als Kampf um die Schranken des Arbeitstags dar — ein Kampf zwischen dem Gesamtkapitalisten, d.h. der Klasse der Kapitalisten, und dem Gesamtarbeiter, oder der Arbeiterklasse.
+> Es findet hier also eine Antinomie statt, Recht wider Recht, beide gleichmäßig durch das Gesetz des Warenaustausches besiegelt. **Zwischen gleichen Rechten entscheidet die Gewalt**. Und so stellt sich in der Geschichte der kapitalistischen Produktion die Normierung des Arbeitstags als Kampf um die Schranken des Arbeitstags dar — ein Kampf zwischen dem Gesamtkapitalisten, d.h. der Klasse der Kapitalisten, und dem Gesamtarbeiter, oder der Arbeiterklasse.
 
 これは、カール・マルクスの『資本論』第 1 巻にある、「同等の権利の間では、暴力が決着をつける」という有名な一節です。それでは、この引用を追加してみましょう。これを行うには、引用を追加したい場所に `@` 記号を入力するだけです。引用の形式には 3 つの方法があります。
 

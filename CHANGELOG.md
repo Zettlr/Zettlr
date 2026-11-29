@@ -2,6 +2,14 @@
 
 ## GUI and Functionality
 
+- We have corrected a citation error in the "citing" section of the Zettlr
+  tutorial. The provided Marx-quote was correctly attributed to the German
+  edition of the Marx-Engels-Werke (MEW) [2017/1962], page 249, but the wording
+  was taken from a different edition of the book that used "Widerstreit" in
+  place of "Antinomie." This error has now been rectified across all tutorial
+  files. Notably, the translator of the French tutorial located the official
+  French translation of *Le Capital* and thus already used the correct French
+  translation, "une antinomie." We would like to apologize for this mishap.
 - The 32x32px and 16x16px PNG app icons were accidentally cut off. They have now
   been re-exported to avoid the cut off. This has primarily affected Linux
   distributions which have displayed one of these two sizes as application
