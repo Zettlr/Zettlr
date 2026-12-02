@@ -19,17 +19,35 @@ msgstr ""
 #: source/app/app-service-container.ts:180
 #, javascript-format
 msgid "Indexing %s…"
-msgstr ""
+msgstr "%s dizine ekleniyor…"
 
 #: source/app/app-service-container.ts:302
 #, javascript-format
 msgid "Booting %s…"
-msgstr ""
+msgstr "%s başlatılıyor…"
 
 #: source/app/service-providers/citeproc/index.ts:259
 #: source/app/service-providers/citeproc/index.ts:426
 msgid "The citation database could not be loaded"
 msgstr "Atıf veri tabanı yüklenemedi"
+
+#: source/app/service-providers/citeproc/index.ts:359
+msgid "Loading database"
+msgstr "Veritabanı yükleniyor"
+
+#: source/app/service-providers/citeproc/index.ts:360
+#, javascript-format
+msgid "Loading database %s"
+msgstr "%s veritabanı yükleniyor"
+
+#: source/app/service-providers/citeproc/index.ts:364
+msgid "Database loaded"
+msgstr "Veritabanı yüklendi"
+
+#: source/app/service-providers/citeproc/index.ts:365
+#, javascript-format
+msgid "Database %s has been loaded. It contains %s items."
+msgstr "%s veritabanı yüklendi. %s öğe içeriyor."
 
 #: source/app/service-providers/citeproc/index.ts:413
 msgid "Changes to the library file detected. Reloading …"
@@ -41,20 +59,20 @@ msgstr ""
 #. cache is cleared on startup.
 #: source/app/service-providers/fsal/index.ts:295
 msgid "Indexing files"
-msgstr ""
+msgstr "Dosyalar dizine ekleniyor"
 
 #: source/app/service-providers/fsal/index.ts:295
 msgid "Discovering paths to index…"
-msgstr ""
+msgstr "Dizine eklenecek yollar bulunuyor…"
 
 #: source/app/service-providers/fsal/index.ts:330
 #, javascript-format
 msgid "Indexing %s paths…"
-msgstr ""
+msgstr "%s yol dizine ekleniyor…"
 
 #: source/app/service-providers/fsal/index.ts:349
 msgid "Indexing complete."
-msgstr ""
+msgstr "Dizine ekleme tamamlandı."
 
 #: source/app/service-providers/tray/index.ts:166
 msgid "Show Zettlr"
@@ -587,6 +605,15 @@ msgstr "Güncellemeler kontrol edilemedi: Bağlantı zaman aşımına uğradı."
 msgid "Could not check for updates. %s: %s"
 msgstr "Güncellemeler kontrol edilemedi: %s: %s"
 
+#: source/app/service-providers/updates/index.ts:447
+#, javascript-format
+msgid "Could not check for updates: %s"
+msgstr "Güncellemeler kontrol edilemedi: %s"
+
+#: source/app/service-providers/updates/index.ts:462
+msgid "Could not check for updates: Server has sent invalid data"
+msgstr "Güncellemeler kontrol edilemedi: Sunucu geçersiz veri gönderdi"
+
 #: source/app/service-providers/updates/index.ts:425
 msgid "Could not check for updates: Server hasn't sent any data"
 msgstr "Güncellemeler kontrol edilemedi: Sunucu herhangi bir veri göndermedi"
@@ -598,23 +625,23 @@ msgstr "SHA256 checksums dosyası bu sürüm için eksik gözüküyor. "
 #: source/app/service-providers/updates/index.ts:526
 #, javascript-format
 msgid "Cannot retrieve SHA256 checksums: %s"
-msgstr ""
+msgstr "SHA256 sağlama toplamları alınamıyor: %s"
 
 #: source/app/service-providers/updates/index.ts:567
 msgid "Could not accept data for application update: Write stream is gone."
-msgstr ""
+msgstr "Uygulama güncellemesi için veri alınamadı: Yazma akışı kapanmış."
 
 #: source/app/service-providers/updates/index.ts:622
 msgid ""
 "Could not verify the integrity of the downloaded update. Please retry or "
 "update manually."
-msgstr ""
+msgstr "İndirilen güncellemenin bütünlüğü doğrulanamadı. Lütfen yeniden deneyin veya elle güncelleyin."
 
 #: source/app/service-providers/updates/index.ts:634
 msgid ""
 "The downloaded file has a different checksum than the server reported. "
 "Please retry or update manually."
-msgstr ""
+msgstr "İndirilen dosyanın sağlama toplamı, sunucunun bildirdiğinden farklı. Lütfen yeniden deneyin veya elle güncelleyin."
 
 #: source/app/service-providers/updates/index.ts:653
 #, javascript-format
@@ -708,12 +735,12 @@ msgstr "%s diskte değiştirildi"
 msgid ""
 "%s has changed on disk, but the editor contains unsaved changes. Do you want "
 "to keep the current editor contents or load the file from disk?"
-msgstr "%s diskte değiştirildi, ama düzenleyici kaydedilmemiş değişiklikler içeriyor. Şu anki düzenleyici içeriğini tutmak mı, yoksa dosyayı diksten yüklemek mi istersiniz?"
+msgstr "%s diskte değiştirildi, ama düzenleyici kaydedilmemiş değişiklikler içeriyor. Şu anki düzenleyici içeriğini tutmak mı, yoksa dosyayı diskten yüklemek mi istersiniz?"
 
 #: source/app/service-providers/documents/index.ts:1115
 msgid ""
 "Do you want to keep the current editor contents or load the file from disk?"
-msgstr "Şu anki düzenleyici içeriğini tutmak mı, yoksa dosyayı diksten yüklemek mi istersiniz?"
+msgstr "Şu anki düzenleyici içeriğini tutmak mı, yoksa dosyayı diskten yüklemek mi istersiniz?"
 
 #: source/app/service-providers/documents/index.ts:1118
 msgid "Keep editor contents"
@@ -795,7 +822,7 @@ msgstr "%s içeren referans herhangi bir eke sahip görünmüyor."
 #, javascript-format
 msgid ""
 "Could not open attachment for key %s. Check the logs for more information."
-msgstr ""
+msgstr "%s anahtarına ait ek açılamadı. Daha fazla bilgi için günlükleri kontrol edin."
 
 #: source/app/service-providers/commands/open-attachment.ts:163
 #: source/app/service-providers/commands/open-attachment.ts:167
@@ -824,7 +851,7 @@ msgstr "%s ile devam et"
 #: source/app/service-providers/commands/file-rename.ts:160
 #, javascript-format
 msgid "Update %s internal links to file %s?"
-msgstr ""
+msgstr "%s iç bağlantı güncellensin mi? (Hedef dosya: %s)"
 
 #: source/app/service-providers/commands/file-rename.ts:162
 #: source/app/service-providers/commands/rename-tag.ts:47
@@ -932,7 +959,7 @@ msgstr "%s başarılı bir şekilde içeri aktarıldı."
 #: source/app/service-providers/commands/import.ts:79
 #, javascript-format
 msgid "The following %s files could not be imported: %s"
-msgstr ""
+msgstr "Şu %s dosya içe aktarılamadı: %s"
 
 #: source/app/service-providers/commands/import.ts:86
 #: source/app/service-providers/commands/import.ts:89
@@ -973,11 +1000,11 @@ msgstr "Hatalı Biçimlendirilmiş Metin Paketi: %s"
 
 #: source/app/service-providers/commands/language-tool.ts:332
 msgid "Forbidden (are your credentials correct?)"
-msgstr ""
+msgstr "Erişim reddedildi (kimlik bilgileriniz doğru mu?)"
 
 #: source/app/service-providers/commands/language-tool.ts:334
 msgid "Document too long"
-msgstr ""
+msgstr "Belge çok uzun"
 
 #: source/app/service-providers/commands/language-tool.ts:337
 msgid "Server error"
@@ -985,11 +1012,11 @@ msgstr "Sunucu hatası"
 
 #: source/app/service-providers/commands/language-tool.ts:339
 msgid "Client error"
-msgstr ""
+msgstr "İstemci hatası"
 
 #: source/app/service-providers/commands/language-tool.ts:344
 msgid "offline"
-msgstr ""
+msgstr "çevrimdışı"
 
 #. Else standard val for new dirs.
 #: source/app/service-providers/commands/dir-new.ts:32
@@ -1006,14 +1033,14 @@ msgstr "Dizin oluşturulamadı"
 #: source/app/service-providers/commands/export.ts:67
 #, javascript-format
 msgid "Exporting file \"%s\""
-msgstr ""
+msgstr "\"%s\" dosyası dışa aktarılıyor"
 
 #: source/app/service-providers/commands/export.ts:67
 #: source/app/service-providers/commands/dir-project-export.ts:161
 #: source/app/service-providers/commands/dir-project-export.ts:200
 #, javascript-format
 msgid "Exporting using custom command %s"
-msgstr ""
+msgstr "%s özel komutuyla dışa aktarılıyor"
 
 #: source/app/service-providers/commands/export.ts:75
 #: source/app/service-providers/commands/export.ts:206
@@ -1027,36 +1054,36 @@ msgstr "Dışa aktarmada hata oluştu: %s"
 
 #: source/app/service-providers/commands/export.ts:81
 msgid "Exported file successfully."
-msgstr ""
+msgstr "Dosya başarıyla dışa aktarıldı."
 
 #: source/app/service-providers/commands/export.ts:149
 msgid "Choose export destination"
-msgstr ""
+msgstr "Dışa aktarma konumunu seçin"
 
 #: source/app/service-providers/commands/export.ts:173
 #, javascript-format
 msgid "Exporting file %s"
-msgstr ""
+msgstr "%s dosyası dışa aktarılıyor"
 
 #: source/app/service-providers/commands/export.ts:173
 #, javascript-format
 msgid "Exporting using profile %s"
-msgstr ""
+msgstr "%s profili ile dışa aktarılıyor"
 
 #: source/app/service-providers/commands/export.ts:182
 #, javascript-format
 msgid "Exported to %s"
-msgstr ""
+msgstr "%s konumuna dışa aktarıldı"
 
 #: source/app/service-providers/commands/export.ts:184
 #, javascript-format
 msgid "File %s has been exported"
-msgstr ""
+msgstr "%s dosyası dışa aktarıldı"
 
 #: source/app/service-providers/commands/export.ts:185
 #, javascript-format
 msgid "File has been exported to %s"
-msgstr ""
+msgstr "Dosya %s konumuna dışa aktarıldı"
 
 #: source/app/service-providers/commands/export.ts:207
 #, javascript-format
@@ -1065,7 +1092,7 @@ msgstr "Dışa aktarmada hata oluştu: %s"
 
 #: source/app/service-providers/commands/export.ts:215
 msgid "Export error"
-msgstr ""
+msgstr "Dışa aktarma hatası"
 
 #: source/app/service-providers/commands/dir-project-export.ts:87
 msgid "Cannot export project"
@@ -1075,23 +1102,23 @@ msgstr "Proje dışa aktarılamıyor"
 msgid ""
 "There are no files selected for export. Please select files to be included "
 "in the project settings."
-msgstr ""
+msgstr "Dışa aktarılacak dosya seçilmedi. Lütfen proje ayarlarından dahil edilecek dosyaları seçin."
 
 #: source/app/service-providers/commands/dir-project-export.ts:93
 msgid "Project File Mismatch"
-msgstr ""
+msgstr "Proje Dosyası Uyuşmazlığı"
 
 #: source/app/service-providers/commands/dir-project-export.ts:94
 msgid ""
 "One or more files specified in the project settings have not been found. "
 "They may have moved or been deleted. Please verify that all files that you "
 "would like to export are included."
-msgstr ""
+msgstr "Proje ayarlarında belirtilen bir veya daha fazla dosya bulunamadı. Taşınmış veya silinmiş olabilirler. Lütfen dışa aktarmak istediğiniz tüm dosyaların dahil edildiğinden emin olun."
 
 #: source/app/service-providers/commands/dir-project-export.ts:135
 #, javascript-format
 msgid "Project \"%s\" successfully exported. Click to show."
-msgstr ""
+msgstr "\"%s\" projesi başarıyla dışa aktarıldı. Göstermek için tıklayın."
 
 #: source/app/service-providers/commands/dir-project-export.ts:136
 msgid "Project Export"
@@ -1101,19 +1128,19 @@ msgstr "Proje Dışa Aktarımı"
 #: source/app/service-providers/commands/dir-project-export.ts:199
 #, javascript-format
 msgid "Exporting project \"%s\""
-msgstr ""
+msgstr "\"%s\" projesi dışa aktarılıyor"
 
 #: source/app/service-providers/commands/dir-project-export.ts:168
 #, javascript-format
 msgid "Project export failed: %s"
-msgstr ""
+msgstr "Proje dışa aktarılamadı: %s"
 
 #: source/app/service-providers/commands/dir-project-export.ts:178
 #: source/app/service-providers/commands/dir-project-export.ts:248
 #: source/app/service-providers/commands/dir-project-export.ts:271
 #, javascript-format
 msgid "Could not export project \"%s\"."
-msgstr ""
+msgstr "\"%s\" projesi dışa aktarılamadı."
 
 #: source/app/service-providers/commands/dir-project-export.ts:179
 #, javascript-format
@@ -1135,7 +1162,7 @@ msgstr "%s profili ile dışa aktarma başarısız: %s"
 #: source/app/service-providers/commands/dir-project-export.ts:256
 #, javascript-format
 msgid "Project \"%s\" has been exported."
-msgstr "\"%s\ projesi dışa aktarıldı."
+msgstr "\"%s\" projesi dışa aktarıldı."
 
 #: source/app/service-providers/commands/dir-project-export.ts:257
 #, javascript-format
@@ -1145,7 +1172,7 @@ msgstr "Proje %s konumuna dışa aktarıldı."
 #: source/app/service-providers/commands/rename-tag.ts:45
 #, javascript-format
 msgid "Replace tag \"%s\" with \"%s\" across %s files?"
-msgstr ""
+msgstr "\"%s\" etiketi \"%s\" ile değiştirilsin mi? (%s dosyada)"
 
 #: source/app/service-providers/commands/dir-rename.ts:73
 msgid "Could not rename file"
@@ -1233,7 +1260,7 @@ msgstr "Ham"
 #: source/common/modules/markdown-editor/renderers/index.ts:139
 #, javascript-format
 msgid "Rendering: %s"
-msgstr ""
+msgstr "Oluşturuluyor: %s"
 
 #: source/common/modules/markdown-editor/renderers/index.ts:142
 msgid "Enable or disable the preview mode for Markdown files by clicking"
@@ -1268,7 +1295,7 @@ msgstr "Okunabilirlik modu (%s)"
 
 #: source/common/modules/markdown-editor/statusbar/diagnostics.ts:46
 msgid "Toggle diagnostics panel"
-msgstr ""
+msgstr "Tanılama panelini aç/kapat"
 
 #: source/common/modules/markdown-editor/statusbar/language-tool.ts:144
 msgid "Detect automatically"
@@ -1369,6 +1396,10 @@ msgstr "Kalın"
 msgid "Italic"
 msgstr "Eğik"
 
+#: source/common/modules/markdown-editor/context-menu/insert-items.ts:22
+msgid "Insert"
+msgstr "Ekle"
+
 #: source/common/modules/markdown-editor/context-menu/default-menu.ts:204
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:40
 #: source/tmp/win-main/App.vue.ts:402
@@ -1390,7 +1421,7 @@ msgstr "Görev listesi ekle"
 
 #: source/common/modules/markdown-editor/context-menu/default-menu.ts:226
 msgid "Insert blockquote"
-msgstr ""
+msgstr "Alıntı bloğu ekle"
 
 #: source/common/modules/markdown-editor/context-menu/default-menu.ts:231
 #: source/tmp/win-main/App.vue.ts:423
@@ -1399,76 +1430,76 @@ msgstr "Tablo ekle"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:45
 msgid "Transform"
-msgstr ""
+msgstr "Dönüştür"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:50
 msgid "Zap gremlins"
-msgstr ""
+msgstr "Görünmez karakterleri temizle"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:56
 #: source/win-preferences/schema/shortcuts.ts:172
 msgid "Strip duplicate spaces"
-msgstr ""
+msgstr "Fazla boşlukları kaldır"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:62
 #: source/win-preferences/schema/shortcuts.ts:179
 msgid "Italics to quotes"
-msgstr ""
+msgstr "İtalikleri tırnağa çevir"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:68
 #: source/win-preferences/schema/shortcuts.ts:186
 msgid "Quotes to italics"
-msgstr ""
+msgstr "Tırnakları italiğe çevir"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:74
 #: source/win-preferences/schema/shortcuts.ts:193
 msgid "Remove excess line breaks"
-msgstr ""
+msgstr "Fazla satır sonlarını kaldır"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:83
 #: source/win-preferences/schema/shortcuts.ts:200
 msgid "Straighten quotes"
-msgstr ""
+msgstr "Tırnakları düzleştir"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:89
 #: source/win-preferences/schema/shortcuts.ts:207
 msgid "Convert quotes to Magic Quotes"
-msgstr ""
+msgstr "Tırnakları Akıllı Tırnaklara dönüştür"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:95
 #: source/win-preferences/schema/shortcuts.ts:214
 msgid "Ensure double quotes"
-msgstr ""
+msgstr "Çift tırnak kullan"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:101
 #: source/win-preferences/schema/shortcuts.ts:221
 msgid "Double quotes to single"
-msgstr ""
+msgstr "Çift tırnakları tek tırnağa çevir"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:107
 #: source/win-preferences/schema/shortcuts.ts:228
 msgid "Single quotes to double"
-msgstr ""
+msgstr "Tek tırnakları çift tırnağa çevir"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:116
 #: source/win-preferences/schema/shortcuts.ts:235
 msgid "Emdash — Add spaces around"
-msgstr ""
+msgstr "Uzun tire — Etrafına boşluk ekle"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:122
 #: source/win-preferences/schema/shortcuts.ts:242
 msgid "Emdash — Remove spaces around"
-msgstr ""
+msgstr "Uzun tire — Etrafındaki boşlukları kaldır"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:131
 #: source/win-preferences/schema/shortcuts.ts:249
 msgid "To sentence case"
-msgstr ""
+msgstr "Cümle düzenine çevir"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:137
 #: source/win-preferences/schema/shortcuts.ts:256
 msgid "To title case"
-msgstr ""
+msgstr "Başlık düzenine çevir"
 
 #: source/common/modules/markdown-editor/context-menu/equation-menu.ts:29
 msgid "Copy equation code"
@@ -1477,7 +1508,7 @@ msgstr "Denklem kodunu kopyala"
 #: source/common/modules/markdown-editor/context-menu/citation-menu.ts:60
 #, javascript-format
 msgid "Open PDF for %s"
-msgstr ""
+msgstr "%s için PDF aç"
 
 #: source/common/modules/markdown-editor/tooltips/hyperlinks.ts:89
 msgid "Fetching link preview…"
@@ -1494,7 +1525,7 @@ msgstr "Yükleniyor…"
 
 #: source/common/modules/markdown-editor/tooltips/citations.ts:101
 msgid "Could not fetch bibliography for citation."
-msgstr ""
+msgstr "Atıf için kaynakça alınamadı."
 
 #: source/common/modules/markdown-editor/tooltips/formatting-toolbar.ts:49
 #: source/win-preferences/schema/editor.ts:166
@@ -1504,17 +1535,17 @@ msgstr "Eğik"
 
 #: source/common/modules/markdown-editor/tooltips/formatting-toolbar.ts:54
 msgid "Underline"
-msgstr ""
+msgstr "Altı çizili"
 
 #: source/common/modules/markdown-editor/tooltips/formatting-toolbar.ts:59
 #: source/win-preferences/schema/editor.ts:174
 #: source/win-preferences/schema/editor.ts:175
 msgid "Highlight"
-msgstr ""
+msgstr "İşaretle"
 
 #: source/common/modules/markdown-editor/tooltips/formatting-toolbar.ts:64
 msgid "Strikethrough"
-msgstr ""
+msgstr "Üstü çizili"
 
 #: source/common/modules/markdown-editor/tooltips/formatting-toolbar.ts:69
 msgid "Link"
@@ -1541,7 +1572,7 @@ msgstr "%s dosyası mevcut değil."
 
 #: source/common/modules/markdown-editor/tooltips/file-preview.ts:97
 msgid "Generating preview…"
-msgstr ""
+msgstr "Önizleme oluşturuluyor…"
 
 #: source/common/modules/markdown-editor/tooltips/file-preview.ts:124
 msgid "Word count"
@@ -1571,87 +1602,87 @@ msgstr "Yazım hatası"
 
 #: source/common/modules/markdown-editor/linters/language-tool.ts:269
 msgid "Disable Rule"
-msgstr ""
+msgstr "Kuralı Devre Dışı Bırak"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:96
 msgid "Row"
-msgstr ""
+msgstr "Satır"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:101
 msgid "Insert new row above"
-msgstr ""
+msgstr "Üste yeni satır ekle"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:107
 msgid "Insert new row below"
-msgstr ""
+msgstr "Alta yeni satır ekle"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:114
 msgid "Move row up"
-msgstr ""
+msgstr "Satırı yukarı taşı"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:120
 msgid "Move row down"
-msgstr ""
+msgstr "Satırı aşağı taşı"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:127
 msgid "Clear row"
-msgstr ""
+msgstr "Satırı temizle"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:132
 msgid "Delete row"
-msgstr ""
+msgstr "Satırı sil"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:139
 msgid "Column"
-msgstr ""
+msgstr "Sütun"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:143
 msgid "Insert new column left"
-msgstr ""
+msgstr "Sola yeni sütun ekle"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:149
 msgid "Insert new column right"
-msgstr ""
+msgstr "Sağa yeni sütun ekle"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:156
 msgid "Move column left"
-msgstr ""
+msgstr "Sütunu sola taşı"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:162
 msgid "Move column right"
-msgstr ""
+msgstr "Sütunu sağa taşı"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:169
 msgid "Align column text left"
-msgstr ""
+msgstr "Sütun metnini sola hizala"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:175
 msgid "Align column text center"
-msgstr ""
+msgstr "Sütun metnini ortala"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:181
 msgid "Align column text right"
-msgstr ""
+msgstr "Sütun metnini sağa hizala"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:201
 msgid "Clear column"
-msgstr ""
+msgstr "Sütunu temizle"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:206
 msgid "Delete column"
-msgstr ""
+msgstr "Sütunu sil"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:213
 msgid "Table"
-msgstr ""
+msgstr "Tablo"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:217
 msgid "Clear table"
-msgstr ""
+msgstr "Tabloyu temizle"
 
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:222
 msgid "Delete table"
-msgstr ""
+msgstr "Tabloyu sil"
 
 #: source/common/modules/markdown-utils/plain-link-highlighter.ts:25
 msgid "Cmd/Ctrl-click to follow this link"
@@ -1672,6 +1703,10 @@ msgstr "Arapça"
 #: source/common/util/map-lang-code.ts:35
 msgid "Asturian"
 msgstr "Asturyasca"
+
+#: source/common/util/map-lang-code.ts:36
+msgid "Azerbaijani"
+msgstr "Azerbaycan Türkçesi"
 
 #: source/common/util/map-lang-code.ts:36
 msgid "Belarus"
@@ -1887,7 +1922,7 @@ msgstr "Gürcü Dili"
 
 #: source/common/util/map-lang-code.ts:89
 msgid "Kazakh"
-msgstr ""
+msgstr "Kazakça"
 
 #: source/common/util/map-lang-code.ts:90
 msgid "Khmer (Cambodia)"
@@ -1951,7 +1986,7 @@ msgstr "Hollandaca (Hollanda)"
 
 #: source/common/util/map-lang-code.ts:105
 msgid "Dutch"
-msgstr ""
+msgstr "Felemenkçe"
 
 #: source/common/util/map-lang-code.ts:106
 msgid "Norwegian (Nyorsk)"
@@ -2084,15 +2119,15 @@ msgstr "Yazım Denetimi"
 msgid ""
 "The spellchecker checks your words for misspellings. It uses Hunspell-"
 "compatible dictionaries."
-msgstr ""
+msgstr "Yazım denetleyicisi kelimelerinizi yazım hatalarına karşı kontrol eder. Hunspell uyumlu sözlükler kullanır."
 
 #: source/win-preferences/schema/spellchecking.ts:36
 msgid "Active"
-msgstr ""
+msgstr "Etkin"
 
 #: source/win-preferences/schema/spellchecking.ts:36
 msgid "Language"
-msgstr ""
+msgstr "Dil"
 
 #: source/win-preferences/schema/spellchecking.ts:37
 msgid ""
@@ -2108,96 +2143,96 @@ msgstr "Filtre"
 
 #: source/win-preferences/schema/spellchecking.ts:48
 msgid "Install Dictionaries"
-msgstr ""
+msgstr "Sözlük Yükle"
 
 #: source/win-preferences/schema/spellchecking.ts:49
 msgid ""
 "You can install new Hunspell-compatible dictionaries by placing them in the "
 "dictionary folder. Click the button below to open the dictionary folder. For "
 "more information, please see the manual."
-msgstr ""
+msgstr "Yeni Hunspell uyumlu sözlükleri sözlük klasörüne koyarak yükleyebilirsiniz. Sözlük klasörünü açmak için aşağıdaki butona tıklayın. Daha fazla bilgi için lütfen kılavuza bakın."
 
 #: source/win-preferences/schema/spellchecking.ts:54
 msgid "Open dictionary folder"
-msgstr ""
+msgstr "Sözlük klasörünü aç"
 
 #: source/win-preferences/schema/spellchecking.ts:64
 msgid "User Dictionary"
-msgstr ""
+msgstr "Kullanıcı Sözlüğü"
 
 #: source/win-preferences/schema/spellchecking.ts:65
 msgid "Manage your user dictionary here."
-msgstr ""
+msgstr "Kullanıcı sözlüğünüzü buradan yönetin."
 
 #: source/win-preferences/schema/spellchecking.ts:72
 msgid "Dictionary entry"
-msgstr ""
+msgstr "Sözlük girdisi"
 
 #: source/win-preferences/schema/spellchecking.ts:75
 msgid "Search for entries …"
-msgstr ""
+msgstr "Girdilerde ara …"
 
 #: source/win-preferences/schema/spellchecking.ts:81
 msgid "LanguageTool"
-msgstr ""
+msgstr "LanguageTool"
 
 #: source/win-preferences/schema/spellchecking.ts:82
 msgid ""
 "LanguageTool can check your texts for typos, grammatical, and stylistic "
 "issues. By default, LanguageTool sends your texts to the official servers. "
 "You can also self-host the software."
-msgstr ""
+msgstr "LanguageTool, metinlerinizi yazım, dil bilgisi ve üslup sorunlarına karşı kontrol edebilir. Varsayılan olarak LanguageTool metinlerinizi resmi sunuculara gönderir. Yazılımı kendi sunucunuzda da barındırabilirsiniz."
 
 #: source/win-preferences/schema/spellchecking.ts:93
 msgid "Strictness"
-msgstr ""
+msgstr "Katılık"
 
 #: source/win-preferences/schema/spellchecking.ts:96
 msgid "Standard"
-msgstr ""
+msgstr "Standart"
 
 #: source/win-preferences/schema/spellchecking.ts:97
 msgid "Picky"
-msgstr ""
+msgstr "Titiz"
 
 #: source/win-preferences/schema/spellchecking.ts:106
 msgid "Select your native language"
-msgstr ""
+msgstr "Ana dilinizi seçin"
 
 #: source/win-preferences/schema/spellchecking.ts:112
 msgid "Not set"
-msgstr ""
+msgstr "Ayarlanmadı"
 
 #: source/win-preferences/schema/spellchecking.ts:121
 msgid "Preferred Language Variants"
-msgstr ""
+msgstr "Tercih Edilen Dil Varyantları"
 
 #: source/win-preferences/schema/spellchecking.ts:126
 msgid ""
 "LanguageTool cannot distinguish certain language's variants. These settings "
 "will nudge LanguageTool to auto-detect your preferred variant of these "
 "languages."
-msgstr ""
+msgstr "LanguageTool bazı dillerin varyantlarını birbirinden ayırt edemez. Bu ayarlar, LanguageTool'un bu dillerin tercih ettiğiniz varyantını otomatik olarak algılamasına yardımcı olur."
 
 #: source/win-preferences/schema/spellchecking.ts:131
 msgid "Interpret English as"
-msgstr ""
+msgstr "İngilizceyi şu şekilde yorumla"
 
 #: source/win-preferences/schema/spellchecking.ts:144
 msgid "Interpret German as"
-msgstr ""
+msgstr "Almancayı şu şekilde yorumla"
 
 #: source/win-preferences/schema/spellchecking.ts:154
 msgid "Interpret Portuguese as"
-msgstr ""
+msgstr "Portekizceyi şu şekilde yorumla"
 
 #: source/win-preferences/schema/spellchecking.ts:165
 msgid "Interpret Catalan as"
-msgstr ""
+msgstr "Katalancayı şu şekilde yorumla"
 
 #: source/win-preferences/schema/spellchecking.ts:174
 msgid "LanguageTool Provider"
-msgstr ""
+msgstr "LanguageTool Sağlayıcısı"
 
 #: source/win-preferences/schema/spellchecking.ts:178
 msgid "Custom server"
@@ -2209,31 +2244,31 @@ msgstr "Özel sunucu adresi"
 
 #: source/win-preferences/schema/spellchecking.ts:194
 msgid "LanguageTool Premium"
-msgstr ""
+msgstr "LanguageTool Premium"
 
 #: source/win-preferences/schema/spellchecking.ts:199
 msgid ""
 "Zettlr will ignore the \"LanguageTool provider\" settings if you enter any "
 "credentials here."
-msgstr ""
+msgstr "Buraya herhangi bir kimlik bilgisi girerseniz Zettlr, \"LanguageTool sağlayıcısı\" ayarlarını yok sayar."
 
 #: source/win-preferences/schema/spellchecking.ts:203
 msgid "LanguageTool Username"
-msgstr ""
+msgstr "LanguageTool Kullanıcı Adı"
 
 #: source/win-preferences/schema/spellchecking.ts:210
 msgid "LanguageTool API key"
-msgstr ""
+msgstr "LanguageTool API anahtarı"
 
 #: source/win-preferences/schema/spellchecking.ts:218
 msgid "LanguageTool: Disabled rules"
-msgstr ""
+msgstr "LanguageTool: Devre dışı bırakılan kurallar"
 
 #: source/win-preferences/schema/spellchecking.ts:219
 msgid ""
 "These are LanguageTool rules that you have disabled. You can re-enable them "
 "here."
-msgstr ""
+msgstr "Bunlar devre dışı bıraktığınız LanguageTool kurallarıdır. Buradan yeniden etkinleştirebilirsiniz."
 
 #: source/win-preferences/schema/spellchecking.ts:227
 #: source/tmp/win-main/PopoverTags.vue.ts:39
@@ -2242,7 +2277,7 @@ msgstr "Ad"
 
 #: source/win-preferences/schema/spellchecking.ts:227
 msgid "Rule ID"
-msgstr ""
+msgstr "Kural ID"
 
 #: source/win-preferences/schema/spellchecking.ts:227
 msgid "Category"
@@ -2254,7 +2289,7 @@ msgstr "Yeniden etkinleştir"
 
 #: source/win-preferences/schema/spellchecking.ts:235
 msgid "No ignored rules."
-msgstr ""
+msgstr "Yok sayılan kural yok."
 
 #: source/win-preferences/schema/appearance.ts:37
 msgid "Schedule dark mode automatically"
@@ -2468,7 +2503,7 @@ msgstr "Özel dışa aktarma komutları"
 msgid ""
 "Specify custom commands to run the exporter with. Each command receives as "
 "its first argument the file or project folder to be exported."
-msgstr ""
+msgstr "Dışa aktarıcıyı çalıştırmak için özel komutlar belirleyin. Her komut, ilk argüman olarak dışa aktarılacak dosyayı veya proje klasörünü alır."
 
 #: source/win-preferences/schema/import-export.ts:125
 msgid "Display name"
@@ -2477,6 +2512,48 @@ msgstr "Görünen ad"
 #: source/win-preferences/schema/import-export.ts:125
 msgid "Command"
 msgstr "Komut"
+
+#: source/win-preferences/schema/import-export.ts:129
+msgid "Pandoc Extensions"
+msgstr "Pandoc Uzantıları"
+
+#: source/win-preferences/schema/import-export.ts:130
+msgid ""
+"Add support for certain Markdown syntax elements during exports. We "
+"recommend to keep all enabled, unless you know what you are doing."
+msgstr "Dışa aktarma sırasında belirli Markdown sözdizimi öğeleri için destek ekleyin. Ne yaptığınızı bilmiyorsanız hepsini etkin tutmanızı öneririz."
+
+#: source/win-preferences/schema/import-export.ts:136
+msgid "Mark extension"
+msgstr "Mark uzantısı"
+
+#: source/win-preferences/schema/import-export.ts:137
+msgid "Enable support for ==highlighted== text."
+msgstr "==İşaretli== metin desteğini etkinleştir."
+
+#: source/win-preferences/schema/import-export.ts:142
+msgid "Alerts extension"
+msgstr "Alerts uzantısı"
+
+#: source/win-preferences/schema/import-export.ts:143
+msgid "Enable support for admonitions (also known as alerts or callouts)."
+msgstr "Bilgi kutuları (uyarı veya callout olarak da bilinir) desteğini etkinleştir."
+
+#: source/win-preferences/schema/shortcuts.ts:122
+msgid "Editor Shortcuts"
+msgstr "Düzenleyici Kısayolları"
+
+#: source/win-preferences/schema/shortcuts.ts:123
+msgid "Customize available editor shortcuts."
+msgstr "Kullanılabilir düzenleyici kısayollarını özelleştirin."
+
+#: source/win-preferences/schema/shortcuts.ts:129
+msgid "Find next search result"
+msgstr "Sonraki arama sonucunu bul"
+
+#: source/win-preferences/schema/shortcuts.ts:136
+msgid "Find previous search result"
+msgstr "Önceki arama sonucunu bul"
 
 #: source/win-preferences/schema/file-manager.ts:23
 msgid "Display mode"
@@ -2500,7 +2577,7 @@ msgid ""
 "directory to have its contents displayed in the file list. Switch between "
 "file list and directory tree by clicking on directories or the arrow button "
 "which appears at the top left corner of the file list."
-msgstr ""
+msgstr "Dar mod, dizinlerinizi ve dosyalarınızı ayrı ayrı gösterir. İçeriğinin dosya listesinde görüntülenmesi için bir dizin seçin. Dosya listesi ile dizin ağacı arasında, dizinlere veya dosya listesinin sol üst köşesinde beliren ok butonuna tıklayarak geçiş yapabilirsiniz."
 
 #: source/win-preferences/schema/file-manager.ts:45
 msgid "Show file information"
@@ -2508,17 +2585,17 @@ msgstr "Dosya bilgisini göster"
 
 #: source/win-preferences/schema/file-manager.ts:50
 msgid "Show folders above files"
-msgstr ""
+msgstr "Klasörleri dosyaların üstünde göster"
 
 #: source/win-preferences/schema/file-manager.ts:56
 msgid "Markdown document name display"
-msgstr ""
+msgstr "Markdown belge adının gösterimi"
 
 #: source/win-preferences/schema/file-manager.ts:57
 msgid ""
 "Determines how Zettlr will display files in various places such as the file "
 "manager."
-msgstr ""
+msgstr "Zettlr'ın dosyaları dosya yöneticisi gibi çeşitli yerlerde nasıl göstereceğini belirler."
 
 #: source/win-preferences/schema/file-manager.ts:65
 msgid "Filename only"
@@ -2526,15 +2603,15 @@ msgstr "Sadece dosya adı"
 
 #: source/win-preferences/schema/file-manager.ts:66
 msgid "Title if applicable"
-msgstr ""
+msgstr "Varsa belge başlığı"
 
 #: source/win-preferences/schema/file-manager.ts:67
 msgid "First heading level 1 if applicable"
-msgstr ""
+msgstr "Varsa ilk 1. düzey başlık"
 
 #: source/win-preferences/schema/file-manager.ts:68
 msgid "Title or first heading level 1 if applicable"
-msgstr ""
+msgstr "Varsa belge başlığı veya ilk 1. düzey başlık"
 
 #: source/win-preferences/schema/file-manager.ts:74
 msgid "Display Markdown file extensions"
@@ -2542,17 +2619,17 @@ msgstr "Markdown dosyası uzantılarını görüntüle"
 
 #: source/win-preferences/schema/file-manager.ts:75
 msgid "Only available if name display is set to \"Filename only\""
-msgstr ""
+msgstr "Yalnızca ad gösterimi \"Sadece dosya adı\" olarak ayarlandıysa kullanılabilir"
 
 #: source/win-preferences/schema/file-manager.ts:82
 msgid "Time display and sorting"
-msgstr ""
+msgstr "Zaman gösterimi ve sıralama"
 
 #: source/win-preferences/schema/file-manager.ts:83
 msgid ""
 "Determine which timestamp Zettlr shows for files. This also affects sorting "
 "by time."
-msgstr ""
+msgstr "Zettlr'ın dosyalar için hangi zaman damgasını göstereceğini belirleyin. Bu, zamana göre sıralamayı da etkiler."
 
 #: source/win-preferences/schema/file-manager.ts:91
 msgid "Last modification time"
@@ -2568,7 +2645,7 @@ msgstr "Dosya adıyla sırala"
 
 #: source/win-preferences/schema/file-manager.ts:99
 msgid "Determines how Zettlr sorts files and folders when sorting by name."
-msgstr ""
+msgstr "Ada göre sıralarken Zettlr'ın dosya ve klasörleri nasıl sıralayacağını belirler."
 
 #: source/win-preferences/schema/file-manager.ts:105
 msgid "When sorting documents…"
@@ -2584,41 +2661,41 @@ msgstr "ASCII sıralaması kullan (10'dan sonra 2 gelir)"
 
 #: source/win-preferences/schema/file-manager.ts:115
 msgid "Workspace sorting"
-msgstr ""
+msgstr "Çalışma alanı sıralaması"
 
 #: source/win-preferences/schema/file-manager.ts:116
 msgid "Zettlr automatically sorts your workspaces by name."
-msgstr ""
+msgstr "Zettlr çalışma alanlarınızı otomatik olarak ada göre sıralar."
 
 #: source/win-preferences/schema/file-manager.ts:122
 msgid "Sort workspaces manually"
-msgstr ""
+msgstr "Çalışma alanlarını elle sırala"
 
 #: source/win-preferences/schema/file-manager.ts:123
 msgid ""
 "This will be active as soon as you manually change the sort order. Disable "
 "this to reinstate automatic sorting."
-msgstr ""
+msgstr "Sıralama düzenini elle değiştirdiğiniz anda bu ayar etkinleşir. Otomatik sıralamaya geri dönmek için bunu devre dışı bırakın."
 
 #: source/win-preferences/schema/file-manager.ts:129
 msgid "Collapse Workspaces Behavior"
-msgstr ""
+msgstr "Çalışma Alanlarını Daraltma Davranışı"
 
 #: source/win-preferences/schema/file-manager.ts:131
 msgid ""
 "Determine how the context menu item to collapse workspaces in the file "
 "manager behaves. You can choose single-step or two-step."
-msgstr ""
+msgstr "Dosya yöneticisindeki çalışma alanlarını daraltma menü öğesinin nasıl davranacağını belirleyin. Tek adımlı veya iki adımlı seçebilirsiniz."
 
 #: source/win-preferences/schema/file-manager.ts:136
 msgid "Require two steps to collapse workspaces"
-msgstr ""
+msgstr "Çalışma alanlarını daraltmak için iki adım gereksin"
 
 #: source/win-preferences/schema/file-manager.ts:137
 msgid ""
 "When this is active, the first collapse workspace will only collapse "
 "subfolders, the second the workspaces."
-msgstr ""
+msgstr "Bu etkinken, ilk daraltma yalnızca alt klasörleri, ikincisi ise çalışma alanlarını daraltır."
 
 #: source/win-preferences/schema/snippets.ts:24
 #: source/tmp/win-preferences/App.vue.ts:189
@@ -2652,7 +2729,7 @@ msgstr "Yazım yönü"
 msgid ""
 "We are currently planning on re-introducing bidirectional writing support, "
 "which will then be configurable here."
-msgstr ""
+msgstr "Çift yönlü yazma desteğini yeniden eklemeyi planlıyoruz; eklendiğinde buradan ayarlanabilecek."
 
 #: source/win-preferences/schema/editor.ts:48
 msgid "Markdown rendering"
@@ -2671,43 +2748,43 @@ msgstr ""
 
 #: source/win-preferences/schema/editor.ts:56
 msgid "Choose between preview mode (\"WYSIWYG) or raw mode (\"WYSIWYM\")."
-msgstr ""
+msgstr "Önizleme modu (\"WYSIWYG\") ile ham mod (\"WYSIWYM\") arasında seçim yapın."
 
 #: source/win-preferences/schema/editor.ts:60
 msgid "Preview mode"
-msgstr ""
+msgstr "Önizleme modu"
 
 #: source/win-preferences/schema/editor.ts:61
 msgid "Raw mode"
-msgstr ""
+msgstr "Ham mod"
 
 #: source/win-preferences/schema/editor.ts:68
 msgid "Enable the following renderers in preview mode:"
-msgstr ""
+msgstr "Önizleme modunda şu oluşturucuları etkinleştir:"
 
 #: source/win-preferences/schema/editor.ts:76
 msgid "Render citations"
-msgstr ""
+msgstr "Atıfları oluştur"
 
 #: source/win-preferences/schema/editor.ts:82
 msgid "Render iframes"
-msgstr ""
+msgstr "Iframe'leri oluştur"
 
 #: source/win-preferences/schema/editor.ts:88
 msgid "Render images"
-msgstr ""
+msgstr "Görselleri oluştur"
 
 #: source/win-preferences/schema/editor.ts:94
 msgid "Render links"
-msgstr ""
+msgstr "Bağlantıları oluştur"
 
 #: source/win-preferences/schema/editor.ts:100
 msgid "Render formulae"
-msgstr ""
+msgstr "Formülleri oluştur"
 
 #: source/win-preferences/schema/editor.ts:106
 msgid "Render tasks"
-msgstr ""
+msgstr "Görevleri oluştur"
 
 #: source/win-preferences/schema/editor.ts:112
 msgid "Hide heading characters"
@@ -2719,42 +2796,46 @@ msgstr "Vurguları oluştur"
 
 #: source/win-preferences/schema/editor.ts:124
 msgid "Render pandoc divs and spans"
-msgstr ""
+msgstr "Pandoc div ve span öğelerini oluştur"
+
+#: source/win-preferences/schema/editor.ts:130
+msgid "Render admonitions"
+msgstr "Bilgi kutularını oluştur"
 
 #: source/win-preferences/schema/editor.ts:130
 msgid "Render horizontal rules"
-msgstr ""
+msgstr "Yatay çizgileri oluştur"
 
 #: source/win-preferences/schema/editor.ts:139
 msgid "Show Markdown syntax when the cursor is adjacent or inside an element"
-msgstr ""
+msgstr "İmleç bir öğenin yanında veya içindeyken Markdown sözdizimini göster"
 
 #: source/win-preferences/schema/editor.ts:140
 msgid ""
 "If disabled, the editor will not show the Markdown syntax if the cursor is "
 "adjacent to the element."
-msgstr ""
+msgstr "Devre dışı bırakılırsa, imleç öğenin yanındayken düzenleyici Markdown sözdizimini göstermez."
 
 #: source/win-preferences/schema/editor.ts:146
 msgid "Default Formatting Characters"
-msgstr ""
+msgstr "Varsayılan Biçimlendirme Karakterleri"
 
 #: source/win-preferences/schema/editor.ts:147
 msgid ""
 "Select the characters Zettlr should use when marking text as bold or italic."
-msgstr ""
+msgstr "Metni kalın veya italik olarak işaretlerken Zettlr'ın kullanacağı karakterleri seçin."
 
 #: source/win-preferences/schema/editor.ts:183
 msgid "Markdown Style"
-msgstr ""
+msgstr "Markdown Üslubu"
 
 #: source/win-preferences/schema/editor.ts:184
 msgid "Check your Markdown documents for style issues"
-msgstr ""
+msgstr "Markdown belgelerinizi üslup sorunlarına karşı kontrol edin"
 
 #: source/win-preferences/schema/editor.ts:189
 msgid "Enable Markdown Linter"
-msgstr ""
+msgstr "Markdown Denetleyicisini Etkinleştir"
 
 #: source/win-preferences/schema/editor.ts:195
 msgid "Table Editor"
@@ -2778,17 +2859,17 @@ msgstr "Durum çubuğu"
 msgid ""
 "The status bar is a section for various quick controls and shows information "
 "about the current document. It is shown for both Markdown and code editors."
-msgstr ""
+msgstr "Durum çubuğu, çeşitli hızlı denetimlerin bulunduğu ve geçerli belge hakkında bilgi gösteren bir bölümdür. Hem Markdown hem de kod düzenleyicilerinde gösterilir."
 
 #: source/win-preferences/schema/editor.ts:219
 msgid "Show status bar"
-msgstr ""
+msgstr "Durum çubuğunu göster"
 
 #: source/win-preferences/schema/editor.ts:226
 msgid ""
 "Customize the appearance of the editor when the distraction-free mode is "
 "active."
-msgstr ""
+msgstr "Odaklanma modu etkinken düzenleyicinin görünümünü özelleştirin."
 
 #: source/win-preferences/schema/editor.ts:232
 msgid "Mute non-focused lines in distraction-free mode"
@@ -2796,7 +2877,7 @@ msgstr "Odaklanma modunda odaklanılmayan satırları kıs"
 
 #: source/win-preferences/schema/editor.ts:237
 msgid "Hide toolbar in distraction-free mode"
-msgstr ""
+msgstr "Odaklanma modunda araç çubuğunu gizle"
 
 #: source/win-preferences/schema/editor.ts:243
 msgid "Word counter"
@@ -2804,7 +2885,7 @@ msgstr "Kelime sayacı"
 
 #: source/win-preferences/schema/editor.ts:249
 msgid "Show character count instead of word count"
-msgstr ""
+msgstr "Kelime sayısı yerine karakter sayısını göster"
 
 #: source/win-preferences/schema/editor.ts:255
 msgid "Readability mode"
@@ -2812,11 +2893,11 @@ msgstr "Okunabilirlik modu"
 
 #: source/win-preferences/schema/editor.ts:256
 msgid "Choose the algorithm to calculate readability scores."
-msgstr ""
+msgstr "Okunabilirlik puanlarını hesaplamak için kullanılacak algoritmayı seçin."
 
 #: source/win-preferences/schema/editor.ts:263
 msgid "Readability Algorithm:"
-msgstr ""
+msgstr "Okunabilirlik Algoritması:"
 
 #: source/win-preferences/schema/editor.ts:275
 #: source/tmp/win-paste-image/App.vue.ts:58
@@ -2826,37 +2907,36 @@ msgstr "Resim boyutu"
 #: source/win-preferences/schema/editor.ts:276
 msgid ""
 "Restrict images to a percentage of the available editor width and height."
-msgstr ""
+msgstr "Görselleri, düzenleyicinin kullanılabilir genişlik ve yüksekliğinin bir yüzdesiyle sınırla."
 
 #: source/win-preferences/schema/editor.ts:282
 msgid "Restrict width to %s %"
-msgstr ""
+msgstr "Genişliği yüzde %s ile sınırla"
 
 #: source/win-preferences/schema/editor.ts:289
 msgid "Restrict height to %s %"
-msgstr ""
+msgstr "Yüksekliği yüzde %s ile sınırla"
 
 #: source/win-preferences/schema/editor.ts:297
-#, fuzzy
 msgid "Font size"
-msgstr "Editor yazı boyutu"
+msgstr "Yazı boyutu"
 
 #: source/win-preferences/schema/editor.ts:303
 msgid "Font size in pixels:"
-msgstr ""
+msgstr "Piksel cinsinden yazı boyutu:"
 
 #: source/win-preferences/schema/editor.ts:310
 msgid "Indentation"
-msgstr ""
+msgstr "Girinti"
 
 #. TODO
 #: source/win-preferences/schema/editor.ts:313
 msgid "Adjust your editor indentation settings"
-msgstr ""
+msgstr "Düzenleyicinin girinti ayarlarını yapın"
 
 #: source/win-preferences/schema/editor.ts:317
 msgid "Tab size (in number of spaces)"
-msgstr ""
+msgstr "Sekme boyutu (boşluk sayısı olarak)"
 
 #: source/win-preferences/schema/editor.ts:324
 msgid "Indent using tabs instead of spaces"
@@ -2864,26 +2944,26 @@ msgstr "Girinti için boşluk yerine sekmeleri kullan"
 
 #: source/win-preferences/schema/editor.ts:329
 msgid "Always indent the current line when pressing Tab"
-msgstr ""
+msgstr "Tab tuşuna basıldığında geçerli satırı her zaman girintile"
 
 #: source/win-preferences/schema/editor.ts:330
 msgid ""
 "Zettlr always indents the line for list items. Turn this setting on to "
 "always indent any line."
-msgstr ""
+msgstr "Zettlr liste öğelerinde satırı her zaman girintiler. Herhangi bir satırı her zaman girintilemek için bu ayarı açın."
 
 #: source/win-preferences/schema/editor.ts:336
 msgid "Snippet Autocompletion"
-msgstr ""
+msgstr "Kod Parçacığı Otomatik Tamamlama"
 
 #. TODO
 #: source/win-preferences/schema/editor.ts:339
 msgid "Control the snippet autocompletion functionality"
-msgstr ""
+msgstr "Kod parçacığı otomatik tamamlama işlevini denetleyin"
 
 #: source/win-preferences/schema/editor.ts:344
 msgid "Autocomplete trigger character:"
-msgstr ""
+msgstr "Otomatik tamamlama tetikleyici karakteri:"
 
 #: source/win-preferences/schema/editor.ts:354
 msgid "Suggest emojis during autocompletion"
@@ -2895,11 +2975,11 @@ msgstr "Diğer ayarlar"
 
 #: source/win-preferences/schema/editor.ts:366
 msgid "Show formatting toolbar when text is selected"
-msgstr ""
+msgstr "Metin seçildiğinde biçimlendirme araç çubuğunu göster"
 
 #: source/win-preferences/schema/editor.ts:371
 msgid "Show line numbers for Markdown files"
-msgstr ""
+msgstr "Markdown dosyalarında satır numaralarını göster"
 
 #: source/win-preferences/schema/editor.ts:376
 msgid "Highlight whitespace"
@@ -2911,11 +2991,11 @@ msgstr "Link önizlemelerini göster"
 
 #: source/win-preferences/schema/editor.ts:386
 msgid "Accept autocomplete suggestion with Enter"
-msgstr ""
+msgstr "Otomatik tamamlama önerisini Enter ile kabul et"
 
 #: source/win-preferences/schema/editor.ts:391
 msgid "Accept autocomplete suggestion with Tab"
-msgstr ""
+msgstr "Otomatik tamamlama önerisini Tab ile kabul et"
 
 #: source/win-preferences/schema/editor.ts:397
 msgid "Automatically close matching character pairs"
@@ -2929,11 +3009,11 @@ msgstr "Zettelkasten Kimlikleri"
 msgid ""
 "Specify how Zettlr generates new file IDs for your Zettelkasten, and enable "
 "Zettlr to detect them."
-msgstr ""
+msgstr "Zettlr'ın Zettelkasten'ınız için yeni dosya kimliklerini nasıl oluşturacağını belirleyin ve Zettlr'ın bunları algılamasını sağlayın."
 
 #: source/win-preferences/schema/zettelkasten.ts:30
 msgid "Pattern for generating new IDs"
-msgstr ""
+msgstr "Yeni kimlik oluşturma kalıbı"
 
 #: source/win-preferences/schema/zettelkasten.ts:33
 #, javascript-format
@@ -2942,7 +3022,7 @@ msgstr "Kullanılabilir Değişkenler: %s"
 
 #: source/win-preferences/schema/zettelkasten.ts:38
 msgid "Pattern to detect Zettelkasten IDs"
-msgstr ""
+msgstr "Zettelkasten kimliklerini algılama kalıbı"
 
 #: source/win-preferences/schema/zettelkasten.ts:39
 msgid "Uses ECMAScript regular expressions"
@@ -2950,11 +3030,11 @@ msgstr "ECMAScript düzenli ifadelerini kullanır"
 
 #: source/win-preferences/schema/zettelkasten.ts:52
 msgid "Always use the file title as label for internal links"
-msgstr ""
+msgstr "İç bağlantılarda etiket olarak her zaman dosya başlığını kullan"
 
 #: source/win-preferences/schema/zettelkasten.ts:57
 msgid "Use the file ID as link target if possible"
-msgstr ""
+msgstr "Mümkünse bağlantı hedefi olarak dosya kimliğini kullan"
 
 #: source/win-preferences/schema/zettelkasten.ts:64
 msgid "Link format"
@@ -2989,14 +3069,14 @@ msgstr ""
 
 #: source/win-preferences/schema/zettelkasten.ts:91
 msgid "Zettelkasten folder"
-msgstr ""
+msgstr "Zettelkasten klasörü"
 
 #: source/win-preferences/schema/zettelkasten.ts:92
 msgid ""
 "Choosing a Zettelkasten folder allows Zettlr to automatically create files "
 "when following links to not-yet-existing files. This folder must be open as "
 "a Workspace in Zettlr."
-msgstr ""
+msgstr "Bir Zettelkasten klasörü seçmek, henüz var olmayan dosyalara giden bağlantıları takip ettiğinizde Zettlr'ın bu dosyaları otomatik olarak oluşturmasını sağlar. Bu klasör Zettlr'da bir çalışma alanı olarak açık olmalıdır."
 
 #: source/win-preferences/schema/zettelkasten.ts:98
 msgid "Path to folder"
@@ -3011,23 +3091,23 @@ msgstr "Otomatik Düzeltme"
 msgid ""
 "Autocorrect can automatically replace certain sequences of characters with "
 "others, and use typographical quotes."
-msgstr ""
+msgstr "Otomatik düzeltme, belirli karakter dizilerini otomatik olarak başka karakterlerle değiştirebilir ve tipografik tırnak işaretleri kullanabilir."
 
 #: source/win-preferences/schema/autocorrect.ts:33
 msgid "Autocorrect: Replacement Table"
-msgstr ""
+msgstr "Otomatik Düzeltme: Değiştirme Tablosu"
 
 #: source/win-preferences/schema/autocorrect.ts:34
 msgid "Configure which sequences of characters get replaced by which symbols."
-msgstr ""
+msgstr "Hangi karakter dizilerinin hangi sembollerle değiştirileceğini ayarlayın."
 
 #: source/win-preferences/schema/autocorrect.ts:39
 msgid "Match whole words"
-msgstr ""
+msgstr "Tam kelimeleri eşleştir"
 
 #: source/win-preferences/schema/autocorrect.ts:40
 msgid "When checked, AutoCorrect will never replace parts of words"
-msgstr ""
+msgstr "İşaretlendiğinde Otomatik Düzeltme kelimelerin parçalarını asla değiştirmez"
 
 #: source/win-preferences/schema/autocorrect.ts:48
 msgid "Replace"
@@ -3035,21 +3115,21 @@ msgstr "Değiştir"
 
 #: source/win-preferences/schema/autocorrect.ts:48
 msgid "With"
-msgstr ""
+msgstr "Şununla"
 
 #: source/win-preferences/schema/autocorrect.ts:59
 msgid "Magic Quotes"
-msgstr ""
+msgstr "Akıllı Tırnaklar"
 
 #: source/win-preferences/schema/autocorrect.ts:60
 msgid ""
 "This setting allows you to pick which typographical quotes Zettlr will "
 "insert when you insert a quotation mark. Requires Autocorrect to be enabled."
-msgstr ""
+msgstr "Bu ayar, tırnak işareti girdiğinizde Zettlr'ın hangi tipografik tırnakları ekleyeceğini seçmenizi sağlar. Otomatik Düzeltme'nin etkin olmasını gerektirir."
 
 #: source/win-preferences/schema/autocorrect.ts:73
 msgid "Double/Primary Quotes"
-msgstr ""
+msgstr "Çift/Birincil Tırnaklar"
 
 #: source/win-preferences/schema/autocorrect.ts:76
 #: source/win-preferences/schema/autocorrect.ts:98
@@ -3058,7 +3138,7 @@ msgstr "Hiçbiri"
 
 #: source/win-preferences/schema/autocorrect.ts:95
 msgid "Single/Secondary Quotes"
-msgstr ""
+msgstr "Tek/İkincil Tırnaklar"
 
 #: source/win-preferences/schema/general.ts:21
 #: source/win-preferences/schema/general.ts:35
@@ -3079,7 +3159,7 @@ msgid ""
 "a choice made by the packager and is common when Zettlr is being distributed "
 "via package managers. In these cases, Zettlr will be updated through your "
 "package manager."
-msgstr ""
+msgstr "Zettlr'ın bu sürümünde güncellemeler derleme sırasında devre dışı bırakılmıştır. Bu, paketleyicinin tercihidir ve Zettlr paket yöneticileri aracılığıyla dağıtıldığında yaygındır. Bu durumda Zettlr, paket yöneticiniz aracılığıyla güncellenir."
 
 #: source/win-preferences/schema/general.ts:43
 msgid "Application language"
@@ -3113,7 +3193,7 @@ msgstr "Standart resim klasörü"
 msgid ""
 "Automatically suggests this folder to save images to, and searches this "
 "folder to propose \"other files\"."
-msgstr ""
+msgstr "Görselleri kaydetmek için bu klasörü otomatik olarak önerir ve \"diğer dosyaları\" önermek için bu klasörde arama yapar."
 
 #: source/win-preferences/schema/general.ts:86
 msgid ""
@@ -3164,31 +3244,31 @@ msgstr "Düzenleyici için kullanılabilir tablo kısayollarını düzenle."
 
 #: source/win-preferences/schema/shortcuts.ts:129
 msgid "Align Markdown table under cursor"
-msgstr ""
+msgstr "İmlecin bulunduğu Markdown tablosunu hizala"
 
 #: source/win-preferences/schema/shortcuts.ts:136
 msgid "Align table column left"
-msgstr ""
+msgstr "Tablo sütununu sola hizala"
 
 #: source/win-preferences/schema/shortcuts.ts:143
 msgid "Align table column center"
-msgstr ""
+msgstr "Tablo sütununu ortala"
 
 #: source/win-preferences/schema/shortcuts.ts:150
 msgid "Align table column right"
-msgstr ""
+msgstr "Tablo sütununu sağa hizala"
 
 #: source/win-preferences/schema/shortcuts.ts:158
 msgid "Transform Shortcuts"
-msgstr ""
+msgstr "Dönüştürme Kısayolları"
 
 #: source/win-preferences/schema/shortcuts.ts:159
 msgid "Assign shortcuts to your frequently used text transformations here."
-msgstr ""
+msgstr "Sık kullandığınız metin dönüştürmelerine buradan kısayol atayın."
 
 #: source/win-preferences/schema/shortcuts.ts:165
 msgid "Zap Gremlins"
-msgstr ""
+msgstr "Görünmez Karakterleri Temizle"
 
 #: source/win-preferences/schema/shortcuts.ts:264
 msgid "UI Shortcuts"
@@ -3212,7 +3292,7 @@ msgstr "Beta sürümler"
 
 #: source/win-preferences/schema/advanced.ts:31
 msgid "Requires that check for updates is also active."
-msgstr ""
+msgstr "Güncellemeleri kontrol etme ayarının da etkin olmasını gerektirir."
 
 #: source/win-preferences/schema/advanced.ts:36
 msgid "Notify me about beta releases"
@@ -3226,7 +3306,7 @@ msgstr "Yeni dosya adları için şablon"
 msgid ""
 "Zettlr uses this pattern to generate new filenames. By default, it just uses "
 "a new Zettelkasten ID."
-msgstr ""
+msgstr "Zettlr yeni dosya adları oluşturmak için bu kalıbı kullanır. Varsayılan olarak yalnızca yeni bir Zettelkasten kimliği kullanır."
 
 #: source/win-preferences/schema/advanced.ts:53
 #, javascript-format
@@ -3268,11 +3348,11 @@ msgstr "Uygulamayı bildirim kısmında çalışır halde bırak"
 
 #: source/win-preferences/schema/advanced.ts:98
 msgid "Zoom behavior"
-msgstr ""
+msgstr "Yakınlaştırma davranışı"
 
 #: source/win-preferences/schema/advanced.ts:101
 msgid "Resizes the whole GUI"
-msgstr ""
+msgstr "Tüm arayüzü yeniden boyutlandırır"
 
 #: source/win-preferences/schema/advanced.ts:102
 msgid "Changes the editor font size"
@@ -3280,11 +3360,11 @@ msgstr "Editör yazı boyutunu değiştirir"
 
 #: source/win-preferences/schema/advanced.ts:108
 msgid "File Treatment"
-msgstr ""
+msgstr "Dosya İşleme"
 
 #: source/win-preferences/schema/advanced.ts:109
 msgid "Decide where various file types are displayed, and how to open them."
-msgstr ""
+msgstr "Çeşitli dosya türlerinin nerede görüntüleneceğine ve nasıl açılacağına karar verin."
 
 #: source/win-preferences/schema/advanced.ts:120
 msgid "Display in file manager"
@@ -3300,7 +3380,7 @@ msgstr "Şununla aç..."
 
 #: source/win-preferences/schema/advanced.ts:130
 msgid "Built-in Markdown and Code files"
-msgstr ""
+msgstr "Yerleşik Markdown ve Kod dosyaları"
 
 #: source/win-preferences/schema/advanced.ts:153
 msgid "Images"
@@ -3325,7 +3405,7 @@ msgstr "MS Office dosyaları"
 
 #: source/win-preferences/schema/advanced.ts:222
 msgid "Open Office Documents"
-msgstr ""
+msgstr "Open Office Belgeleri"
 
 #: source/win-preferences/schema/advanced.ts:243
 msgid "Data files (tsv, csv, etc.)"
@@ -3333,13 +3413,13 @@ msgstr "Veri dosyaları (tsv, csv, vb.)"
 
 #: source/win-preferences/schema/advanced.ts:263
 msgid "Dot Files and Folders"
-msgstr ""
+msgstr "Nokta ile Başlayan Dosya ve Klasörler"
 
 #: source/win-preferences/schema/advanced.ts:286
 msgid ""
 "Add additional file extensions you wish to see in the file manager and "
 "sidebar below. Include the leading period, e.g., \".xml\"."
-msgstr ""
+msgstr "Dosya yöneticisinde ve kenar çubuğunda görmek istediğiniz ek dosya uzantılarını aşağıya ekleyin. Baştaki noktayı da yazın, ör. \".xml\"."
 
 #: source/win-preferences/schema/advanced.ts:287
 msgid "Enter an extension and press enter"
@@ -3347,18 +3427,18 @@ msgstr "Bir uzantı gir ve enter'a bas"
 
 #: source/win-preferences/schema/advanced.ts:293
 msgid "Iframe rendering whitelist"
-msgstr ""
+msgstr "Iframe oluşturma izin listesi"
 
 #: source/win-preferences/schema/advanced.ts:294
 msgid ""
 "Iframes are potentially dangerous and can execute remote code. Each host "
 "listed here is automatically trusted. Iframes from these hosts will be "
 "automatically loaded."
-msgstr ""
+msgstr "Iframe'ler potansiyel olarak tehlikelidir ve uzaktan kod çalıştırabilir. Burada listelenen her ana makine otomatik olarak güvenilir kabul edilir. Bu ana makinelerden gelen iframe'ler otomatik olarak yüklenir."
 
 #: source/win-preferences/schema/advanced.ts:303
 msgid "Hostname"
-msgstr ""
+msgstr "Ana makine adı"
 
 #: source/win-preferences/schema/advanced.ts:310
 msgid "Watchdog polling"
@@ -3369,7 +3449,7 @@ msgid ""
 "In rare instances, Zettlr may be unable to check for changes to your files. "
 "In that case, you can try activating watchdog polling. Do not use this "
 "option unless necessary: Polling is very slow and resource-heavy."
-msgstr ""
+msgstr "Nadir durumlarda Zettlr dosyalarınızdaki değişiklikleri kontrol edemeyebilir. Böyle bir durumda watchdog sorgulamasını etkinleştirmeyi deneyebilirsiniz. Gerekmedikçe bu seçeneği kullanmayın: Sorgulama çok yavaştır ve çok kaynak tüketir."
 
 #: source/win-preferences/schema/advanced.ts:317
 msgid "Activate watchdog polling"
@@ -3387,7 +3467,7 @@ msgstr "Öğeleri silme"
 
 #: source/win-preferences/schema/advanced.ts:335
 msgid "Delete items irreversibly if moving them to trash fails"
-msgstr ""
+msgstr "Öğeleri çöpe taşıma başarısız olursa kalıcı olarak sil"
 
 #: source/win-preferences/schema/advanced.ts:341
 msgid "Debug mode"
@@ -3420,13 +3500,13 @@ msgstr "Yolu kopyala"
 #: source/win-main/file-manager/util/file-item-context.ts:82
 #: source/tmp/win-main/DocumentTabs.vue.ts:482
 msgid "Reveal in Explorer"
-msgstr ""
+msgstr "Explorer'da Göster"
 
 #: source/win-main/file-manager/util/dir-item-context.ts:72
 #: source/win-main/file-manager/util/file-item-context.ts:82
 #: source/tmp/win-main/DocumentTabs.vue.ts:482
 msgid "Reveal in File Browser"
-msgstr ""
+msgstr "Dosya Tarayıcısında Göster"
 
 #: source/win-main/file-manager/util/dir-item-context.ts:82
 msgid "Check for directory …"
@@ -3438,12 +3518,12 @@ msgstr "Projeyi Dışarı Aktar"
 
 #: source/win-main/file-manager/util/dir-item-context.ts:110
 msgid "Close workspace"
-msgstr ""
+msgstr "Çalışma alanını kapat"
 
 #: source/win-main/file-manager/util/file-item-context.ts:30
 #: source/tmp/win-main/GlobalSearch.vue.ts:78
 msgid "Open in new tab"
-msgstr ""
+msgstr "Yeni sekmede aç"
 
 #: source/win-main/file-manager/util/file-item-context.ts:49
 msgid "Duplicate file"
@@ -3539,7 +3619,7 @@ msgstr "Genel"
 
 #: source/tmp/win-project-properties/App.vue.ts:68
 msgid "Profiles"
-msgstr ""
+msgstr "Profiller"
 
 #: source/tmp/common/vue/form/elements/TextControl.vue.ts:56
 #: source/tmp/common/vue/form/elements/ShortcutCaptureControl.vue.ts:50
@@ -3560,29 +3640,29 @@ msgstr "Dosya seç..."
 
 #: source/tmp/common/vue/form/elements/SelectableList.vue.ts:50
 msgid "New item"
-msgstr ""
+msgstr "Yeni öğe"
 
 #: source/tmp/common/vue/form/elements/SelectableList.vue.ts:53
 msgid "No items"
-msgstr ""
+msgstr "Öğe yok"
 
 #: source/tmp/common/vue/form/elements/ShortcutCaptureControl.vue.ts:44
 msgid "unassigned"
-msgstr ""
+msgstr "atanmamış"
 
 #: source/tmp/common/vue/form/elements/ShortcutCaptureControl.vue.ts:45
 #, javascript-format
 msgid "Default: %s"
-msgstr ""
+msgstr "Varsayılan: %s"
 
 #: source/tmp/common/vue/form/elements/ShortcutCaptureControl.vue.ts:49
 msgid "Recording…"
-msgstr ""
+msgstr "Kaydediliyor…"
 
 #: source/tmp/common/vue/form/elements/ShortcutCaptureControl.vue.ts:54
 #, javascript-format
 msgid "This shortcut conflicts with: %s"
-msgstr ""
+msgstr "Bu kısayol şununla çakışıyor: %s"
 
 #: source/tmp/common/vue/form/elements/ListControl.vue.ts:115
 msgid "Add"
@@ -3598,7 +3678,7 @@ msgstr "Sil"
 
 #: source/tmp/common/vue/form/elements/ListControl.vue.ts:118
 msgid "No records."
-msgstr ""
+msgstr "Kayıt yok."
 
 #: source/tmp/common/vue/IrisIndicator.vue.ts:40
 #: source/tmp/win-main/App.vue.ts:461
@@ -3711,7 +3791,7 @@ msgid ""
 "LanguageTooler GmbH. Using this service requires an internet connection and "
 "is subject to the privacy policy of LanguageTooler GmbH or the corresponding "
 "server that you use."
-msgstr ""
+msgstr "Zettlr, LanguageTooler GmbH tarafından sağlanan bir hizmet olan LanguageTool.org ile entegrasyon sunar. Bu hizmeti kullanmak internet bağlantısı gerektirir ve LanguageTooler GmbH'nin ya da kullandığınız ilgili sunucunun gizlilik politikasına tabidir."
 
 #: source/tmp/win-about/General-Tab.vue.ts:25
 msgid "View the Privacy Policy by LanguageTooler GmbH"
@@ -3775,7 +3855,7 @@ msgstr "Etiketleri filtrele"
 
 #: source/tmp/win-tag-manager/App.vue.ts:36
 msgid "New tag"
-msgstr ""
+msgstr "Yeni etiket"
 
 #: source/tmp/win-tag-manager/App.vue.ts:37
 msgid "Rename"
@@ -3788,7 +3868,7 @@ msgstr "Etiketi yeniden adlandır..."
 #: source/tmp/win-main/GlobalSearch.vue.ts:56
 #: source/tmp/win-main/App.vue.ts:315
 msgid "Search across all files"
-msgstr ""
+msgstr "Tüm dosyalarda ara"
 
 #: source/tmp/win-main/GlobalSearch.vue.ts:57
 msgid "Enter your search terms below"
@@ -3801,7 +3881,7 @@ msgstr "Bul..."
 #: source/tmp/win-main/GlobalSearch.vue.ts:59
 #: source/tmp/win-main/file-manager/FileManager.vue.ts:44
 msgid "Filter…"
-msgstr ""
+msgstr "Filtrele…"
 
 #: source/tmp/win-main/GlobalSearch.vue.ts:60
 msgid "Filter search results"
@@ -3813,7 +3893,7 @@ msgstr "Aramayı yalnızca klasörde yap"
 
 #: source/tmp/win-main/GlobalSearch.vue.ts:62
 msgid "Case insensitive"
-msgstr ""
+msgstr "Büyük/küçük harf duyarsız"
 
 #: source/tmp/win-main/GlobalSearch.vue.ts:63
 msgid "Choose directory…"
@@ -3836,10 +3916,18 @@ msgstr "Aramanız için sonuç bulunamadı."
 msgid "%s matches across %s files"
 msgstr "%s dosyada %s eşleşme"
 
+#: source/tmp/win-main/PopoverDocInfo.vue.ts:21
+msgid "Document"
+msgstr "Belge"
+
+#: source/tmp/win-main/PopoverDocInfo.vue.ts:22
+msgid "Selections"
+msgstr "Seçimler"
+
 #: source/tmp/win-main/PopoverTable.vue.ts:30
 #, javascript-format
 msgid "Table size: %s &times; %s"
-msgstr "Tablo boyutu: %s &tımes %s"
+msgstr "Tablo boyutu: %s &times; %s"
 
 #: source/tmp/win-main/PopoverExport.vue.ts:32
 msgid "Open after export"
@@ -3902,7 +3990,7 @@ msgstr "Geçerli dosyayı dışa aktar"
 
 #: source/tmp/win-main/App.vue.ts:388
 msgid "Insert Pandoc Div or Span"
-msgstr ""
+msgstr "Pandoc Div veya Span Ekle"
 
 #: source/tmp/win-main/App.vue.ts:395
 msgid "Insert comment"
@@ -3934,27 +4022,27 @@ msgstr "Açık belge yok"
 
 #: source/tmp/win-main/PopoverPandoc.vue.ts:35
 msgid "#identifier"
-msgstr ""
+msgstr "#tanımlayıcı"
 
 #: source/tmp/win-main/PopoverPandoc.vue.ts:38
 msgid ".classes"
-msgstr ""
+msgstr ".sınıflar"
 
 #: source/tmp/win-main/PopoverPandoc.vue.ts:41
 msgid "key=value"
-msgstr ""
+msgstr "anahtar=değer"
 
 #: source/tmp/win-main/PopoverPandoc.vue.ts:43
 msgid "div"
-msgstr ""
+msgstr "div"
 
 #: source/tmp/win-main/PopoverPandoc.vue.ts:46
 msgid "Div"
-msgstr ""
+msgstr "Div"
 
 #: source/tmp/win-main/PopoverPandoc.vue.ts:47
 msgid "Span"
-msgstr ""
+msgstr "Span"
 
 #: source/tmp/win-main/PopoverStats.vue.ts:29
 msgid "words last month"
@@ -3984,13 +4072,18 @@ msgstr "✍🏼 Günlük ortalamanızı aşmak için yazmaya başlayın."
 msgid "More statistics …"
 msgstr "Daha fazla istatistik..."
 
+#: source/tmp/win-main/PopoverTable.vue.ts:30
+#, javascript-format
+msgid "Table size: %s × %s"
+msgstr "Tablo boyutu: %s × %s"
+
 #: source/tmp/win-main/DocumentTabs.vue.ts:391
 msgid "Close tab"
-msgstr ""
+msgstr "Sekmeyi kapat"
 
 #: source/tmp/win-main/DocumentTabs.vue.ts:402
 msgid "Close other tabs"
-msgstr ""
+msgstr "Diğer sekmeleri kapat"
 
 #: source/tmp/win-main/DocumentTabs.vue.ts:418
 msgid "Close all tabs"
@@ -3998,23 +4091,23 @@ msgstr "Tüm sekmeleri kapat"
 
 #: source/tmp/win-main/DocumentTabs.vue.ts:434
 msgid "Move"
-msgstr ""
+msgstr "Taşı"
 
 #: source/tmp/win-main/DocumentTabs.vue.ts:439
 msgid "Move to start"
-msgstr ""
+msgstr "Başa taşı"
 
 #: source/tmp/win-main/DocumentTabs.vue.ts:445
 msgid "Move to end"
-msgstr ""
+msgstr "Sona taşı"
 
 #: source/tmp/win-main/DocumentTabs.vue.ts:453
 msgid "Unpin tab"
-msgstr ""
+msgstr "Sekmenin sabitlemesini kaldır"
 
 #: source/tmp/win-main/DocumentTabs.vue.ts:453
 msgid "Pin tab"
-msgstr ""
+msgstr "Sekmeyi sabitle"
 
 #: source/tmp/win-main/sidebar/RelatedFilesTab.vue.ts:33
 #: source/tmp/win-main/sidebar/MainSidebar.vue.ts:51
@@ -4062,33 +4155,33 @@ msgstr "Bu belgede hiç atıf yok."
 #: source/tmp/win-main/sidebar/ReferencesTab.vue.ts:68
 #, javascript-format
 msgid "circa %s words"
-msgstr ""
+msgstr "yaklaşık %s kelime"
 
 #: source/tmp/win-main/sidebar/ToCTab.vue.ts:41
 #: source/tmp/win-main/sidebar/ToCTab.vue.ts:49
 #: source/tmp/win-main/sidebar/MainSidebar.vue.ts:39
 msgid "Table of contents"
-msgstr ""
+msgstr "İçindekiler"
 
 #: source/tmp/win-main/file-viewers/ImageViewer.vue.ts:58
 msgid "Open in system viewer"
-msgstr ""
+msgstr "Sistem görüntüleyicisinde aç"
 
 #: source/tmp/win-main/file-viewers/ImageViewer.vue.ts:62
 msgid "Use transparent background"
-msgstr ""
+msgstr "Saydam arka plan kullan"
 
 #: source/tmp/win-main/file-viewers/ImageViewer.vue.ts:63
 msgid "Use white background"
-msgstr ""
+msgstr "Beyaz arka plan kullan"
 
 #: source/tmp/win-main/file-viewers/ImageViewer.vue.ts:64
 msgid "Use black background"
-msgstr ""
+msgstr "Siyah arka plan kullan"
 
 #: source/tmp/win-main/file-viewers/ImageViewer.vue.ts:65
 msgid "Use checkerboard background"
-msgstr ""
+msgstr "Dama tahtası arka plan kullan"
 
 #: source/tmp/win-main/file-manager/FileItem.vue.ts:133
 #: source/tmp/win-main/file-manager/FileItem.vue.ts:135
@@ -4115,7 +4208,7 @@ msgstr "Kelime"
 
 #: source/tmp/win-main/file-manager/TreeItem.vue.ts:85
 msgid "Enter a name"
-msgstr ""
+msgstr "Bir ad girin"
 
 #: source/tmp/win-main/file-manager/FileList.vue.ts:62
 #: source/tmp/win-main/file-manager/FileTree.vue.ts:68
@@ -4132,35 +4225,35 @@ msgstr "Boş dizin"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:36
 msgid "Remove the custom color"
-msgstr ""
+msgstr "Özel rengi kaldır"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:37
 msgid "Assign a blue accent color"
-msgstr ""
+msgstr "Mavi vurgu rengi ata"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:38
 msgid "Assign a purple accent color"
-msgstr ""
+msgstr "Mor vurgu rengi ata"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:39
 msgid "Assign a rose accent color"
-msgstr ""
+msgstr "Pembe vurgu rengi ata"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:40
 msgid "Assign a red accent color"
-msgstr ""
+msgstr "Kırmızı vurgu rengi ata"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:41
 msgid "Assign a orange accent color"
-msgstr ""
+msgstr "Turuncu vurgu rengi ata"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:42
 msgid "Assign a yellow accent color"
-msgstr ""
+msgstr "Sarı vurgu rengi ata"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:43
 msgid "Assign a green accent color"
-msgstr ""
+msgstr "Yeşil vurgu rengi ata"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:50
 #: source/tmp/win-main/file-manager/util/PopoverFileProps.vue.ts:35
@@ -4173,83 +4266,87 @@ msgstr "Proje Ayarları..."
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:53
 msgid "Enable Project"
-msgstr ""
+msgstr "Projeyi Etkinleştir"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:54
 msgid "Sort by name"
-msgstr ""
+msgstr "Ada göre sırala"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:55
 msgid "Sort by time"
-msgstr ""
+msgstr "Zamana göre sırala"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:56
 msgid "ascending"
-msgstr ""
+msgstr "artan"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:57
 msgid "descending"
-msgstr ""
+msgstr "azalan"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:61
 msgid "Cog"
-msgstr ""
+msgstr "Dişli"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:62
 msgid "Cloud"
-msgstr ""
+msgstr "Bulut"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:63
 msgid "Check"
-msgstr ""
+msgstr "Onay işareti"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:64
 msgid "Times"
-msgstr ""
+msgstr "Çarpı"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:66
 msgid "Info"
-msgstr ""
+msgstr "Bilgi"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:67
 msgid "Success"
-msgstr ""
+msgstr "Başarılı"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:68
 msgid "Error"
-msgstr ""
+msgstr "Hata"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:69
 msgid "Warning"
-msgstr ""
+msgstr "Uyarı"
+
+#: source/common/modules/markdown-editor/renderers/render-admonitions.ts:92
+msgid "Caution"
+msgstr "Dikkat"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:70
 msgid "Bell"
-msgstr ""
+msgstr "Zil"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:71
 msgid "Person"
-msgstr ""
+msgstr "Kişi"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:72
 msgid "People"
-msgstr ""
+msgstr "Kişiler"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:73
 msgid "Home"
-msgstr ""
+msgstr "Ev"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:74
 msgid "Ban"
-msgstr ""
+msgstr "Yasak"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:76
 msgid "Eye"
-msgstr ""
+msgstr "Göz"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:77
 msgid "Eye (crossed)"
-msgstr ""
+msgstr "Göz (üstü çizili)"
 
 #. STATIC VARIABLES
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:78
@@ -4272,7 +4369,7 @@ msgstr "Alışveriş çantası"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:82
 msgid "Shopping cart"
-msgstr "Alışveriş kartı"
+msgstr "Alışveriş sepeti"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:83
 msgid "Factory"
@@ -4296,7 +4393,7 @@ msgstr "Baloncuk"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:88
 msgid "Bubble (exclamation)"
-msgstr ""
+msgstr "Konuşma balonu (ünlem)"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:89
 msgid "Colour Palette"
@@ -4304,7 +4401,7 @@ msgstr "Renk Paleti"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:90
 msgid "Bars"
-msgstr ""
+msgstr "Çubuklar"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:91
 msgid "Thermometer"
@@ -4326,9 +4423,17 @@ msgstr "Hata"
 msgid "Note"
 msgstr "Not"
 
+#: source/common/modules/markdown-editor/renderers/render-admonitions.ts:89
+msgid "Tip"
+msgstr "İpucu"
+
+#: source/common/modules/markdown-editor/renderers/render-admonitions.ts:90
+msgid "Important"
+msgstr "Önemli"
+
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:96
 msgid "Lightbulb"
-msgstr ""
+msgstr "Ampul"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:97
 msgid "Trash"
@@ -4336,11 +4441,11 @@ msgstr "Çöp"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:98
 msgid "Snowflake"
-msgstr ""
+msgstr "Kar tanesi"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:99
 msgid "Asterisk"
-msgstr ""
+msgstr "Yıldız işareti"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:100
 msgid "Key"
@@ -4348,11 +4453,11 @@ msgstr "Anahtar"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:101
 msgid "Bolt"
-msgstr ""
+msgstr "Şimşek"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:102
 msgid "Wrench"
-msgstr ""
+msgstr "İngiliz anahtarı"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:103
 msgid "Flame"
@@ -4360,107 +4465,107 @@ msgstr "Alev"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:104
 msgid "Hourglass"
-msgstr ""
+msgstr "Kum saati"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:105
 msgid "Briefcase"
-msgstr ""
+msgstr "Evrak çantası"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:106
 msgid "Tools"
-msgstr ""
+msgstr "Aletler"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:107
 msgid "Moon"
-msgstr ""
+msgstr "Ay"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:108
 msgid "Sun"
-msgstr ""
+msgstr "Güneş"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:109
 msgid "Tree"
-msgstr ""
+msgstr "Ağaç"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:110
 msgid "Circle (dot)"
-msgstr ""
+msgstr "Daire (noktalı)"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:111
 msgid "Circle"
-msgstr ""
+msgstr "Daire"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:112
 msgid "Video camera"
-msgstr ""
+msgstr "Video kamera"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:113
 msgid "Film strip"
-msgstr ""
+msgstr "Film şeridi"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:114
 msgid "Microphone"
-msgstr ""
+msgstr "Mikrofon"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:115
 msgid "Crown"
-msgstr ""
+msgstr "Taç"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:116
 msgid "Star"
-msgstr ""
+msgstr "Yıldız"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:117
 msgid "Flag"
-msgstr ""
+msgstr "Bayrak"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:118
 msgid "Envelope"
-msgstr ""
+msgstr "Zarf"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:119
 msgid "Airplane"
-msgstr ""
+msgstr "Uçak"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:120
 msgid "Happy emoji"
-msgstr ""
+msgstr "Mutlu emoji"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:121
 msgid "Neutral emoji"
-msgstr ""
+msgstr "Nötr emoji"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:122
 msgid "Sad emoji"
-msgstr ""
+msgstr "Üzgün emoji"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:123
 msgid "Thumbs up"
-msgstr ""
+msgstr "Başparmak yukarı"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:124
 msgid "Thumbs down"
-msgstr ""
+msgstr "Başparmak aşağı"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:125
 msgid "Map"
-msgstr ""
+msgstr "Harita"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:126
 msgid "Compass"
-msgstr ""
+msgstr "Pusula"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:127
 msgid "Map marker"
-msgstr ""
+msgstr "Harita işaretçisi"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:128
 msgid "Flask"
-msgstr ""
+msgstr "Deney şişesi"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:129
 msgid "CD/DVD"
-msgstr ""
+msgstr "CD/DVD"
 
 #: source/tmp/win-main/file-manager/util/PopoverFileProps.vue.ts:38
 msgid "Set writing target…"
@@ -4492,15 +4597,15 @@ msgstr "Çalışma alanlarını göster"
 
 #: source/tmp/win-main/file-manager/FileTree.vue.ts:73
 msgid "Switch to automatic sorting"
-msgstr ""
+msgstr "Otomatik sıralamaya geç"
 
 #: source/tmp/win-main/file-manager/FileTree.vue.ts:264
 msgid "Collapse workspaces"
-msgstr ""
+msgstr "Çalışma alanlarını daralt"
 
 #: source/tmp/win-main/file-manager/FileTree.vue.ts:264
 msgid "Collapse subfolders"
-msgstr ""
+msgstr "Alt klasörleri daralt"
 
 #: source/tmp/win-main/file-manager/FileTree.vue.ts:269
 msgid "Sort workspaces…"
@@ -4575,19 +4680,19 @@ msgstr "Grafikler"
 msgid ""
 "This chart shows your current word count and compares it to the average of "
 "this and the previous year(s)."
-msgstr ""
+msgstr "Bu grafik, mevcut kelime sayınızı gösterir ve bunu bu yılın ve önceki yıl(lar)ın ortalamasıyla karşılaştırır."
 
 #: source/tmp/win-stats/ChartView.vue.ts:36
 msgid "This week"
-msgstr ""
+msgstr "Bu hafta"
 
 #: source/tmp/win-stats/ChartView.vue.ts:37
 msgid "This year"
-msgstr ""
+msgstr "Bu yıl"
 
 #: source/tmp/win-stats/ChartView.vue.ts:38
 msgid "Last year"
-msgstr ""
+msgstr "Geçen yıl"
 
 #: source/tmp/win-stats/CalendarView.vue.ts:29
 msgid "January"
@@ -5016,11 +5121,11 @@ msgstr "İçe aktarılıyor"
 
 #: source/tmp/win-assets/App.vue.ts:38
 msgid "Lua Filter"
-msgstr ""
+msgstr "Lua Filtresi"
 
 #: source/tmp/win-assets/SnippetsTab.vue.ts:29
 msgid "No snippet selected."
-msgstr ""
+msgstr "Kod parçacığı seçilmedi."
 
 #: source/tmp/win-assets/SnippetsTab.vue.ts:31
 msgid "Rename snippet"
@@ -5038,25 +5143,25 @@ msgstr "Kod parçacıkları klasörünü aç"
 
 #: source/tmp/win-assets/FilterTab.vue.ts:28
 msgid "No filter selected."
-msgstr ""
+msgstr "Filtre seçilmedi."
 
 #: source/tmp/win-assets/FilterTab.vue.ts:29
 msgid ""
 "This filter is protected. It will be restored if you rename or remove this "
 "file."
-msgstr ""
+msgstr "Bu filtre korumalıdır. Bu dosyayı yeniden adlandırır veya kaldırırsanız geri yüklenir."
 
 #: source/tmp/win-assets/FilterTab.vue.ts:31
 msgid "Rename filter"
-msgstr ""
+msgstr "Filtreyi yeniden adlandır"
 
 #: source/tmp/win-assets/FilterTab.vue.ts:32
 msgid "Lua filters allow customization of your Pandoc exports."
-msgstr ""
+msgstr "Lua filtreleri, Pandoc dışa aktarımlarınızı özelleştirmenizi sağlar."
 
 #: source/tmp/win-assets/FilterTab.vue.ts:33
 msgid "Open filters folder"
-msgstr ""
+msgstr "Filtreler klasörünü aç"
 
 #: source/tmp/win-assets/CustomCSS.vue.ts:24
 msgid ""
