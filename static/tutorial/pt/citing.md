@@ -22,7 +22,7 @@ Para começar a citar com o Zettlr, você precisa configurar um banco de dados d
 
 O Zettlr carregará imediatamente o arquivo e você já poderá citar. Vamos dar uma olhada na seguinte citação em bloco, que certamente precisa de uma referência:
 
-> Es findet hier also ein Widerstreit statt, Recht wider Recht, beide gleichmäßig durch das Gesetz des Warenaustauschs besiegelt. **Zwischen gleichen Rechten entscheidet die Gewalt.** Und so stellt sich in der Geschichte der kapitalistischen Produktion die Normierung des Arbeitstags als Kampf um die Schranken des Arbeitstags dar — ein Kampf zwischen dem Gesamtkapitalisten, d.h. der Klasse der Kapitalisten, und dem Gesamtarbeiter, oder der Arbeiterklasse.
+> Es findet hier also eine Antinomie statt, Recht wider Recht, beide gleichmäßig durch das Gesetz des Warenaustausches besiegelt. **Zwischen gleichen Rechten entscheidet die Gewalt**. Und so stellt sich in der Geschichte der kapitalistischen Produktion die Normierung des Arbeitstags als Kampf um die Schranken des Arbeitstags dar — ein Kampf zwischen dem Gesamtkapitalisten, d.h. der Klasse der Kapitalisten, und dem Gesamtarbeiter, oder der Arbeiterklasse.
 
 Esta é a famosa citação “entre direitos iguais, decide a força” de Karl Marx em seu _Capital_, volume 1. Agora vamos adicionar essa citação. Para isso, basta digitar um símbolo `@` onde você deseja inserir a citação. Existem três maneiras de formar citações:
 

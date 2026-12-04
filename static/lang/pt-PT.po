@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zettlr 2.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Zettlr/Zettlr/issues\n"
-"POT-Creation-Date: 2026-09-08 02:34+0000\n"
+"POT-Creation-Date: 2026-11-13 18:43+0100\n"
 "PO-Revision-Date: 2026-03-19 01:25+0000\n"
 "Last-Translator: hugodcnt\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,12 +26,30 @@ msgstr "A indexar %s…"
 msgid "Booting %s…"
 msgstr "A iniciar %s…"
 
-#: source/app/service-providers/citeproc/index.ts:259
-#: source/app/service-providers/citeproc/index.ts:426
+#: source/app/service-providers/citeproc/index.ts:284
+#: source/app/service-providers/citeproc/index.ts:465
 msgid "The citation database could not be loaded"
 msgstr "Não foi possível carregar a base de dados de citações"
 
-#: source/app/service-providers/citeproc/index.ts:413
+#: source/app/service-providers/citeproc/index.ts:359
+msgid "Loading database"
+msgstr ""
+
+#: source/app/service-providers/citeproc/index.ts:360
+#, javascript-format
+msgid "Loading database %s"
+msgstr ""
+
+#: source/app/service-providers/citeproc/index.ts:364
+msgid "Database loaded"
+msgstr ""
+
+#: source/app/service-providers/citeproc/index.ts:365
+#, javascript-format
+msgid "Database %s has been loaded. It contains %s items."
+msgstr ""
+
+#: source/app/service-providers/citeproc/index.ts:452
 #, fuzzy
 msgid "Changes to the library file detected. Reloading …"
 msgstr ""
@@ -84,7 +102,7 @@ msgstr ""
 
 #. Else standard val for new dirs.
 #: source/app/service-providers/commands/dir-new.ts:32
-#: source/tmp/win-main/file-manager/TreeItem.vue.ts:324
+#: source/tmp/win-main/file-manager/TreeItem.vue.ts:325
 msgid "Untitled"
 msgstr "Sem título"
 
@@ -945,7 +963,7 @@ msgstr "Refazer"
 
 #: source/app/service-providers/menu/menu.darwin.ts:347
 #: source/app/service-providers/menu/menu.win32.ts:351
-#: source/common/modules/markdown-editor/context-menu/default-menu.ts:239
+#: source/common/modules/markdown-editor/context-menu/format-items.ts:38
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:49
 #: source/common/modules/window-register/register-default-context.ts:75
 msgid "Cut"
@@ -953,7 +971,7 @@ msgstr "Cortar"
 
 #: source/app/service-providers/menu/menu.darwin.ts:353
 #: source/app/service-providers/menu/menu.win32.ts:357
-#: source/common/modules/markdown-editor/context-menu/default-menu.ts:245
+#: source/common/modules/markdown-editor/context-menu/format-items.ts:44
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:55
 #: source/common/modules/window-register/register-default-context.ts:82
 #: source/tmp/win-main/GlobalSearch.vue.ts:83
@@ -962,14 +980,14 @@ msgstr "Copiar"
 
 #: source/app/service-providers/menu/menu.darwin.ts:358
 #: source/app/service-providers/menu/menu.win32.ts:362
-#: source/common/modules/markdown-editor/context-menu/default-menu.ts:251
+#: source/common/modules/markdown-editor/context-menu/format-items.ts:50
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:61
 msgid "Copy as HTML"
 msgstr "Copiar como HTML"
 
 #: source/app/service-providers/menu/menu.darwin.ts:367
 #: source/app/service-providers/menu/menu.win32.ts:371
-#: source/common/modules/markdown-editor/context-menu/default-menu.ts:257
+#: source/common/modules/markdown-editor/context-menu/format-items.ts:56
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:67
 #: source/common/modules/window-register/register-default-context.ts:88
 msgid "Paste"
@@ -977,14 +995,14 @@ msgstr "Colar"
 
 #: source/app/service-providers/menu/menu.darwin.ts:372
 #: source/app/service-providers/menu/menu.win32.ts:376
-#: source/common/modules/markdown-editor/context-menu/default-menu.ts:263
+#: source/common/modules/markdown-editor/context-menu/format-items.ts:62
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:73
 msgid "Paste without style"
 msgstr "Colar sem formatação"
 
 #: source/app/service-providers/menu/menu.darwin.ts:381
 #: source/app/service-providers/menu/menu.win32.ts:385
-#: source/common/modules/markdown-editor/context-menu/default-menu.ts:272
+#: source/common/modules/markdown-editor/context-menu/format-items.ts:71
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:82
 #: source/common/modules/window-register/register-default-context.ts:98
 msgid "Select all"
@@ -1007,7 +1025,7 @@ msgstr "Procurar em todos os ficheiros"
 
 #: source/app/service-providers/menu/menu.darwin.ts:405
 #: source/app/service-providers/menu/menu.win32.ts:409
-#: source/win-preferences/schema/shortcuts.ts:285
+#: source/win-preferences/schema/shortcuts.ts:307
 msgid "Filter files"
 msgstr "Filtrar ficheiros"
 
@@ -1058,7 +1076,7 @@ msgstr ""
 
 #: source/app/service-providers/menu/menu.darwin.ts:478
 #: source/app/service-providers/menu/menu.win32.ts:463
-#: source/win-preferences/schema/editor.ts:225
+#: source/win-preferences/schema/editor.ts:231
 #, fuzzy
 msgid "Distraction-free mode"
 msgstr ""
@@ -1264,7 +1282,7 @@ msgstr ""
 msgid "Zettlr"
 msgstr ""
 
-#: source/app/service-providers/updates/index.ts:285
+#: source/app/service-providers/updates/index.ts:326
 #, fuzzy
 msgid "Cannot check for update"
 msgstr ""
@@ -1277,7 +1295,7 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Não é possível verificar actualizações"
 
-#: source/app/service-providers/updates/index.ts:286
+#: source/app/service-providers/updates/index.ts:327
 #, fuzzy, javascript-format
 msgid "There was an error while checking for updates. %s: %s"
 msgstr ""
@@ -1286,17 +1304,17 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Ocorreu um erro ao verificar actualizações. %s: %s"
 
-#: source/app/service-providers/updates/index.ts:345
+#: source/app/service-providers/updates/index.ts:396
 #: source/tmp/win-main/App.vue.ts:478 source/tmp/win-main/App.vue.ts:480
 msgid "Update available"
 msgstr "Actualização disponível"
 
-#: source/app/service-providers/updates/index.ts:346
+#: source/app/service-providers/updates/index.ts:397
 #, javascript-format
 msgid "An update to version %s is available!"
 msgstr "Está disponível uma actualização para a versão %s!"
 
-#: source/app/service-providers/updates/index.ts:347
+#: source/app/service-providers/updates/index.ts:398
 #, fuzzy
 msgid ""
 "Please update at your earliest convenience. You can open the updater now, or "
@@ -1309,15 +1327,15 @@ msgstr ""
 "Actualiza assim que puderes. Podes abrir o actualizador agora ou fazê-lo "
 "mais tarde."
 
-#: source/app/service-providers/updates/index.ts:349
+#: source/app/service-providers/updates/index.ts:400
 msgid "Open updater"
 msgstr "Abrir actualizador"
 
-#: source/app/service-providers/updates/index.ts:350
+#: source/app/service-providers/updates/index.ts:401
 msgid "Not now"
 msgstr "Agora não"
 
-#: source/app/service-providers/updates/index.ts:387
+#: source/app/service-providers/updates/index.ts:430
 #, fuzzy, javascript-format
 msgid "Could not check for updates: Server Error (Status code: %s)"
 msgstr ""
@@ -1327,7 +1345,7 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Não foi possível verificar actualizações: Erro do servidor (Código: %s)"
 
-#: source/app/service-providers/updates/index.ts:390
+#: source/app/service-providers/updates/index.ts:433
 #, fuzzy, javascript-format
 msgid "Could not check for updates: Client Error (Status code: %s)"
 msgstr ""
@@ -1337,7 +1355,7 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Não foi possível verificar actualizações: Erro do cliente (Código: %s)"
 
-#: source/app/service-providers/updates/index.ts:393
+#: source/app/service-providers/updates/index.ts:436
 #, fuzzy, javascript-format
 msgid ""
 "Could not check for updates: The server tried to redirect (Status code: %s)"
@@ -1349,41 +1367,22 @@ msgstr ""
 "Não foi possível verificar actualizações: O servidor tentou redireccionar "
 "(Código: %s)"
 
-#. getaddrinfo has reported that the host has not been found.
-#. This normally only happens if the networking interface is
-#. offline. In this case, no need to inform the user every hour.
-#: source/app/service-providers/updates/index.ts:399
-msgid "Could not check for updates: Could not establish connection"
-msgstr ""
-"Não foi possível verificar actualizações: Não foi possível estabelecer "
-"ligação"
-
-#. This can happen if the internet is either really bad or drops during the
-#. connection attempt. In any case, this can happen often with, e.g.,
-#. company VPNs and other firewalls, and would be distracting to see every
-#. hour or so. See #5944 for context.
-#: source/app/service-providers/updates/index.ts:406
-#, fuzzy
-msgid "Could not check for updates: The connection attempt timed out."
-msgstr ""
-"#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
-"Não foi possível verificar actualizações: A tentativa de ligação expirou.\n"
-"#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
-"Não foi possível verificar actualizações: O tempo de ligação expirou."
-
 #. Something else has occurred. GotError objects have a name property.
-#: source/app/service-providers/updates/index.ts:410
+#: source/app/service-providers/updates/index.ts:440
 #, javascript-format
 msgid "Could not check for updates. %s: %s"
 msgstr "Não foi possível verificar actualizações. %s: %s"
 
-#: source/app/service-providers/updates/index.ts:425
-msgid "Could not check for updates: Server hasn't sent any data"
+#: source/app/service-providers/updates/index.ts:447
+#, javascript-format
+msgid "Could not check for updates: %s"
 msgstr ""
-"Não foi possível verificar actualizações: O servidor não enviou quaisquer "
-"dados"
 
-#: source/app/service-providers/updates/index.ts:503
+#: source/app/service-providers/updates/index.ts:462
+msgid "Could not check for updates: Server has sent invalid data"
+msgstr ""
+
+#: source/app/service-providers/updates/index.ts:540
 #, fuzzy
 msgid "The SHA256 checksums file seems to be missing for this release."
 msgstr ""
@@ -1393,7 +1392,7 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "O ficheiro de checksums SHA256 parece estar em falta para esta versão."
 
-#: source/app/service-providers/updates/index.ts:526
+#: source/app/service-providers/updates/index.ts:561
 #, fuzzy, javascript-format
 msgid "Cannot retrieve SHA256 checksums: %s"
 msgstr ""
@@ -1402,18 +1401,7 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Não foi possível obter os checksums SHA256: %s"
 
-#: source/app/service-providers/updates/index.ts:567
-#, fuzzy
-msgid "Could not accept data for application update: Write stream is gone."
-msgstr ""
-"#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
-"Não foi possível aceitar os dados para a actualização da aplicação: o fluxo "
-"de escrita desapareceu.\n"
-"#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
-"Não foi possível aceitar os dados da actualização: O fluxo de escrita "
-"desapareceu."
-
-#: source/app/service-providers/updates/index.ts:622
+#: source/app/service-providers/updates/index.ts:665
 msgid ""
 "Could not verify the integrity of the downloaded update. Please retry or "
 "update manually."
@@ -1421,7 +1409,7 @@ msgstr ""
 "Não foi possível verificar a integridade da actualização descarregada. Por "
 "favor, tenta novamente ou actualiza manualmente."
 
-#: source/app/service-providers/updates/index.ts:634
+#: source/app/service-providers/updates/index.ts:677
 msgid ""
 "The downloaded file has a different checksum than the server reported. "
 "Please retry or update manually."
@@ -1429,7 +1417,7 @@ msgstr ""
 "O ficheiro descarregado tem uma soma de controlo diferente da comunicada "
 "pelo servidor. Por favor, tenta novamente ou actualiza manualmente."
 
-#: source/app/service-providers/updates/index.ts:653
+#: source/app/service-providers/updates/index.ts:696
 #, fuzzy, javascript-format
 msgid "Could not start update. Please retry or update manually. Error was: %s"
 msgstr ""
@@ -1462,12 +1450,12 @@ msgid "Close all"
 msgstr "Fechar tudo"
 
 #: source/app/service-providers/windows/dialog/should-close-all.ts:31
-#: source/tmp/win-main/file-manager/FileTree.vue.ts:199
+#: source/tmp/win-main/file-manager/FileTree.vue.ts:198
 msgid "Close all files"
 msgstr "Fechar todos os ficheiros"
 
 #: source/app/service-providers/windows/dialog/should-close-all.ts:31
-#: source/tmp/win-main/file-manager/FileTree.vue.ts:277
+#: source/tmp/win-main/file-manager/FileTree.vue.ts:276
 msgid "Close all workspaces"
 msgstr "Fechar todas as áreas de trabalho"
 
@@ -1543,64 +1531,68 @@ msgstr "Sem realce"
 msgid "Open PDF for %s"
 msgstr "Abrir PDF de %s"
 
-#: source/common/modules/markdown-editor/context-menu/default-menu.ts:151
+#: source/common/modules/markdown-editor/context-menu/default-menu.ts:149
 msgid "No suggestions"
 msgstr "Sem sugestões"
 
-#: source/common/modules/markdown-editor/context-menu/default-menu.ts:160
+#: source/common/modules/markdown-editor/context-menu/default-menu.ts:158
 msgid "Add to dictionary"
 msgstr "Adicionar ao dicionário"
-
-#: source/common/modules/markdown-editor/context-menu/default-menu.ts:189
-#: source/common/modules/markdown-editor/table-editor/context-menu.ts:25
-#: source/common/modules/markdown-editor/tooltips/formatting-toolbar.ts:44
-#: source/win-preferences/schema/editor.ts:158
-#: source/win-preferences/schema/editor.ts:159
-msgid "Bold"
-msgstr "Negrito"
-
-#: source/common/modules/markdown-editor/context-menu/default-menu.ts:195
-#: source/common/modules/markdown-editor/table-editor/context-menu.ts:31
-msgid "Italic"
-msgstr "Itálico"
-
-#: source/common/modules/markdown-editor/context-menu/default-menu.ts:204
-#: source/common/modules/markdown-editor/table-editor/context-menu.ts:40
-#: source/tmp/win-main/App.vue.ts:402
-msgid "Insert link"
-msgstr "Inserir ligação"
-
-#: source/common/modules/markdown-editor/context-menu/default-menu.ts:210
-msgid "Insert unordered list"
-msgstr "Inserir lista não ordenada"
-
-#: source/common/modules/markdown-editor/context-menu/default-menu.ts:215
-msgid "Insert numbered list"
-msgstr "Inserir lista numerada"
-
-#: source/common/modules/markdown-editor/context-menu/default-menu.ts:220
-#: source/tmp/win-main/App.vue.ts:416
-msgid "Insert task list"
-msgstr "Inserir lista de tarefas"
-
-#: source/common/modules/markdown-editor/context-menu/default-menu.ts:226
-msgid "Insert blockquote"
-msgstr "Inserir bloco de citação"
-
-#: source/common/modules/markdown-editor/context-menu/default-menu.ts:231
-#: source/tmp/win-main/App.vue.ts:423
-msgid "Insert table"
-msgstr "Inserir tabela"
 
 #: source/common/modules/markdown-editor/context-menu/equation-menu.ts:29
 msgid "Copy equation code"
 msgstr "Copiar código da equação"
 
-#: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:101
+#: source/common/modules/markdown-editor/context-menu/format-items.ts:26
+#: source/common/modules/markdown-editor/table-editor/context-menu.ts:25
+#: source/common/modules/markdown-editor/tooltips/formatting-toolbar.ts:44
+#: source/win-preferences/schema/editor.ts:164
+#: source/win-preferences/schema/editor.ts:165
+msgid "Bold"
+msgstr "Negrito"
+
+#: source/common/modules/markdown-editor/context-menu/format-items.ts:32
+#: source/common/modules/markdown-editor/table-editor/context-menu.ts:31
+msgid "Italic"
+msgstr "Itálico"
+
+#: source/common/modules/markdown-editor/context-menu/insert-items.ts:22
+msgid "Insert"
+msgstr ""
+
+#: source/common/modules/markdown-editor/context-menu/insert-items.ts:27
+#: source/common/modules/markdown-editor/table-editor/context-menu.ts:40
+#: source/tmp/win-main/App.vue.ts:402
+msgid "Insert link"
+msgstr "Inserir ligação"
+
+#: source/common/modules/markdown-editor/context-menu/insert-items.ts:33
+msgid "Insert unordered list"
+msgstr "Inserir lista não ordenada"
+
+#: source/common/modules/markdown-editor/context-menu/insert-items.ts:38
+msgid "Insert numbered list"
+msgstr "Inserir lista numerada"
+
+#: source/common/modules/markdown-editor/context-menu/insert-items.ts:43
+#: source/tmp/win-main/App.vue.ts:416
+msgid "Insert task list"
+msgstr "Inserir lista de tarefas"
+
+#: source/common/modules/markdown-editor/context-menu/insert-items.ts:49
+msgid "Insert blockquote"
+msgstr "Inserir bloco de citação"
+
+#: source/common/modules/markdown-editor/context-menu/insert-items.ts:54
+#: source/tmp/win-main/App.vue.ts:423
+msgid "Insert table"
+msgstr "Inserir tabela"
+
+#: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:105
 msgid "Open link"
 msgstr "Abrir ligação"
 
-#: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:108
+#: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:112
 #, fuzzy
 msgid "Copy email address"
 msgstr ""
@@ -1609,30 +1601,30 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Copiar endereço de correio electrónico"
 
-#: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:108
+#: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:112
 msgid "Copy link"
 msgstr "Copiar ligação"
 
-#: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:116
+#: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:120
 msgid "Remove link"
 msgstr "Remover ligação"
 
-#: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:135
+#: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:143
 msgid "Copy image to clipboard"
 msgstr "Copiar imagem para a área de transferência"
 
-#: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:141
+#: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:149
 msgid "Open image"
 msgstr "Abrir imagem"
 
-#: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:147
+#: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:155
 #: source/tmp/win-main/DocumentTabs.vue.ts:482
 #: source/win-main/file-manager/util/dir-item-context.ts:72
 #: source/win-main/file-manager/util/file-item-context.ts:82
 msgid "Reveal in Finder"
 msgstr "Mostrar no Finder"
 
-#: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:147
+#: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:155
 #, fuzzy
 msgid "Open in File Browser"
 msgstr ""
@@ -1650,71 +1642,71 @@ msgid "Zap gremlins"
 msgstr "Eliminar caracteres invisíveis"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:56
-#: source/win-preferences/schema/shortcuts.ts:172
+#: source/win-preferences/schema/shortcuts.ts:194
 msgid "Strip duplicate spaces"
 msgstr "Remover espaços duplicados"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:62
-#: source/win-preferences/schema/shortcuts.ts:179
+#: source/win-preferences/schema/shortcuts.ts:201
 msgid "Italics to quotes"
 msgstr "Itálico para aspas"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:68
-#: source/win-preferences/schema/shortcuts.ts:186
+#: source/win-preferences/schema/shortcuts.ts:208
 msgid "Quotes to italics"
 msgstr "Aspas para itálico"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:74
-#: source/win-preferences/schema/shortcuts.ts:193
+#: source/win-preferences/schema/shortcuts.ts:215
 msgid "Remove excess line breaks"
 msgstr ""
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:83
-#: source/win-preferences/schema/shortcuts.ts:200
+#: source/win-preferences/schema/shortcuts.ts:222
 msgid "Straighten quotes"
 msgstr "Endireitar aspas"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:89
-#: source/win-preferences/schema/shortcuts.ts:207
+#: source/win-preferences/schema/shortcuts.ts:229
 msgid "Convert quotes to Magic Quotes"
 msgstr ""
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:95
-#: source/win-preferences/schema/shortcuts.ts:214
+#: source/win-preferences/schema/shortcuts.ts:236
 msgid "Ensure double quotes"
 msgstr "Assegurar aspas duplas"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:101
-#: source/win-preferences/schema/shortcuts.ts:221
+#: source/win-preferences/schema/shortcuts.ts:243
 msgid "Double quotes to single"
 msgstr "Aspas duplas para simples"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:107
-#: source/win-preferences/schema/shortcuts.ts:228
+#: source/win-preferences/schema/shortcuts.ts:250
 msgid "Single quotes to double"
 msgstr "Aspas simples para duplas"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:116
-#: source/win-preferences/schema/shortcuts.ts:235
+#: source/win-preferences/schema/shortcuts.ts:257
 msgid "Emdash — Add spaces around"
 msgstr "Travessão — Adicionar espaços em redor"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:122
-#: source/win-preferences/schema/shortcuts.ts:242
+#: source/win-preferences/schema/shortcuts.ts:264
 msgid "Emdash — Remove spaces around"
 msgstr "Travessão — Remover espaços em redor"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:131
-#: source/win-preferences/schema/shortcuts.ts:249
+#: source/win-preferences/schema/shortcuts.ts:271
 msgid "To sentence case"
 msgstr "Para maiúscula inicial"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:137
-#: source/win-preferences/schema/shortcuts.ts:256
+#: source/win-preferences/schema/shortcuts.ts:278
 msgid "To title case"
 msgstr "Para formato de título"
 
-#: source/common/modules/markdown-editor/linters/language-tool.ts:269
+#: source/common/modules/markdown-editor/linters/language-tool.ts:403
 msgid "Disable Rule"
 msgstr "Desactivar regra"
 
@@ -1729,7 +1721,7 @@ msgstr "Ir para a referência da nota de rodapé"
 #: source/common/modules/markdown-editor/plugins/project-info-field.ts:76
 #: source/common/modules/markdown-editor/statusbar/info-fields.ts:72
 #: source/tmp/win-main/App.vue.ts:288
-#: source/tmp/win-main/PopoverDocInfo.vue.ts:51
+#: source/tmp/win-main/PopoverDocInfo.vue.ts:32
 #: source/tmp/win-main/file-manager/FileItem.vue.ts:156
 #: source/tmp/win-main/file-manager/FileItem.vue.ts:225
 #, javascript-format
@@ -1739,7 +1731,7 @@ msgstr "%s caracteres"
 #: source/common/modules/markdown-editor/plugins/project-info-field.ts:77
 #: source/common/modules/markdown-editor/statusbar/info-fields.ts:53
 #: source/tmp/win-main/App.vue.ts:289
-#: source/tmp/win-main/PopoverDocInfo.vue.ts:53
+#: source/tmp/win-main/PopoverDocInfo.vue.ts:28
 #: source/tmp/win-main/file-manager/FileItem.vue.ts:158
 #: source/tmp/win-main/file-manager/FileItem.vue.ts:227
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:164
@@ -1753,20 +1745,20 @@ msgstr "%s palavras"
 msgid "This file is part of project \"%s\""
 msgstr "Este ficheiro faz parte do projecto \"%s\""
 
-#: source/common/modules/markdown-editor/renderers/index.ts:140
+#: source/common/modules/markdown-editor/renderers/index.ts:147
 msgid "Preview"
 msgstr "Pré-visualização"
 
-#: source/common/modules/markdown-editor/renderers/index.ts:140
+#: source/common/modules/markdown-editor/renderers/index.ts:147
 msgid "Raw"
 msgstr "Bruto"
 
-#: source/common/modules/markdown-editor/renderers/index.ts:139
+#: source/common/modules/markdown-editor/renderers/index.ts:146
 #, javascript-format
 msgid "Rendering: %s"
 msgstr "A renderizar: %s"
 
-#: source/common/modules/markdown-editor/renderers/index.ts:142
+#: source/common/modules/markdown-editor/renderers/index.ts:149
 msgid "Enable or disable the preview mode for Markdown files by clicking"
 msgstr ""
 "Activa ou desactiva o modo de pré-visualização para ficheiros Markdown "
@@ -1781,12 +1773,35 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Modo de leitura (%s)"
 
-#: source/common/modules/markdown-editor/renderers/render-images.ts:153
+#: source/common/modules/markdown-editor/renderers/render-admonitions.ts:88
+#: source/common/modules/markdown-editor/renderers/render-admonitions.ts:93
+#: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:95
+msgid "Note"
+msgstr "Nota"
+
+#: source/common/modules/markdown-editor/renderers/render-admonitions.ts:89
+msgid "Tip"
+msgstr ""
+
+#: source/common/modules/markdown-editor/renderers/render-admonitions.ts:90
+msgid "Important"
+msgstr ""
+
+#: source/common/modules/markdown-editor/renderers/render-admonitions.ts:91
+#: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:69
+msgid "Warning"
+msgstr "Aviso"
+
+#: source/common/modules/markdown-editor/renderers/render-admonitions.ts:92
+msgid "Caution"
+msgstr ""
+
+#: source/common/modules/markdown-editor/renderers/render-images.ts:165
 #, javascript-format
 msgid "Image not found: %s"
 msgstr "Imagem não encontrada: %s"
 
-#: source/common/modules/markdown-editor/renderers/render-images.ts:228
+#: source/common/modules/markdown-editor/renderers/render-images.ts:253
 msgid "Open image externally"
 msgstr "Abrir imagem externamente"
 
@@ -1794,12 +1809,8 @@ msgstr "Abrir imagem externamente"
 msgid "Could not render Graph:"
 msgstr "Não foi possível renderizar o gráfico:"
 
-#: source/common/modules/markdown-editor/renderers/render-mermaid.ts:52
-msgid "Could not render Graph."
-msgstr ""
-
-#: source/common/modules/markdown-editor/renderers/render-mermaid.ts:75
-#: source/common/modules/markdown-editor/renderers/render-mermaid.ts:90
+#: source/common/modules/markdown-editor/renderers/render-mermaid.ts:73
+#: source/common/modules/markdown-editor/renderers/render-mermaid.ts:88
 msgid "Rendering mermaid graph …"
 msgstr "A renderizar gráfico Mermaid…"
 
@@ -1945,8 +1956,8 @@ msgid "No footnote text found."
 msgstr "Nenhum texto de nota de rodapé encontrado."
 
 #: source/common/modules/markdown-editor/tooltips/formatting-toolbar.ts:49
-#: source/win-preferences/schema/editor.ts:166
-#: source/win-preferences/schema/editor.ts:167
+#: source/win-preferences/schema/editor.ts:172
+#: source/win-preferences/schema/editor.ts:173
 msgid "Italics"
 msgstr "Itálico"
 
@@ -1960,8 +1971,8 @@ msgstr ""
 "Sublinhado"
 
 #: source/common/modules/markdown-editor/tooltips/formatting-toolbar.ts:59
-#: source/win-preferences/schema/editor.ts:174
-#: source/win-preferences/schema/editor.ts:175
+#: source/win-preferences/schema/editor.ts:180
+#: source/win-preferences/schema/editor.ts:181
 msgid "Highlight"
 msgstr "Realce"
 
@@ -2025,6 +2036,10 @@ msgid "Asturian"
 msgstr "Asturiano"
 
 #: source/common/util/map-lang-code.ts:36
+msgid "Azerbaijani"
+msgstr ""
+
+#: source/common/util/map-lang-code.ts:37
 #, fuzzy
 msgid "Belarus"
 msgstr ""
@@ -2033,283 +2048,283 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Bielorusso"
 
-#: source/common/util/map-lang-code.ts:37
+#: source/common/util/map-lang-code.ts:38
 msgid "Bulgarian"
 msgstr "Búlgaro"
 
-#: source/common/util/map-lang-code.ts:38
+#: source/common/util/map-lang-code.ts:39
 msgid "Breton"
 msgstr "Bretão"
 
-#: source/common/util/map-lang-code.ts:39
+#: source/common/util/map-lang-code.ts:40
 msgid "Bosnian"
 msgstr "Bósnio"
 
-#: source/common/util/map-lang-code.ts:40
+#: source/common/util/map-lang-code.ts:41
 msgid "Catalan"
 msgstr "Catalão"
 
-#: source/common/util/map-lang-code.ts:41
+#: source/common/util/map-lang-code.ts:42
 msgid "Catalan (Valencia)"
 msgstr "Catalão (Valência)"
 
-#: source/common/util/map-lang-code.ts:42
+#: source/common/util/map-lang-code.ts:43
 msgid "Czech"
 msgstr "Checo"
 
-#: source/common/util/map-lang-code.ts:43
+#: source/common/util/map-lang-code.ts:44
 msgid "Danish"
 msgstr "Dinamarquês"
 
-#: source/common/util/map-lang-code.ts:44
+#: source/common/util/map-lang-code.ts:45
 msgid "German (Austria)"
 msgstr "Alemão (Áustria)"
 
-#: source/common/util/map-lang-code.ts:45
+#: source/common/util/map-lang-code.ts:46
 msgid "German (Switzerland)"
 msgstr "Alemão (Suíça)"
 
-#: source/common/util/map-lang-code.ts:46
+#: source/common/util/map-lang-code.ts:47
 msgid "German (simple)"
 msgstr "Alemão (simplificado)"
 
-#: source/common/util/map-lang-code.ts:47
+#: source/common/util/map-lang-code.ts:48
 msgid "German (Germany)"
 msgstr "Alemão (Alemanha)"
 
-#: source/common/util/map-lang-code.ts:48
+#: source/common/util/map-lang-code.ts:49
 msgid "German (Luxembourg)"
 msgstr "Alemão (Luxemburgo)"
 
-#: source/common/util/map-lang-code.ts:49
+#: source/common/util/map-lang-code.ts:50
 msgid "German"
 msgstr "Alemão"
 
-#: source/common/util/map-lang-code.ts:50
+#: source/common/util/map-lang-code.ts:51
 msgid "Greek"
 msgstr "Grego"
 
-#: source/common/util/map-lang-code.ts:51
+#: source/common/util/map-lang-code.ts:52
 msgid "English (Australia)"
 msgstr "Inglês (Austrália)"
 
-#: source/common/util/map-lang-code.ts:52
+#: source/common/util/map-lang-code.ts:53
 msgid "English (Canada)"
 msgstr "Inglês (Canadá)"
 
-#: source/common/util/map-lang-code.ts:53
+#: source/common/util/map-lang-code.ts:54
 msgid "English (United Kingdom)"
 msgstr "Inglês (Reino Unido)"
 
-#: source/common/util/map-lang-code.ts:54
+#: source/common/util/map-lang-code.ts:55
 msgid "English (India)"
 msgstr "Inglês (Índia)"
 
-#: source/common/util/map-lang-code.ts:55
+#: source/common/util/map-lang-code.ts:56
 msgid "English (New Zealand)"
 msgstr "Inglês (Nova Zelândia)"
 
-#: source/common/util/map-lang-code.ts:56
+#: source/common/util/map-lang-code.ts:57
 msgid "English (United States)"
 msgstr "Inglês (Estados Unidos)"
 
-#: source/common/util/map-lang-code.ts:57
+#: source/common/util/map-lang-code.ts:58
 msgid "English (South Africa)"
 msgstr "Inglês (África do Sul)"
 
-#: source/common/util/map-lang-code.ts:58
+#: source/common/util/map-lang-code.ts:59
 msgid "English"
 msgstr "Inglês"
 
-#: source/common/util/map-lang-code.ts:59
+#: source/common/util/map-lang-code.ts:60
 msgid "Esperanto"
 msgstr "Esperanto"
 
-#: source/common/util/map-lang-code.ts:60
+#: source/common/util/map-lang-code.ts:61
 msgid "Spanish (Argentina)"
 msgstr "Espanhol (Argentina)"
 
-#: source/common/util/map-lang-code.ts:61
+#: source/common/util/map-lang-code.ts:62
 msgid "Spanish (Spain)"
 msgstr "Espanhol (Espanha)"
 
-#: source/common/util/map-lang-code.ts:62
+#: source/common/util/map-lang-code.ts:63
 msgid "Spanish"
 msgstr "Espanhol"
 
-#: source/common/util/map-lang-code.ts:63
+#: source/common/util/map-lang-code.ts:64
 msgid "Estonian"
 msgstr "Estónio"
 
-#: source/common/util/map-lang-code.ts:64
+#: source/common/util/map-lang-code.ts:65
 msgid "Basque"
 msgstr "Basco"
 
-#: source/common/util/map-lang-code.ts:65
+#: source/common/util/map-lang-code.ts:66
 msgid "Persian (Farsi)"
 msgstr "Persa (Farsi)"
 
-#: source/common/util/map-lang-code.ts:66
+#: source/common/util/map-lang-code.ts:67
 msgid "Finnish"
 msgstr "Finlandês"
 
-#: source/common/util/map-lang-code.ts:67
+#: source/common/util/map-lang-code.ts:68
 msgid "Faroese"
 msgstr "Feroês"
 
-#: source/common/util/map-lang-code.ts:68
+#: source/common/util/map-lang-code.ts:69
 msgid "French (Belgium)"
 msgstr "Francês (Bélgica)"
 
-#: source/common/util/map-lang-code.ts:69
+#: source/common/util/map-lang-code.ts:70
 msgid "French (Switzerland)"
 msgstr "Francês (Suíça)"
 
-#: source/common/util/map-lang-code.ts:70
+#: source/common/util/map-lang-code.ts:71
 msgid "French (France)"
 msgstr "Francês (França)"
 
-#: source/common/util/map-lang-code.ts:71
+#: source/common/util/map-lang-code.ts:72
 msgid "French (Luxembourg)"
 msgstr "Francês (Luxemburgo)"
 
-#: source/common/util/map-lang-code.ts:72
+#: source/common/util/map-lang-code.ts:73
 msgid "French (Principality of Monaco)"
 msgstr "Francês (Principado do Mónaco)"
 
-#: source/common/util/map-lang-code.ts:73
+#: source/common/util/map-lang-code.ts:74
 msgid "French"
 msgstr "Francês"
 
-#: source/common/util/map-lang-code.ts:74
+#: source/common/util/map-lang-code.ts:75
 msgid "Irish"
 msgstr "Irlandês"
 
-#: source/common/util/map-lang-code.ts:75
+#: source/common/util/map-lang-code.ts:76
 msgid "Scottish (Gaelic)"
 msgstr "Escocês (Gaélico)"
 
-#: source/common/util/map-lang-code.ts:76
+#: source/common/util/map-lang-code.ts:77
 msgid "Galician"
 msgstr "Galego"
 
-#: source/common/util/map-lang-code.ts:77
+#: source/common/util/map-lang-code.ts:78
 msgid "Hebrew"
 msgstr "Hebreu"
 
-#: source/common/util/map-lang-code.ts:78
+#: source/common/util/map-lang-code.ts:79
 msgid "Hindi"
 msgstr "Hindi"
 
-#: source/common/util/map-lang-code.ts:79
+#: source/common/util/map-lang-code.ts:80
 msgid "Croatian"
 msgstr "Croata"
 
-#: source/common/util/map-lang-code.ts:80
+#: source/common/util/map-lang-code.ts:81
 msgid "Hungarian"
 msgstr "Húngaro"
 
-#: source/common/util/map-lang-code.ts:81
+#: source/common/util/map-lang-code.ts:82
 msgid "Armenian"
 msgstr "Arménio"
 
-#: source/common/util/map-lang-code.ts:82
+#: source/common/util/map-lang-code.ts:83
 msgid "Indonesian"
 msgstr "Indonésio"
 
-#: source/common/util/map-lang-code.ts:83
+#: source/common/util/map-lang-code.ts:84
 msgid "Icelandic"
 msgstr "Islandês"
 
-#: source/common/util/map-lang-code.ts:84
+#: source/common/util/map-lang-code.ts:85
 msgid "Italian (Switzerland)"
 msgstr "Italiano (Suíça)"
 
-#: source/common/util/map-lang-code.ts:85
+#: source/common/util/map-lang-code.ts:86
 msgid "Italian (Italy)"
 msgstr "Italiano (Itália)"
 
-#: source/common/util/map-lang-code.ts:86
+#: source/common/util/map-lang-code.ts:87
 msgid "Italian"
 msgstr "Italiano"
 
-#: source/common/util/map-lang-code.ts:87
+#: source/common/util/map-lang-code.ts:88
 msgid "Japanese"
 msgstr "Japonês"
 
-#: source/common/util/map-lang-code.ts:88
+#: source/common/util/map-lang-code.ts:89
 msgid "Georgian"
 msgstr "Georgiano"
 
-#: source/common/util/map-lang-code.ts:89
+#: source/common/util/map-lang-code.ts:90
 msgid "Kazakh"
 msgstr "Cazaque"
 
-#: source/common/util/map-lang-code.ts:90
+#: source/common/util/map-lang-code.ts:91
 msgid "Khmer (Cambodia)"
 msgstr "Khmer (Camboja)"
 
-#: source/common/util/map-lang-code.ts:91
+#: source/common/util/map-lang-code.ts:92
 msgid "Korean"
 msgstr "Coreano"
 
-#: source/common/util/map-lang-code.ts:92
+#: source/common/util/map-lang-code.ts:93
 msgid "Latin"
 msgstr "Latim"
 
-#: source/common/util/map-lang-code.ts:93
+#: source/common/util/map-lang-code.ts:94
 msgid "Luxembourgian"
 msgstr "Luxemburguês"
 
-#: source/common/util/map-lang-code.ts:94
+#: source/common/util/map-lang-code.ts:95
 msgid "Lithuanian"
 msgstr "Lituano"
 
-#: source/common/util/map-lang-code.ts:95
+#: source/common/util/map-lang-code.ts:96
 msgid "Latvian"
 msgstr "Letão"
 
-#: source/common/util/map-lang-code.ts:96
+#: source/common/util/map-lang-code.ts:97
 msgid "Macedonian"
 msgstr "Macedónio"
 
-#: source/common/util/map-lang-code.ts:97
+#: source/common/util/map-lang-code.ts:98
 msgid "Mongolian"
 msgstr "Mongol"
 
-#: source/common/util/map-lang-code.ts:98
+#: source/common/util/map-lang-code.ts:99
 msgid "Malaysian (Brunei Darussalam)"
 msgstr "Malaio (Brunei Darussalam)"
 
-#: source/common/util/map-lang-code.ts:99
+#: source/common/util/map-lang-code.ts:100
 msgid "Malaysian (Malaysia)"
 msgstr "Malaio (Malásia)"
 
-#: source/common/util/map-lang-code.ts:100
+#: source/common/util/map-lang-code.ts:101
 msgid "Malaysian"
 msgstr "Malaio"
 
-#: source/common/util/map-lang-code.ts:101
+#: source/common/util/map-lang-code.ts:102
 msgid "Norwegian (Bokmål)"
 msgstr "Norueguês (Bokmål)"
 
-#: source/common/util/map-lang-code.ts:102
+#: source/common/util/map-lang-code.ts:103
 msgid "Nepalese"
 msgstr "Nepalês"
 
-#: source/common/util/map-lang-code.ts:103
+#: source/common/util/map-lang-code.ts:104
 msgid "Dutch (Belgium)"
 msgstr "Neerlandês (Bélgica)"
 
-#: source/common/util/map-lang-code.ts:104
+#: source/common/util/map-lang-code.ts:105
 msgid "Dutch (Netherlands)"
 msgstr "Neerlandês (Países Baixos)"
 
-#: source/common/util/map-lang-code.ts:105
+#: source/common/util/map-lang-code.ts:106
 msgid "Dutch"
 msgstr "Neerlandês"
 
-#: source/common/util/map-lang-code.ts:106
+#: source/common/util/map-lang-code.ts:107
 #, fuzzy
 msgid "Norwegian (Nyorsk)"
 msgstr ""
@@ -2318,43 +2333,43 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Norueguês (Nyorsk)"
 
-#: source/common/util/map-lang-code.ts:107
+#: source/common/util/map-lang-code.ts:108
 msgid "Norwegian"
 msgstr "Norueguês"
 
-#: source/common/util/map-lang-code.ts:108
+#: source/common/util/map-lang-code.ts:109
 msgid "Polish"
 msgstr "Polaco"
 
-#: source/common/util/map-lang-code.ts:109
+#: source/common/util/map-lang-code.ts:110
 msgid "Portuguese (Angola)"
 msgstr "Português (Angola)"
 
-#: source/common/util/map-lang-code.ts:110
+#: source/common/util/map-lang-code.ts:111
 msgid "Portuguese (Brazil)"
 msgstr "Português (Brasil)"
 
-#: source/common/util/map-lang-code.ts:111
+#: source/common/util/map-lang-code.ts:112
 msgid "Portuguese (Mozambique)"
 msgstr "Português (Moçambique)"
 
-#: source/common/util/map-lang-code.ts:112
+#: source/common/util/map-lang-code.ts:113
 msgid "Portuguese (Portugal)"
 msgstr "Português (Portugal)"
 
-#: source/common/util/map-lang-code.ts:113
+#: source/common/util/map-lang-code.ts:114
 msgid "Portuguese"
 msgstr "Português"
 
-#: source/common/util/map-lang-code.ts:114
+#: source/common/util/map-lang-code.ts:115
 msgid "Romanian"
 msgstr "Romeno"
 
-#: source/common/util/map-lang-code.ts:115
+#: source/common/util/map-lang-code.ts:116
 msgid "Russian"
 msgstr "Russo"
 
-#: source/common/util/map-lang-code.ts:116
+#: source/common/util/map-lang-code.ts:117
 #, fuzzy
 msgid "Rwandan (Kinyarwanda)"
 msgstr ""
@@ -2363,73 +2378,73 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Ruanda (Kinyarwanda)"
 
-#: source/common/util/map-lang-code.ts:117
+#: source/common/util/map-lang-code.ts:118
 msgid "Slovakian"
 msgstr "Eslovaco"
 
-#: source/common/util/map-lang-code.ts:118
+#: source/common/util/map-lang-code.ts:119
 msgid "Slovenian"
 msgstr "Esloveno"
 
-#: source/common/util/map-lang-code.ts:119
+#: source/common/util/map-lang-code.ts:120
 msgid "Serbian"
 msgstr "Sérvio"
 
-#: source/common/util/map-lang-code.ts:120
+#: source/common/util/map-lang-code.ts:121
 msgid "Albanian"
 msgstr "Albanês"
 
-#: source/common/util/map-lang-code.ts:121
+#: source/common/util/map-lang-code.ts:122
 msgid "Albanian (Albania)"
 msgstr "Albanês (Albânia)"
 
-#: source/common/util/map-lang-code.ts:122
+#: source/common/util/map-lang-code.ts:123
 msgid "Swedish"
 msgstr "Sueco"
 
-#: source/common/util/map-lang-code.ts:123
+#: source/common/util/map-lang-code.ts:124
 msgid "Tamil (India)"
 msgstr "Tamil (Índia)"
 
-#: source/common/util/map-lang-code.ts:124
+#: source/common/util/map-lang-code.ts:125
 msgid "Thai"
 msgstr "Tailandês"
 
-#: source/common/util/map-lang-code.ts:125
+#: source/common/util/map-lang-code.ts:126
 msgid "Tagalog (Filipino)"
 msgstr "Tagalo (Filipino)"
 
-#: source/common/util/map-lang-code.ts:126
+#: source/common/util/map-lang-code.ts:127
 msgid "Turkish"
 msgstr "Turco"
 
-#: source/common/util/map-lang-code.ts:127
+#: source/common/util/map-lang-code.ts:128
 msgid "Ukrainian"
 msgstr "Ucraniano"
 
-#: source/common/util/map-lang-code.ts:128
+#: source/common/util/map-lang-code.ts:129
 msgid "Urdu"
 msgstr "Urdu"
 
-#: source/common/util/map-lang-code.ts:129
+#: source/common/util/map-lang-code.ts:130
 msgid "Vietnamese"
 msgstr "Vietnamita"
 
 #. NOTE: According to ISO 639-2, while hsb and dsb denote Higher and Lower
 #. Sorbian, wen denotes the language family as such
-#: source/common/util/map-lang-code.ts:132
+#: source/common/util/map-lang-code.ts:133
 msgid "Sorbian"
 msgstr "Sórbio"
 
-#: source/common/util/map-lang-code.ts:133
+#: source/common/util/map-lang-code.ts:134
 msgid "Chinese (China)"
 msgstr "Chinês (China)"
 
-#: source/common/util/map-lang-code.ts:134
+#: source/common/util/map-lang-code.ts:135
 msgid "Chinese (Taiwan)"
 msgstr "Chinês (Taiwan)"
 
-#: source/common/util/map-lang-code.ts:135
+#: source/common/util/map-lang-code.ts:136
 msgid "Chinese"
 msgstr "Chinês"
 
@@ -2933,14 +2948,22 @@ msgid "%s matches across %s files"
 msgstr "%s correspondências em %s ficheiros"
 
 #: source/tmp/win-main/PopoverDocInfo.vue.ts:21
+msgid "Document"
+msgstr ""
+
+#: source/tmp/win-main/PopoverDocInfo.vue.ts:22
+msgid "Selections"
+msgstr ""
+
+#: source/tmp/win-main/PopoverDocInfo.vue.ts:23
 msgid "words"
 msgstr "palavras"
 
-#: source/tmp/win-main/PopoverDocInfo.vue.ts:22
+#: source/tmp/win-main/PopoverDocInfo.vue.ts:24
 msgid "characters"
 msgstr "caracteres"
 
-#: source/tmp/win-main/PopoverDocInfo.vue.ts:23
+#: source/tmp/win-main/PopoverDocInfo.vue.ts:25
 msgid "No open document"
 msgstr "Nenhum documento aberto"
 
@@ -3113,8 +3136,8 @@ msgstr ""
 
 #: source/tmp/win-main/PopoverTable.vue.ts:30
 #, javascript-format
-msgid "Table size: %s &times; %s"
-msgstr "Tamanho da tabela: %s &times; %s"
+msgid "Table size: %s × %s"
+msgstr ""
 
 #: source/tmp/win-main/PopoverTags.vue.ts:39
 #: source/win-preferences/schema/spellchecking.ts:227
@@ -3148,7 +3171,7 @@ msgstr ""
 
 #: source/tmp/win-main/file-manager/FileItem.vue.ts:140
 #: source/tmp/win-main/file-manager/FileItem.vue.ts:142
-#: source/tmp/win-main/file-manager/FileTree.vue.ts:65
+#: source/tmp/win-main/file-manager/FileTree.vue.ts:64
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:51
 msgid "Files"
 msgstr "Ficheiros"
@@ -3164,7 +3187,7 @@ msgid "Words"
 msgstr "Palavras"
 
 #: source/tmp/win-main/file-manager/FileList.vue.ts:62
-#: source/tmp/win-main/file-manager/FileTree.vue.ts:68
+#: source/tmp/win-main/file-manager/FileTree.vue.ts:67
 msgid "No results"
 msgstr "Sem resultados"
 
@@ -3186,7 +3209,7 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Directório vazio"
 
-#: source/tmp/win-main/file-manager/FileTree.vue.ts:66
+#: source/tmp/win-main/file-manager/FileTree.vue.ts:65
 #, fuzzy
 msgid "Workspaces"
 msgstr ""
@@ -3195,7 +3218,7 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Áreas de trabalho"
 
-#: source/tmp/win-main/file-manager/FileTree.vue.ts:67
+#: source/tmp/win-main/file-manager/FileTree.vue.ts:66
 #, fuzzy
 msgid "No open files or folders"
 msgstr ""
@@ -3204,27 +3227,27 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Nenhuns ficheiros ou pastas abertos"
 
-#: source/tmp/win-main/file-manager/FileTree.vue.ts:69
+#: source/tmp/win-main/file-manager/FileTree.vue.ts:68
 msgid "Hide files"
 msgstr "Ocultar ficheiros"
 
-#: source/tmp/win-main/file-manager/FileTree.vue.ts:70
+#: source/tmp/win-main/file-manager/FileTree.vue.ts:69
 msgid "Show files"
 msgstr "Mostrar ficheiros"
 
-#: source/tmp/win-main/file-manager/FileTree.vue.ts:71
+#: source/tmp/win-main/file-manager/FileTree.vue.ts:70
 msgid "Hide workspaces"
 msgstr "Ocultar áreas de trabalho"
 
-#: source/tmp/win-main/file-manager/FileTree.vue.ts:72
+#: source/tmp/win-main/file-manager/FileTree.vue.ts:71
 msgid "Show workspaces"
 msgstr "Mostrar áreas de trabalho"
 
-#: source/tmp/win-main/file-manager/FileTree.vue.ts:73
+#: source/tmp/win-main/file-manager/FileTree.vue.ts:72
 msgid "Switch to automatic sorting"
 msgstr "Mudar para ordenação automática"
 
-#: source/tmp/win-main/file-manager/FileTree.vue.ts:264
+#: source/tmp/win-main/file-manager/FileTree.vue.ts:263
 #, fuzzy
 msgid "Collapse workspaces"
 msgstr ""
@@ -3233,7 +3256,7 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Recolher áreas de trabalho"
 
-#: source/tmp/win-main/file-manager/FileTree.vue.ts:264
+#: source/tmp/win-main/file-manager/FileTree.vue.ts:263
 #, fuzzy
 msgid "Collapse subfolders"
 msgstr ""
@@ -3242,11 +3265,11 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Recolher subpastas"
 
-#: source/tmp/win-main/file-manager/FileTree.vue.ts:269
+#: source/tmp/win-main/file-manager/FileTree.vue.ts:268
 msgid "Sort workspaces…"
 msgstr "Ordenar áreas de trabalho…"
 
-#: source/tmp/win-main/file-manager/TreeItem.vue.ts:85
+#: source/tmp/win-main/file-manager/TreeItem.vue.ts:86
 msgid "Enter a name"
 msgstr "Introduz um nome"
 
@@ -3348,10 +3371,6 @@ msgstr "Sucesso"
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:68
 msgid "Error"
 msgstr "Erro"
-
-#: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:69
-msgid "Warning"
-msgstr "Aviso"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:70
 msgid "Bell"
@@ -3471,10 +3490,6 @@ msgstr "Biblioteca"
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:94
 msgid "Bug"
 msgstr "Bug"
-
-#: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:95
-msgid "Note"
-msgstr "Nota"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:96
 msgid "Lightbulb"
@@ -4165,7 +4180,7 @@ msgid "Insert Image from Clipboard"
 msgstr "Inserir imagem da área de transferência"
 
 #: source/tmp/win-paste-image/App.vue.ts:58
-#: source/win-preferences/schema/editor.ts:275
+#: source/win-preferences/schema/editor.ts:281
 msgid "Image size"
 msgstr "Tamanho da imagem"
 
@@ -5351,6 +5366,10 @@ msgstr ""
 "Renderizar divs e spans do Pandoc"
 
 #: source/win-preferences/schema/editor.ts:130
+msgid "Render admonitions"
+msgstr ""
+
+#: source/win-preferences/schema/editor.ts:136
 #, fuzzy
 msgid "Render horizontal rules"
 msgstr ""
@@ -5359,13 +5378,13 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Renderizar regras horizontais"
 
-#: source/win-preferences/schema/editor.ts:139
+#: source/win-preferences/schema/editor.ts:145
 msgid "Show Markdown syntax when the cursor is adjacent or inside an element"
 msgstr ""
 "Mostrar a sintaxe Markdown quando o cursor está adjacente ou dentro de um "
 "elemento"
 
-#: source/win-preferences/schema/editor.ts:140
+#: source/win-preferences/schema/editor.ts:146
 #, fuzzy
 msgid ""
 "If disabled, the editor will not show the Markdown syntax if the cursor is "
@@ -5378,22 +5397,22 @@ msgstr ""
 "Se desactivado, o editor não mostrará a sintaxe Markdown quando o cursor "
 "estiver adjacente ao elemento."
 
-#: source/win-preferences/schema/editor.ts:146
+#: source/win-preferences/schema/editor.ts:152
 msgid "Default Formatting Characters"
 msgstr "Caracteres de formatação predefinidos"
 
-#: source/win-preferences/schema/editor.ts:147
+#: source/win-preferences/schema/editor.ts:153
 msgid ""
 "Select the characters Zettlr should use when marking text as bold or italic."
 msgstr ""
 "Selecciona os caracteres que o Zettlr deve usar ao marcar texto como negrito "
 "ou itálico."
 
-#: source/win-preferences/schema/editor.ts:183
+#: source/win-preferences/schema/editor.ts:189
 msgid "Markdown Style"
 msgstr "Estilo Markdown"
 
-#: source/win-preferences/schema/editor.ts:184
+#: source/win-preferences/schema/editor.ts:190
 #, fuzzy
 msgid "Check your Markdown documents for style issues"
 msgstr ""
@@ -5402,7 +5421,7 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Verificar problemas de estilo nos teus documentos Markdown"
 
-#: source/win-preferences/schema/editor.ts:189
+#: source/win-preferences/schema/editor.ts:195
 #, fuzzy
 msgid "Enable Markdown Linter"
 msgstr ""
@@ -5411,11 +5430,11 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Activar verificador de estilo Markdown"
 
-#: source/win-preferences/schema/editor.ts:195
+#: source/win-preferences/schema/editor.ts:201
 msgid "Table Editor"
 msgstr "Editor de tabelas"
 
-#: source/win-preferences/schema/editor.ts:207
+#: source/win-preferences/schema/editor.ts:213
 #, fuzzy
 msgid ""
 "The Table Editor is an interactive interface that simplifies creation and "
@@ -5431,11 +5450,11 @@ msgstr ""
 "edição de tabelas. Fornece botões para funções comuns e trata da formatação "
 "Markdown."
 
-#: source/win-preferences/schema/editor.ts:212
+#: source/win-preferences/schema/editor.ts:218
 msgid "Status bar"
 msgstr "Barra de estado"
 
-#: source/win-preferences/schema/editor.ts:213
+#: source/win-preferences/schema/editor.ts:219
 #, fuzzy
 msgid ""
 "The status bar is a section for various quick controls and shows information "
@@ -5450,11 +5469,11 @@ msgstr ""
 "informação sobre o documento actual. Aparece tanto no editor Markdown como "
 "no de código."
 
-#: source/win-preferences/schema/editor.ts:219
+#: source/win-preferences/schema/editor.ts:225
 msgid "Show status bar"
 msgstr "Mostrar barra de estado"
 
-#: source/win-preferences/schema/editor.ts:226
+#: source/win-preferences/schema/editor.ts:232
 msgid ""
 "Customize the appearance of the editor when the distraction-free mode is "
 "active."
@@ -5462,7 +5481,7 @@ msgstr ""
 "Personaliza a aparência do editor quando o modo livre de distracções está "
 "activo."
 
-#: source/win-preferences/schema/editor.ts:232
+#: source/win-preferences/schema/editor.ts:238
 #, fuzzy
 msgid "Mute non-focused lines in distraction-free mode"
 msgstr ""
@@ -5471,7 +5490,7 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Esbater linhas não focadas no modo sem distracções"
 
-#: source/win-preferences/schema/editor.ts:237
+#: source/win-preferences/schema/editor.ts:243
 #, fuzzy
 msgid "Hide toolbar in distraction-free mode"
 msgstr ""
@@ -5480,19 +5499,19 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Ocultar barra de ferramentas no modo sem distracções"
 
-#: source/win-preferences/schema/editor.ts:243
+#: source/win-preferences/schema/editor.ts:249
 msgid "Word counter"
 msgstr "Contador de palavras"
 
-#: source/win-preferences/schema/editor.ts:249
+#: source/win-preferences/schema/editor.ts:255
 msgid "Show character count instead of word count"
 msgstr "Mostrar contagem de caracteres em vez de contagem de palavras"
 
-#: source/win-preferences/schema/editor.ts:255
+#: source/win-preferences/schema/editor.ts:261
 msgid "Readability mode"
 msgstr "Modo de legibilidade"
 
-#: source/win-preferences/schema/editor.ts:256
+#: source/win-preferences/schema/editor.ts:262
 #, fuzzy
 msgid "Choose the algorithm to calculate readability scores."
 msgstr ""
@@ -5501,11 +5520,11 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Escolhe o algoritmo para calcular os índices de legibilidade."
 
-#: source/win-preferences/schema/editor.ts:263
+#: source/win-preferences/schema/editor.ts:269
 msgid "Readability Algorithm:"
 msgstr "Algoritmo de legibilidade:"
 
-#: source/win-preferences/schema/editor.ts:276
+#: source/win-preferences/schema/editor.ts:282
 #, fuzzy
 msgid ""
 "Restrict images to a percentage of the available editor width and height."
@@ -5517,32 +5536,32 @@ msgstr ""
 "Restringir imagens a uma percentagem da largura e altura disponíveis no "
 "editor."
 
-#: source/win-preferences/schema/editor.ts:282
+#: source/win-preferences/schema/editor.ts:288
 msgid "Restrict width to %s %"
 msgstr "Restringir largura a %s %"
 
-#: source/win-preferences/schema/editor.ts:289
+#: source/win-preferences/schema/editor.ts:295
 msgid "Restrict height to %s %"
 msgstr "Restringir altura a %s %"
 
-#: source/win-preferences/schema/editor.ts:297
+#: source/win-preferences/schema/editor.ts:303
 msgid "Font size"
 msgstr "Tamanho da letra"
 
-#: source/win-preferences/schema/editor.ts:303
+#: source/win-preferences/schema/editor.ts:309
 msgid "Font size in pixels:"
 msgstr ""
 
-#: source/win-preferences/schema/editor.ts:310
+#: source/win-preferences/schema/editor.ts:316
 msgid "Indentation"
 msgstr ""
 
 #. TODO
-#: source/win-preferences/schema/editor.ts:313
+#: source/win-preferences/schema/editor.ts:319
 msgid "Adjust your editor indentation settings"
 msgstr ""
 
-#: source/win-preferences/schema/editor.ts:317
+#: source/win-preferences/schema/editor.ts:323
 #, fuzzy
 msgid "Tab size (in number of spaces)"
 msgstr ""
@@ -5551,11 +5570,11 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Tamanho do tab (em número de espaços)"
 
-#: source/win-preferences/schema/editor.ts:324
+#: source/win-preferences/schema/editor.ts:330
 msgid "Indent using tabs instead of spaces"
 msgstr "Indentar usando tabulações em vez de espaços"
 
-#: source/win-preferences/schema/editor.ts:329
+#: source/win-preferences/schema/editor.ts:335
 #, fuzzy
 msgid "Always indent the current line when pressing Tab"
 msgstr ""
@@ -5564,7 +5583,7 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Indentar sempre a linha actual ao pressionar Tab"
 
-#: source/win-preferences/schema/editor.ts:330
+#: source/win-preferences/schema/editor.ts:336
 msgid ""
 "Zettlr always indents the line for list items. Turn this setting on to "
 "always indent any line."
@@ -5572,28 +5591,28 @@ msgstr ""
 "O Zettlr indenta sempre a linha em itens de lista. Activa esta definição "
 "para indentar sempre qualquer linha."
 
-#: source/win-preferences/schema/editor.ts:336
+#: source/win-preferences/schema/editor.ts:342
 msgid "Snippet Autocompletion"
 msgstr ""
 
 #. TODO
-#: source/win-preferences/schema/editor.ts:339
+#: source/win-preferences/schema/editor.ts:345
 msgid "Control the snippet autocompletion functionality"
 msgstr ""
 
-#: source/win-preferences/schema/editor.ts:344
+#: source/win-preferences/schema/editor.ts:350
 msgid "Autocomplete trigger character:"
 msgstr ""
 
-#: source/win-preferences/schema/editor.ts:354
+#: source/win-preferences/schema/editor.ts:360
 msgid "Suggest emojis during autocompletion"
 msgstr "Sugerir emojis durante o preenchimento automático"
 
-#: source/win-preferences/schema/editor.ts:360
+#: source/win-preferences/schema/editor.ts:366
 msgid "Other settings"
 msgstr "Outras definições"
 
-#: source/win-preferences/schema/editor.ts:366
+#: source/win-preferences/schema/editor.ts:372
 #, fuzzy
 msgid "Show formatting toolbar when text is selected"
 msgstr ""
@@ -5602,7 +5621,7 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Mostrar barra de formatação quando o texto está seleccionado"
 
-#: source/win-preferences/schema/editor.ts:371
+#: source/win-preferences/schema/editor.ts:377
 #, fuzzy
 msgid "Show line numbers for Markdown files"
 msgstr ""
@@ -5611,23 +5630,23 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Mostrar números de linha nos ficheiros Markdown"
 
-#: source/win-preferences/schema/editor.ts:376
+#: source/win-preferences/schema/editor.ts:382
 msgid "Highlight whitespace"
 msgstr "Destacar espaços em branco"
 
-#: source/win-preferences/schema/editor.ts:381
+#: source/win-preferences/schema/editor.ts:387
 msgid "Show link previews"
 msgstr "Mostrar pré-visualizações de ligações"
 
-#: source/win-preferences/schema/editor.ts:386
+#: source/win-preferences/schema/editor.ts:392
 msgid "Accept autocomplete suggestion with Enter"
 msgstr ""
 
-#: source/win-preferences/schema/editor.ts:391
+#: source/win-preferences/schema/editor.ts:397
 msgid "Accept autocomplete suggestion with Tab"
 msgstr ""
 
-#: source/win-preferences/schema/editor.ts:397
+#: source/win-preferences/schema/editor.ts:403
 msgid "Automatically close matching character pairs"
 msgstr "Fechar automaticamente pares de caracteres correspondentes"
 
@@ -5997,28 +6016,16 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Abrir automaticamente os ficheiros exportados com sucesso"
 
-#: source/win-preferences/schema/import-export.ts:75
-msgid "Enforce highlight extension on export"
-msgstr "Forçar extensão de realce na exportação"
-
 #: source/win-preferences/schema/import-export.ts:76
-msgid ""
-"When enabled, Zettlr will automatically enable the \"mark\"-extension when "
-"exporting Markdown files."
-msgstr ""
-"Quando activa, o Zettlr activará automaticamente a extensão \"mark\" ao "
-"exportar ficheiros Markdown."
-
-#: source/win-preferences/schema/import-export.ts:82
 msgid "Remove tags from files when exporting"
 msgstr "Remover etiquetas dos ficheiros ao exportar"
 
-#: source/win-preferences/schema/import-export.ts:88
+#: source/win-preferences/schema/import-export.ts:82
 #: source/win-preferences/schema/zettelkasten.ts:46
 msgid "Internal links"
 msgstr "Ligações internas"
 
-#: source/win-preferences/schema/import-export.ts:91
+#: source/win-preferences/schema/import-export.ts:85
 #, fuzzy
 msgid "Remove internal links completely"
 msgstr ""
@@ -6027,7 +6034,7 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Remover ligações internas completamente"
 
-#: source/win-preferences/schema/import-export.ts:92
+#: source/win-preferences/schema/import-export.ts:86
 #, fuzzy
 msgid "Unlink internal links"
 msgstr ""
@@ -6036,24 +6043,24 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Desligar ligações internas"
 
-#: source/win-preferences/schema/import-export.ts:93
+#: source/win-preferences/schema/import-export.ts:87
 msgid "Don't touch internal links"
 msgstr "Não alterar as ligações internas"
 
-#: source/win-preferences/schema/import-export.ts:99
+#: source/win-preferences/schema/import-export.ts:93
 msgid "Destination folder for exported files"
 msgstr "Pasta de destino para ficheiros exportados"
 
 #. TODO: Add info-strings
-#: source/win-preferences/schema/import-export.ts:103
+#: source/win-preferences/schema/import-export.ts:97
 msgid "Temporary folder"
 msgstr "Pasta temporária"
 
-#: source/win-preferences/schema/import-export.ts:104
+#: source/win-preferences/schema/import-export.ts:98
 msgid "Same as file location"
 msgstr "Mesma localização do ficheiro"
 
-#: source/win-preferences/schema/import-export.ts:105
+#: source/win-preferences/schema/import-export.ts:99
 #, fuzzy
 msgid "Ask for folder when exporting"
 msgstr ""
@@ -6062,7 +6069,7 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Pedir pasta ao exportar"
 
-#: source/win-preferences/schema/import-export.ts:111
+#: source/win-preferences/schema/import-export.ts:105
 msgid ""
 "Warning! Files in the temporary folder are regularly deleted. Choosing the "
 "same location as the file overwrites files with identical filenames if they "
@@ -6072,11 +6079,11 @@ msgstr ""
 "a mesma localização do ficheiro substitui ficheiros com nomes idênticos, "
 "caso estes já existam."
 
-#: source/win-preferences/schema/import-export.ts:116
+#: source/win-preferences/schema/import-export.ts:110
 msgid "Custom export commands"
 msgstr "Comandos de exportação personalizados"
 
-#: source/win-preferences/schema/import-export.ts:117
+#: source/win-preferences/schema/import-export.ts:111
 msgid ""
 "Specify custom commands to run the exporter with. Each command receives as "
 "its first argument the file or project folder to be exported."
@@ -6084,7 +6091,7 @@ msgstr ""
 "Especifica comandos personalizados para correr o exportador. Cada comando "
 "recebe como primeiro argumento o ficheiro ou a pasta do projecto a exportar."
 
-#: source/win-preferences/schema/import-export.ts:125
+#: source/win-preferences/schema/import-export.ts:119
 #, fuzzy
 msgid "Display name"
 msgstr ""
@@ -6093,59 +6100,101 @@ msgstr ""
 "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
 "Nome a apresentar"
 
-#: source/win-preferences/schema/import-export.ts:125
+#: source/win-preferences/schema/import-export.ts:119
 msgid "Command"
 msgstr "Comando"
 
+#: source/win-preferences/schema/import-export.ts:129
+msgid "Pandoc Extensions"
+msgstr ""
+
+#: source/win-preferences/schema/import-export.ts:130
+msgid ""
+"Add support for certain Markdown syntax elements during exports. We "
+"recommend to keep all enabled, unless you know what you are doing."
+msgstr ""
+
+#: source/win-preferences/schema/import-export.ts:136
+msgid "Mark extension"
+msgstr ""
+
+#: source/win-preferences/schema/import-export.ts:137
+msgid "Enable support for ==highlighted== text."
+msgstr ""
+
+#: source/win-preferences/schema/import-export.ts:142
+msgid "Alerts extension"
+msgstr ""
+
+#: source/win-preferences/schema/import-export.ts:143
+msgid "Enable support for admonitions (also known as alerts or callouts)."
+msgstr ""
+
 #: source/win-preferences/schema/shortcuts.ts:122
-msgid "Table Shortcuts"
+msgid "Editor Shortcuts"
 msgstr ""
 
 #: source/win-preferences/schema/shortcuts.ts:123
-msgid "Customize the available table shortcuts for the editor."
+msgid "Customize available editor shortcuts."
 msgstr ""
 
 #: source/win-preferences/schema/shortcuts.ts:129
-msgid "Align Markdown table under cursor"
+msgid "Find next search result"
 msgstr ""
 
 #: source/win-preferences/schema/shortcuts.ts:136
-msgid "Align table column left"
+msgid "Find previous search result"
 msgstr ""
 
-#: source/win-preferences/schema/shortcuts.ts:143
-msgid "Align table column center"
+#: source/win-preferences/schema/shortcuts.ts:144
+msgid "Table Shortcuts"
 msgstr ""
 
-#: source/win-preferences/schema/shortcuts.ts:150
-msgid "Align table column right"
+#: source/win-preferences/schema/shortcuts.ts:145
+msgid "Customize the available table shortcuts for the editor."
+msgstr ""
+
+#: source/win-preferences/schema/shortcuts.ts:151
+msgid "Align Markdown table under cursor"
 msgstr ""
 
 #: source/win-preferences/schema/shortcuts.ts:158
-msgid "Transform Shortcuts"
-msgstr ""
-
-#: source/win-preferences/schema/shortcuts.ts:159
-msgid "Assign shortcuts to your frequently used text transformations here."
+msgid "Align table column left"
 msgstr ""
 
 #: source/win-preferences/schema/shortcuts.ts:165
+msgid "Align table column center"
+msgstr ""
+
+#: source/win-preferences/schema/shortcuts.ts:172
+msgid "Align table column right"
+msgstr ""
+
+#: source/win-preferences/schema/shortcuts.ts:180
+msgid "Transform Shortcuts"
+msgstr ""
+
+#: source/win-preferences/schema/shortcuts.ts:181
+msgid "Assign shortcuts to your frequently used text transformations here."
+msgstr ""
+
+#: source/win-preferences/schema/shortcuts.ts:187
 msgid "Zap Gremlins"
 msgstr ""
 
-#: source/win-preferences/schema/shortcuts.ts:264
+#: source/win-preferences/schema/shortcuts.ts:286
 msgid "UI Shortcuts"
 msgstr ""
 
-#: source/win-preferences/schema/shortcuts.ts:265
+#: source/win-preferences/schema/shortcuts.ts:287
 msgid "Customize general user interface shortcuts here."
 msgstr ""
 
-#: source/win-preferences/schema/shortcuts.ts:271
+#: source/win-preferences/schema/shortcuts.ts:293
 msgid "Switch to next tab"
 msgstr ""
 
-#: source/win-preferences/schema/shortcuts.ts:278
+#: source/win-preferences/schema/shortcuts.ts:300
 msgid "Switch to previous tab"
 msgstr ""
 
@@ -6537,6 +6586,49 @@ msgstr ""
 #: source/win-preferences/schema/zettelkasten.ts:98
 msgid "Path to folder"
 msgstr "Caminho para a pasta"
+
+#, javascript-format
+#~ msgid "Table size: %s &times; %s"
+#~ msgstr "Tamanho da tabela: %s &times; %s"
+
+#~ msgid "Could not check for updates: Could not establish connection"
+#~ msgstr ""
+#~ "Não foi possível verificar actualizações: Não foi possível estabelecer "
+#~ "ligação"
+
+#, fuzzy
+#~ msgid "Could not check for updates: The connection attempt timed out."
+#~ msgstr ""
+#~ "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
+#~ "Não foi possível verificar actualizações: A tentativa de ligação "
+#~ "expirou.\n"
+#~ "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
+#~ "Não foi possível verificar actualizações: O tempo de ligação expirou."
+
+#~ msgid "Could not check for updates: Server hasn't sent any data"
+#~ msgstr ""
+#~ "Não foi possível verificar actualizações: O servidor não enviou quaisquer "
+#~ "dados"
+
+#, fuzzy
+#~ msgid "Could not accept data for application update: Write stream is gone."
+#~ msgstr ""
+#~ "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
+#~ "Não foi possível aceitar os dados para a actualização da aplicação: o "
+#~ "fluxo de escrita desapareceu.\n"
+#~ "#-#-#-#-#  pt-PT.po (Zettlr 2.3.0)  #-#-#-#-#\n"
+#~ "Não foi possível aceitar os dados da actualização: O fluxo de escrita "
+#~ "desapareceu."
+
+#~ msgid "Enforce highlight extension on export"
+#~ msgstr "Forçar extensão de realce na exportação"
+
+#~ msgid ""
+#~ "When enabled, Zettlr will automatically enable the \"mark\"-extension "
+#~ "when exporting Markdown files."
+#~ msgstr ""
+#~ "Quando activa, o Zettlr activará automaticamente a extensão \"mark\" ao "
+#~ "exportar ficheiros Markdown."
 
 #~ msgid "Remove line breaks"
 #~ msgstr "Remover quebras de linha"

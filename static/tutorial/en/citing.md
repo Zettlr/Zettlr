@@ -18,7 +18,7 @@ To begin citing with Zettlr, you’ll need to set up a references database, [whi
 
 Zettlr will immediately load the file and you’re able to cite. Let’s have a look at the following blockquote, which certainly needs a citation:
 
-> Es findet hier also ein Widerstreit statt, Recht wider Recht, beide gleichmäßig durch das Gesetz des Warenaustauschs besiegelt. **Zwischen gleichen Rechten entscheidet die Gewalt.** Und so stellt sich in der Geschichte der kapitalistischen Produktion die Normierung des Arbeitstags als Kampf um die Schranken des Arbeitstags dar — ein Kampf zwischen dem Gesamtkapitalisten, d.h. der Klasse der Kapitalisten, und dem Gesamtarbeiter, oder der Arbeiterklasse.
+> Es findet hier also eine Antinomie statt, Recht wider Recht, beide gleichmäßig durch das Gesetz des Warenaustausches besiegelt. **Zwischen gleichen Rechten entscheidet die Gewalt**. Und so stellt sich in der Geschichte der kapitalistischen Produktion die Normierung des Arbeitstags als Kampf um die Schranken des Arbeitstags dar — ein Kampf zwischen dem Gesamtkapitalisten, d.h. der Klasse der Kapitalisten, und dem Gesamtarbeiter, oder der Arbeiterklasse.
 
 This is the famous “between equal rights, force decides”-quote from Karl Marx in his _Capital_, volume 1. Let’s now add this citation. To do so, simply type an `@` symbol where you want to add a citation. There are three ways to form citations:
 

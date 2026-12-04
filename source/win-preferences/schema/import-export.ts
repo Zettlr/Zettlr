@@ -70,12 +70,6 @@ export function getImportExportFields (): PreferencesFieldset[] {
           label: trans('Automatically open successfully exported files'),
           model: 'export.autoOpenExportedFiles'
         },
-        {
-          type: 'checkbox',
-          label: trans('Enforce highlight extension on export'),
-          info: trans('When enabled, Zettlr will automatically enable the "mark"-extension when exporting Markdown files.'),
-          model: 'export.enforceMarkSupport'
-        },
         { type: 'separator' },
         {
           type: 'checkbox',
@@ -114,20 +108,40 @@ export function getImportExportFields (): PreferencesFieldset[] {
     },
     {
       title: trans('Custom export commands'),
-      infoString: trans('Specify custom commands to run the exporter with. Each command receives as its first argument the file or project folder to be exported.'),
+      infoString: trans('Specify custom commands to run the exporter with. Each command receives as its first argument the file or project folder to be exported. If necessary, you may also have Zettlr run a command in the shell.'),
       group: PreferencesGroups.ImportExport,
       help: undefined, // TODO
       fields: [
         {
           type: 'list',
           valueType: 'record',
-          keyNames: [ 'displayName', 'command' ],
-          columnLabels: [ trans('Display name'), trans('Command') ],
+          keyNames: [ 'displayName', 'command', 'shell' ],
+          columnLabels: [ trans('Display name'), trans('Command'), trans('Shell') ],
           model: 'export.customCommands',
           deletable: true,
           searchable: true,
           addable: true,
           editable: true
+        }
+      ]
+    },
+    {
+      title: trans('Pandoc Extensions'),
+      infoString: trans('Add support for certain Markdown syntax elements during exports. We recommend to keep all enabled, unless you know what you are doing.'),
+      group: PreferencesGroups.ImportExport,
+      help: undefined,
+      fields: [
+        {
+          type: 'checkbox',
+          label: trans('Mark extension'),
+          info: trans('Enable support for ==highlighted== text.'),
+          model: 'export.forceEnableExtensions.mark'
+        },
+        {
+          type: 'checkbox',
+          label: trans('Alerts extension'),
+          info: trans('Enable support for admonitions (also known as alerts or callouts).'),
+          model: 'export.forceEnableExtensions.alerts'
         }
       ]
     }

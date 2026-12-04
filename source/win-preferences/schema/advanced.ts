@@ -51,7 +51,7 @@ export function getAdvancedFields (config: ConfigOptions): PreferencesFieldset[]
           type: 'text',
           model: 'newFileNamePattern',
           info: trans('Available variables: %s', '%id, %Y, %y, %M, %D, %W, %h, %m, %s, %o, %X, %uuid4'),
-          reset: '%id.md',
+          reset: '%id',
           group: 'advanced'
         },
         { type: 'separator' },
@@ -301,6 +301,23 @@ export function getAdvancedFields (config: ConfigOptions): PreferencesFieldset[]
           model: 'system.iframeWhitelist',
           deletable: true,
           columnLabels: [trans('Hostname')],
+          searchable: true,
+          searchLabel: trans('Filter')
+        }
+      ]
+    },
+    {
+      title: trans('Allowed URI protocols'),
+      infoString: trans('Some links can cause your computer to perform actions such as controlling other apps. Zettlr always asks you to confirm before following untrusted links. The list below lists all previously trusted protocols.'),
+      group: PreferencesGroups.Advanced,
+      help: undefined, // TODO
+      fields: [
+        {
+          type: 'list',
+          valueType: 'simpleArray',
+          model: 'system.allowedURIProtocols',
+          deletable: true,
+          columnLabels: [trans('Protocol')],
           searchable: true,
           searchLabel: trans('Filter')
         }

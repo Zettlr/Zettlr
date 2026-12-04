@@ -1,6 +1,290 @@
 # Upcoming
 
-## Note: Dropping Support for OS Versions in Next Release
+## GUI and Functionality
+
+- We have corrected a citation error in the "citing" section of the Zettlr
+  tutorial. The provided Marx-quote was correctly attributed to the German
+  edition of the Marx-Engels-Werke (MEW) [2017/1962], page 249, but the wording
+  was taken from a different edition of the book that used "Widerstreit" in
+  place of "Antinomie." This error has now been rectified across all tutorial
+  files. Notably, the translator of the French tutorial located the official
+  French translation of *Le Capital* and thus already used the correct French
+  translation, "une antinomie." We would like to apologize for this mishap.
+- The 32x32px and 16x16px PNG app icons were accidentally cut off. They have now
+  been re-exported to avoid the cut off. This has primarily affected Linux
+  distributions which have displayed one of these two sizes as application
+  icons (see repository `flathub/com.zettlr.Zettlr`, #76).
+
+## Under the Hood
+
+(Nothing here)
+
+# 4.11.0
+
+## GUI and Functionality
+
+- **Feature**: Zettlr now supports retrieving the accent color from the D-Bus
+  system, meaning that on many Linux desktop environments, it should now pick up
+  your personal accent color.
+- **Security** (GHSA-qp9r-5xcv-35gx): Custom export commands now have an
+  additional setting, `shell`, which, if enabled, runs your commands in a shell.
+  This was the case previously for all commands, but to reduce the attack
+  surface and provide a more complete fix for the existing advisory, this
+  setting has now changed to false by default. If a custom command requires a
+  shell to function, you will need to explicitly allow this with the new
+  parameter in your preferences -> Import/Export -> Custom Commands.
+- **Security** (GHSA-4c93-g77j-cx8w): When opening links, Zettlr now checks the
+  protocol of the link, and asks you to confirm whether it should actually
+  follow the link. This introduces transparency into links coming from external
+  documents and allows you to open only links that you trust. By default, it
+  only trusts http(s) links. This prevents potential data exfiltration (i.e.,
+  via protocols such as SMB) as well as tricking you into accidentally
+  triggering actions in other apps via deep-links. You can permanently trust
+  certain protocols, and remove trusted protocols from the advanced preferences
+  similar to how iframe whitelisting works.
+- **Change**: The keyboard shortcuts pertaining to inserting and toggling
+  comments have been partially restored to previous Zettlr behavior, partially
+  harmonized with the behavior in other editors (#6655). Now there are two
+  explicit shortcuts: one inserts a comment at the cursor position, and one
+  toggles commenting of entire lines. The shortcut to toggle commenting of
+  entire lines has been kept at the common shortcut `Cmd/Ctrl-/`, while the
+  shortcut to insert comments has been moved. It no longer triggers with
+  `Cmd/Ctrl-Shift-C`, and instead now uses `Cmd/Ctrl-Alt-M`, which is the
+  default shortcut to insert comments in Google Docs and Word (only online, the
+  Desktop app does not have a shortcut assigned, maybe because someone forgot to
+  include it). The latter shortcut can be customized to either restore the
+  previous shortcut, or maybe move it to how LibreOffice does it, which is
+  `Cmd/Ctrl-Alt-C`. But that would then conflict with copying the selection as
+  HTML (which has precedence and as such would prevent the shortcut from ever
+  triggering the comment insertion). Keyboards are fun!
+- Fixed image prerendering within table cells (#6672).
+- The update dialog now includes explicit reference to Zettlr so that
+  identifying the source of the update notification becomes easier (#6664).
+- Fixed Mermaid charts defaulting to the light theme until the dark mode setting
+  has been changed after the fact (#5763).
+- Fixed an issue that prevented search inputs on macOS in the toolbar to not
+  work.
+- Improved the log window design and layout.
+
+## Under the Hood
+
+- GHSA-qp9r-5xcv-35gx: Completely address security advisory by using `shescape`
+  to properly quote or escape all arguments passed to custom commands so that
+  attacker-controlled shell injections are caught. Additionally, custom commands
+  now do not run in a shell by default anymore, and the user is advised to only
+  enable shell access for commands that require it.
+- GHSA-4c93-g77j-cx8w: Zettlr now applies link filtering and only opens such
+  links with `shell.openExternal` that use known and trusted protocols. For any
+  other links, the user is first prompted to avoid accidental behavior and
+  information leakage.
+- Update chokidar to `v6.0.0`.
+- Moved `get-system-colors.ts` utility file into the appearance provider.
+- Replace the `md5` package with native node.js functionality (#6658).
+- Replace the `uuid` package with native node.js functionality (#6660).
+- Replace the `rimraf` package with native node.js functionality (#6665).
+- Remove the `fsevents` dependency, as it is no longer used by chokidar (#6661).
+  For packagers, this also removes the `BUNDLE_FSEVENTS` build-time env-var.
+- Remove several unused development dependencies (#6659).
+- Allow the protocol `safe-file` in DOMPurify runs to facilitate Zettlr-internal
+  image prerendering.
+- The logger now prints details for any level of event to the console during
+  development.
+- Replace the `Mod` key representation in the shortcut controls with `Meta`, and
+  appropriately expand/contract the `Mod` key per platform.
+
+# 4.10.0
+
+## GUI and Functionality
+
+- **Feature**: The context menus for links and images now also feature various
+  items that may be useful for formatting aspects of the link/image descriptions
+  (#6417).
+- **Feature**: Make the "find next" and "find previous" commands of the editor
+  search configurable. Previously, both `Mod-g` and `F3` would move to the next
+  search result, but after implementing custom shortcuts, these two commands
+  were left unconfigurable and hard-coded to `Mod-g`. These are now configurable
+  so that you can change the default keybinding of `Mod-g` to `F3` if you wish
+  (#6575).
+- **Feature**: The LanguageTool linter now also lints text-only properties in
+  the frontmatter, using the same language as the rest of the document. This
+  allows spotting issues with these metadata fields as well. Currently, the
+  linter includes in its detection the following properties:
+    - `title`
+    - `subtitle`
+    - `abstract`
+    - `abstract-title`
+    - `description`
+    - `shorttitle`
+    - `shortsubtitle`
+    - `thanks`
+- **Change**: The styles and layouts of various UI components have been
+  adjusted. The following components should now look mostly the same across all
+  operating systems:
+    - Toolbar
+    - File Tree
+    - Sidebar
+- **Change**: Removed the `.md` extension from the default new filename pattern
+  in the Advanced Preferences menu. This pattern is used as the filename, so the
+  extension is unnecessary. Previously, creating a new file with the default
+  pattern would result in the `.md` extension being added twice to markdown
+  files, or added incorrectly to non-markdown files. Existing users should
+  update the pattern manually by removing `.md` from it. For new installations,
+  the pattern will be correct. (#6638).
+- **Change**: The layout of the document information popover is now improved.
+  We have moved the bold styling over to the actually important parts, improved
+  legibility of the popover, and included more information -- notably,
+  regardless of which unit (words or characters) you select in the preferences,
+  the popover will now display both numbers, with your preferred one clearly
+  visible.
+- Fixed a misaligned size distribution between the file manager, editor view,
+  and sidebar. Now, when double-clicking the dividers between these three
+  components, they will resize so that both sidebars take up 20% of the window
+  width, as opposed to a distribution of 20% for the file manager and ca. 15%
+  for the sidebar. This way, both sidebars of the main window are visually
+  equally sized.
+- Fixed a bug where Zettlr would *never* load attachments from your main
+  database if that database was in `BibTeX` or `BibLaTeX` format, as a small
+  logical error made the relevant code for retrieving attachments never find the
+  database in memory and thus would always fall back to attempting to contact
+  Zotero, which would, logically, fail for JabRef users (#6619).
+- Library loading on boot is now asynchronous, also we register a
+  long-running task during database loads to visualize especially the loading of
+  large library files.
+- Fixed a bug that prevented Mermaid diagrams from rendering due to an
+  underlying bug in the new API (#6625).
+- Fixed an issue that would cause full-text searches to start even as the input
+  field was still composing non-latin text (#6597; #6604).
+- Fixed the spacing on the changelog entries to make it more pleasant to read.
+- Fixed an issue that could, under the right circumstances, write unusual values
+  for resized split views into the configuration, necessitating a configuration
+  modification to render Zettlr usable again (#5829).
+- Fixes various issues pertaining to keywords/tags which are present in YAML
+  frontmatters of files. Zettlr now again correctly detects these and they are
+  clickable, yielding a search for keywords, which also includes keywords with
+  spaces (#2443; #2590; #4498; see PR #6496).
+- Fixed a 404-link to an old documentation page in the onboarding dialog.
+- Fixed the LanguageTool language overrides. Previously, if you wanted to change
+  the language in which LanguageTool would check your document via the `lang`
+  property (e.g., `lang: fr` to force French instead of autodetection), you had
+  to reload the entire document. Now changes are detected on the fly as you
+  modify the `lang` property in the YAML frontmatter.
+- Fixed the styles of both subscripts (e.g., `H~2~O`) and superscripts (e.g.,
+  `2^10^`). Previously, both types of elements were not displayed using a
+  small font and set to super or sub alignment.
+- The formatting characters for subscripts and superscripts are now
+  appropriately hidden if "Render emphasis" is turned on.
+- Fixed many of the newly customizable shortcuts which would mostly work on just
+  macOS, since we accidentally declared the Mac-specific Command-key to be part
+  of the shortcut, instead of also providing an alternative with the Control
+  key. We remain puzzled why nobody complained about this issue since it
+  affected quite a few important shortcuts. (If you are reading this right now,
+  you're not included in this statement ;).
+
+## Under the Hood
+
+- Update Electron to `v44.10`.
+- Update Pandoc to `v3.14`. **Caution**: Pandoc 3.13 has switched its underlying
+  YAML parser. For the most part, this change should not affect you, but it
+  could if you relied on odd behavior of YAML, such as treating `no` as `false`
+  instead of a string. If you receive errors during exports, this is a potential
+  cause.
+- Update the `gettext-parser` to `v10`.
+- Added error-handling code in case titlebar overlays cannot be set for windows
+  (see #6417).
+- Exchanged `biblatex-csl-converter` with `bibliojson`.
+- Refactor the splash screen to silence an error caused by a benign race
+  condition during the boot sequence.
+- Pin the AppImage toolset in Electron builder to use a more modern one which
+  depends on fuse3 instead of the depcecated fuse2 library. This change must be
+  reverted once Electron builder is updated to v27 (#6632).
+- Refactored the `render-code` plugin to allow for a generic set of persistent
+  decorators for various elements.
+
+# 4.9.0
+
+## Deprecation: macOS 12 and Ubuntu 17.04 no longer supported
+
+This release updates Electron, Zettlr's underlying application framework, to
+version 44. This means that Zettlr will no longer run on macOS 12 or Ubuntu
+17.04 or earlier. If you run such a system, please consider updating your
+computer to continue using Zettlr.
+
+## GUI and Functionality
+
+- **Feature**: Zettlr now correctly renders images that have been defined using
+  the reference-style variant. So instead of only rendering images in the form
+  `![alt text](url)`, it can now also render reference style images in the form
+  `![alt text][reference]`, with the reference being defined elsewhere (#663).
+- Fixed an issue where a URL in an image caption would be improperly treated as
+  the image source (#6594).
+- Fixed an issue where toggling a task mark would scroll the viewport back to
+  the cursor position. Now, the viewport does not scroll when a task mark is
+  toggled, though the cursor position is retained (#6603).
+- Fixed an issue that would cause jumping of the editor content upon externally
+  modifying a file (#6531; #6543).
+- Fixed an issue that caused excessive "failed to check for updates" errors
+  (#6574).
+- Fixed an issue preventing files with non-lowercase extensions from showing up
+  and being correctly treated by Zettlr (#6613).
+- Fixed a bug that would cause the statusbars of split views visible on top of
+  distraction-free views when using a split-view layout (#6581).
+- The Table Editor now uses the wrapper element's height instead of just the
+  table element's. This might further improve issues with the editor jumping
+  around as large tables and documents with many tables are edited (#5732).
+- Fixed a startup crash when a workspace contains an Electron `.asar` archive
+  (#6551).
+- Fixed an issue where the menubar controls would overlap the window controls on
+  Linux (#6633)
+
+## Under the Hood
+
+- Update Electron to `v44.9.1`. This drops macOS 12 and Ubuntu 17.04.
+  Furthermore, this includes a mitigation for the vulnerable eMudhra
+  certificates (see GitHub Advisory `GHSA-jr5w-w6x2-84p9`).
+- Update Pandoc to `v3.12.1`. This changes how admonitions/alerts are rendered
+  and may require updates to your custom template CSS for HTML exports.
+- Upgrade Mermaid to `v12.1.0`.
+- Centralized update check logic.
+- Fully switched the update provider from the outdated `got` dependency to both
+  pure `fetch` (where necessary) or `ky` (where convenient).
+- Move the link preview generation to `ky`.
+- Fully remove all dependencies on `got`, and remove the module entirely.
+- Ensure VS Code uses the workspace's TypeScript version instead of the built-in
+  one to avoid issues where the linter sees different issues than VS Code.
+
+# 4.8.0
+
+## Admonitions
+
+After more than six years in the making, we are proud to announce admonitions as
+a new feature for Zettlr. The app now supports the more and more common syntax
+that GitHub and other Markdown editors already support, using Blockquotes with a
+custom header. You can create `note`s, `tip`s, `warning`s, `important` blocks,
+and `caution` blocks like so:
+
+```markdown
+> [!note] This is the note's title
+> This is the content of the note.
+```
+
+The title after the keyword is optional, and you can use both uppercase keywords
+and lowercase keywords.
+
+Zettlr comes with a built-in renderer so that you can immediately see what the
+admonitions might look like upon export (note that the final styling depends on
+the export option chosen and support for this type of element). The renderer can
+be enabled or disabled exactly like the existing renderers.
+
+When you "copy" a selection that contains an admonition using the "with style"
+option, Zettlr will transform the admonition correctly, but whether the
+admonition retains its styles depend on the application into which you paste
+this code.
+
+Note that admonition support upon exporting requires the `alerts` extension. You
+can enable it manually in your export profile configuration, or enforce support
+(where available) via the export settings.
+
+## Deprecation Note: Dropping Support for OS Versions in Next Release
 
 This is the last Zettlr release shipping with Electron version 43. The next
 release will switch to Electrion version 44, which drops support for the
@@ -14,9 +298,29 @@ Zettlr ships if you are affected by this change.
 
 ## GUI and Functionality
 
+- **Feature**: Admonitions are here! Zettlr now supports a broad range of
+  admonitions (sometimes also referred to as alerts or callouts). You can use
+  admonitions to emphasize certain content in your documents using Blockquote
+  syntax with a special header (see PR. #6497 for details). This closes a long-
+  standing feature request (#532). Some notes:
+  * Admonitions come with support of five keywords: `note` (gray), `tip`
+    (green), `warning` (yellow), `important` (purple), and `caution` (red).
+  * Zettlr supports custom titles for admonitions (full compatibility with other
+    popular Markdown editors).
+  * The app ships with a renderer for admonitions that you can turn on and off
+    just like any other renderer.
+  * Note that, to make admonitions survive exports, you will need to enable the
+    `alerts`-extension of Pandoc in the `reader` of the profile in question.
+  * Zettlr will use similar HTML-syntax when you copy text with admonitions
+    using the "Copy with Styles" option, but whether this survives pasting into
+    other applications depends on support on their side.
 - **Feature**: You can now choose whether you want to automatically accept the
   selected autocomplete suggestion when pressing `Tab`, `Enter`, both, or
   disable automatic accepting entirely (#6485).
+- **Change**: The old `mark` setting has been replaced by a new settings
+  category that enforces support for several Pandoc extensions during export. If
+  you have disabled the `mark` support in the import/export settings previously,
+  you will need to disable this again after updating Zettlr.
 - **Change**: Fixed a fundamental issue with the full-text search that would
   turn **AND**-searches implicitly into **OR** searches. If you relied on how
   the full-text search actually worked, and not how it was described in the
@@ -29,7 +333,7 @@ Zettlr ships if you are affected by this change.
 - Improved the custom title bar style on both Linux (if native appearance is
   turned off) and Windows. Here's what changed:
   1. The logo is now an actual element rather than background, and has been
-     scaled down to better fit into the menu bar
+     scaled down to better fit into the menu bar.
   2. The window controls now use a transparent background and a light/dark color
      depending on which theme the app is currently using.
   3. Improved the spacing around the menu items to make them less menacing.
@@ -64,10 +368,16 @@ Zettlr ships if you are affected by this change.
   operator (#6517).
 - Fixed an issue that prevented inserting a new row when the cursor is placed in
   the final row of the table (#6512; #6513).
+- Fixed an issue where literal curly braces at the end of a table cell (or a
+  line) were swallowed as invalid Pandoc attributes, causing the text inside
+  them to disappear (#6563).
 
 ## Under the Hood
 
 - Update Electron to `v43.6.0`.
+- Zettlr now checks whether a Pandoc extension it seeks to enable during export
+  is actually supported by the reader to avoid errors when, e.g., using the
+  `commonmark` reader which does not support the `mark` extension.
 - Updates to the translations are now deterministic (#6538). This causes minimal
   diffs between iterations and should also reduce the risks for merge conflicts
   between open translation PRs and POT update PRs.

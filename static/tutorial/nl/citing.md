@@ -18,7 +18,7 @@ Om te kunnen citeren in Zettlr moet je eerst een referentiedatabase instellen, [
 
 Zettlr zal het bestand meteen laden zodat je er nu uit kan citeren. Hieronder zie je een blokcitaat dat zeker een verwijzing nodig heeft:
 
-> Es findet hier also ein Widerstreit statt, Recht wider Recht, beide gleichmäßig durch das Gesetz des Warenaustauschs besiegelt. **Zwischen gleichen Rechten entscheidet die Gewalt.** Und so stellt sich in der Geschichte der kapitalistischen Produktion die Normierung des Arbeitstags als Kampf um die Schranken des Arbeitstags dar — ein Kampf zwischen dem Gesamtkapitalisten, d.h. der Klasse der Kapitalisten, und dem Gesamtarbeiter, oder der Arbeiterklasse.
+> Es findet hier also eine Antinomie statt, Recht wider Recht, beide gleichmäßig durch das Gesetz des Warenaustausches besiegelt. **Zwischen gleichen Rechten entscheidet die Gewalt**. Und so stellt sich in der Geschichte der kapitalistischen Produktion die Normierung des Arbeitstags als Kampf um die Schranken des Arbeitstags dar — ein Kampf zwischen dem Gesamtkapitalisten, d.h. der Klasse der Kapitalisten, und dem Gesamtarbeiter, oder der Arbeiterklasse.
 
 Dit is het beroemde citaat "tussen gelijke rechten beslist de macht" van Karl Marx in het eerste volume van zijn _Kapitaal_. Laten we hieraan nu een verwijzing toevoegen. Typ daarvoor gewoon een apenstaartje (`@`) op de plaats waar je de verwijzing wilt invoegen. Er zijn drie manieren om verwijzingen vorm te geven:
 

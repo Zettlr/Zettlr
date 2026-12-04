@@ -33,7 +33,7 @@ export type EditorShortcutName = 'autocomplete-invoke'|'autocomplete-accept'|
   'selection-undo'|'selection-redo'|'selection-line'|'selection-parent-syntax'|
   'selection-indent'|'selection-all'|
   // Editing commands
-  'edit-toggle-comment'|'edit-toggle-block-comment'|
+  'edit-insert-comment'|'edit-toggle-comment'|
   // Transformations
   'tr-zap-gremlins'|'tr-strip-duplicate-spaces'|'tr-sentence-case'|
   'tr-italics-to-quotes'|'tr-quotes-to-italics'|'tr-remove-line-breaks'|
@@ -59,31 +59,31 @@ export interface CustomEditorShortcut {
 export const defaultKeybindings: Record<EditorShortcutName, DefaultShortcut> = {
   'autocomplete-invoke': { key: 'Ctrl-Space' },
   'autocomplete-accept': { key: 'Enter' },
-  'md-insert-link': { key: 'Mod-k' },
-  'md-insert-image': { key: 'Mod-Alt-i', mac: 'Mod-Shift-i' },
-  'md-insert-footnote': { key: 'Mod-Alt-f', mac: 'Mod-Alt-r' },
+  'md-insert-link': { key: 'Ctrl-k', mac: 'Mod-k' },
+  'md-insert-image': { key: 'Ctrl-Alt-i', mac: 'Mod-Shift-i' },
+  'md-insert-footnote': { key: 'Ctrl-Alt-f', mac: 'Mod-Alt-r' },
   'md-highlight': { key: 'Ctrl-Shift-h' },
-  'search-find-next': { key: 'Mod-g' },
-  'search-find-previous': { key: 'Mod-Shift-g' },
-  'search-select-matches': { key: 'Mod-Shift-l' },
-  'search-go-to-line': { key: 'Mod-Alt-g' },
-  'search-select-next': { key: 'Mod-d' },
+  'search-find-next': { key: 'Ctrl-g', mac: 'Mod-g' },
+  'search-find-previous': { key: 'Ctrl-Shift-g', mac: 'Mod-Shift-g' },
+  'search-select-matches': { key: 'Ctrl-Shift-l', mac: 'Mod-Shift-l' },
+  'search-go-to-line': { key: 'Ctrl-Alt-g', mac: 'Mod-Alt-g' },
+  'search-select-next': { key: 'Ctrl-d', mac: 'Mod-d' },
   'folding-fold-at-cursor': { key: 'Ctrl-Shift-[', mac: 'Cmd-Alt-[' },
   'folding-unfold-at-cursor': { key: 'Ctrl-Shift-]', mac: 'Cmd-Alt-]' },
   'folding-fold-all': { key: 'Ctrl-Alt-[' },
   'folding-unfold-all': { key: 'Ctrl-Alt-]' },
-  'table-align': { key: 'Mod-Shift-a' },
+  'table-align': { key: 'Ctrl-Shift-a', mac: 'Mod-Shift-a' },
   'table-align-col-left': {},
   'table-align-col-center': {},
   'table-align-col-right': {},
   'selection-undo': { key: 'Mod-u' },
   'selection-redo': { key: 'Alt-u', mac: 'Mod-Shift-u' },
   'selection-line': { key: 'Alt-l', mac: 'Ctrl-l' },
-  'selection-parent-syntax': { key: 'Mod-i' },
-  'selection-indent': { key: 'Mod-Alt-\\' },
+  'selection-parent-syntax': { mac: 'Mod-i' },
+  'selection-indent': { mac: 'Mod-Alt-\\' },
   'selection-all': {},
-  'edit-toggle-comment': { key: 'Mod-/' },
-  'edit-toggle-block-comment': { key: 'Mod-C' },
+  'edit-insert-comment': { key: 'Mod-Alt-m' }, // Can insert comments at the cursor
+  'edit-toggle-comment': { key: 'Mod-/' }, // Always comments out entire lines
   'tr-double-quotes-to-single': {},
   'tr-single-quotes-to-double': {},
   'tr-emdash-add-spaces': {},
