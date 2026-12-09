@@ -35,21 +35,21 @@ msgstr "引用データベースを読み込めませんでした"
 
 #: source/app/service-providers/citeproc/index.ts:359
 msgid "Loading database"
-msgstr ""
+msgstr "引用データベースを読み込み中"
 
 #: source/app/service-providers/citeproc/index.ts:360
 #, javascript-format
 msgid "Loading database %s"
-msgstr ""
+msgstr "引用データベース %s を読み込み中"
 
 #: source/app/service-providers/citeproc/index.ts:364
 msgid "Database loaded"
-msgstr ""
+msgstr "引用データベースを読み込みました"
 
 #: source/app/service-providers/citeproc/index.ts:365
 #, javascript-format
 msgid "Database %s has been loaded. It contains %s items."
-msgstr ""
+msgstr "引用データベース %s を読み込みました。%s 件のアイテムが含まれています。"
 
 #: source/app/service-providers/citeproc/index.ts:452
 msgid "Changes to the library file detected. Reloading …"
@@ -1288,7 +1288,7 @@ msgstr "斜体"
 
 #: source/common/modules/markdown-editor/context-menu/insert-items.ts:22
 msgid "Insert"
-msgstr ""
+msgstr "挿入"
 
 #: source/common/modules/markdown-editor/context-menu/insert-items.ts:27
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:40
@@ -2564,11 +2564,11 @@ msgstr "%s 件が %s ファイルに一致"
 
 #: source/tmp/win-main/PopoverDocInfo.vue.ts:21
 msgid "Document"
-msgstr ""
+msgstr "ドキュメント"
 
 #: source/tmp/win-main/PopoverDocInfo.vue.ts:22
 msgid "Selections"
-msgstr ""
+msgstr "選択範囲"
 
 #: source/tmp/win-main/PopoverDocInfo.vue.ts:23
 msgid "words"
@@ -2702,7 +2702,7 @@ msgstr "詳細な統計…"
 #: source/tmp/win-main/PopoverTable.vue.ts:30
 #, javascript-format
 msgid "Table size: %s × %s"
-msgstr ""
+msgstr "表のサイズ: %s × %s"
 
 #: source/tmp/win-main/PopoverTags.vue.ts:39
 #: source/win-preferences/schema/spellchecking.ts:227
@@ -4966,19 +4966,19 @@ msgstr ""
 
 #: source/win-preferences/schema/shortcuts.ts:122
 msgid "Editor Shortcuts"
-msgstr ""
+msgstr "エディタのショートカット"
 
 #: source/win-preferences/schema/shortcuts.ts:123
 msgid "Customize available editor shortcuts."
-msgstr ""
+msgstr "利用可能なエディタのショートカットをカスタマイズします。"
 
 #: source/win-preferences/schema/shortcuts.ts:129
 msgid "Find next search result"
-msgstr ""
+msgstr "次の検索結果"
 
 #: source/win-preferences/schema/shortcuts.ts:136
 msgid "Find previous search result"
-msgstr ""
+msgstr "前の検索結果"
 
 #: source/win-preferences/schema/shortcuts.ts:144
 msgid "Table Shortcuts"
