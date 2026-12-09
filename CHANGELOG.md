@@ -14,6 +14,8 @@
   been re-exported to avoid the cut off. This has primarily affected Linux
   distributions which have displayed one of these two sizes as application
   icons (see repository `flathub/com.zettlr.Zettlr`, #76).
+- Updated translations:
+  - `tr-TR` (#6691)
 
 ## Under the Hood
 
