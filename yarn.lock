@@ -6125,6 +6125,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"dompurify@npm:^3.5.1":
+  version: 3.5.1
+  resolution: "dompurify@npm:3.5.1"
+  dependencies:
+    "@types/trusted-types": "npm:^2.0.7"
+  dependenciesMeta:
+    "@types/trusted-types":
+      optional: true
+  checksum: 10/c992394444b553fcfbb85adeca336503d62e822d64c8b5231206367b21cd8c0679fef03fa7dea3e611fb0552ccaf4d7eb3744464107f5394ce42deaa862d4f4f
+  languageName: node
+  linkType: hard
+
 "domutils@npm:^2.5.2, domutils@npm:^2.8.0":
   version: 2.8.0
   resolution: "domutils@npm:2.8.0"
@@ -15133,7 +15145,7 @@ __metadata:
     cross-env: "npm:^10.1.0"
     css-loader: "npm:^7.1.5"
     d3: "npm:^7.9.2"
-    dompurify: "npm:^3.4.17"
+    dompurify: "npm:^3.5.1"
     electron: "npm:^44.10.2"
     electron-builder: "npm:^26.18.1"
     electron-devtools-installer: "npm:^4.0.0"
