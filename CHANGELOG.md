@@ -16,6 +16,7 @@
   icons (see repository `flathub/com.zettlr.Zettlr`, #76).
 - Updated translations:
   - `tr-TR` (#6691)
+  - `ja-JP` (#6696)
 
 ## Under the Hood
 
