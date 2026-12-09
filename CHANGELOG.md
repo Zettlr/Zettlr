@@ -20,7 +20,7 @@
 
 ## Under the Hood
 
-(Nothing here)
+- Upgrade Electron to `v44.12.0`.
 
 # 4.11.0
 

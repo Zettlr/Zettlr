@@ -6308,7 +6308,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"electron@npm:^44.10.2":
+"electron@npm:^44.12.0":
   version: 44.12.0
   resolution: "electron@npm:44.12.0"
   dependencies:
@@ -15129,7 +15129,7 @@ __metadata:
     css-loader: "npm:^7.1.5"
     d3: "npm:^7.9.2"
     dompurify: "npm:^3.5.1"
-    electron: "npm:^44.10.2"
+    electron: "npm:^44.12.0"
     electron-builder: "npm:^26.18.1"
     electron-devtools-installer: "npm:^4.0.0"
     eslint: "npm:^10.14.0"

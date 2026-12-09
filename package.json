@@ -181,7 +181,7 @@
     "copy-webpack-plugin": "^14.0.0",
     "cross-env": "^10.1.0",
     "css-loader": "^7.1.5",
-    "electron": "^44.10.2",
+    "electron": "^44.12.0",
     "electron-builder": "^26.18.1",
     "electron-devtools-installer": "^4.0.0",
     "eslint": "^10.14.0",
