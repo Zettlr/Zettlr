@@ -17,7 +17,7 @@
 
 import { type Candidate } from './find-lang-candidates'
 import path from 'path'
-import * as bcp47 from 'bcp-47/index.js'
+import * as bcp47 from 'bcp-47'
 import fs from 'fs'
 import isFile from './is-file'
 import { app } from 'electron'
@@ -28,23 +28,41 @@ export interface LangFileMetadata {
 
 /**
  * Enumerates all language files available to load, based on the given search paths.
- * @param  {Array} [paths=[]] An array of paths to search for. Optional.
- * @return {Array}       An array containing metadata for all found files.
+ * @param   {string[]}  searchPaths  An array of paths to search for. Defaults to the standard locations of translation files
+ *
+ * @return  {Array}                  An array containing metadata for all found files.
  */
-export default function enumLangFiles (paths = [ path.join(app.getPath('userData'), '/lang'), path.join(__dirname, '/lang') ]): Array<Candidate & LangFileMetadata> {
+export default function enumLangFiles (searchPaths?: string[]): Array<Candidate & LangFileMetadata> {
+  if (searchPaths === undefined) {
+    searchPaths = [
+      // Custom user-defined translations, if available. Must be first to
+      // override built-in languages.
+      path.join(app.getPath('userData'), '/lang'),
+      // Built-in languages.
+      path.join(__dirname, '/lang')
+    ]
+  }
   // Now go through all search paths and enumerate all available files of interest
   const candidates = []
-  for (const p of paths) {
-    for (const file of fs.readdirSync(p)) {
+  for (const searchPath of searchPaths) {
+    for (const file of fs.readdirSync(searchPath)) {
+      const absPath = path.join(searchPath, file)
       // Sanity checks
-      if (!isFile(path.join(p, file)) || path.extname(file) !== '.po') {
+      if (!isFile(absPath) || path.extname(file.toLowerCase()) !== '.po') {
         continue
       }
 
       const schema = bcp47.parse(file.substring(0, file.lastIndexOf('.')))
-      const tag = bcp47.stringify(schema)
-      if (schema.language !== undefined && tag !== undefined) {
-        candidates.push({ tag, path: path.join(p, file) })
+      if (schema === undefined || schema.type !== 'language') {
+        continue
+      }
+
+      try {
+        // Sanitize the language tag
+        const tag = bcp47.stringify(schema)
+        candidates.push({ tag, path: absPath })
+      } catch (err: unknown) {
+        // stringify can throw an error if something is off with the schema.
       }
     }
   }

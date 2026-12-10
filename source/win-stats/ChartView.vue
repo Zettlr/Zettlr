@@ -120,7 +120,6 @@ const meansByWeekday = computed(() => {
   const words = Object.entries(statisticsStore.stats.wordCount)
     // ... map them to DateTimes ...
     .map<[ isoDate: DateTime, count: number ]>(val => [ DateTime.fromISO(val[0]), val[1] ])
-    // ... and filter out invalids.
 
   // Then, we need three arrays: this week, this year, and previous year.
 

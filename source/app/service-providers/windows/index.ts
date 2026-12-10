@@ -136,20 +136,24 @@ export default class WindowProvider extends ProviderContract {
     this.suppressWindowOpening = getCLIArgument(LAUNCH_MINIMIZED) === true
 
     // Detect whether we have an RTL locale for correct traffic light positions.
-    const schema = bcp47.parse(app.getLocale())
 
     /**
      * List of RTL languages, taken from https://ask.libreoffice.org/en/question/250893/
      */
-    const LTR_SCRIPTS = [
+    const RTL_SCRIPTS = [
       'ar', 'he', 'yi', 'ur', 'fa', 'ks', 'sd', 'ug',
       'ky', 'nqo', 'ckb', 'sdh', 'ku', 'hu', 'ms'
     ]
 
-    if (schema.language != null && LTR_SCRIPTS.includes(schema.language)) {
+    // Default: not an RTL Locale.
+    this._hasRTLLocale = false
+
+    // Check the current app locale. It must be a regular language schema which
+    // is contained in our list.
+    const schema = bcp47.parse(app.getLocale())
+
+    if (schema?.type === 'language' && RTL_SCRIPTS.includes(schema.language)) {
       this._hasRTLLocale = true
-    } else {
-      this._hasRTLLocale = false
     }
 
     // Listen to window control commands

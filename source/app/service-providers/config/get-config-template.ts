@@ -291,8 +291,8 @@ export function getConfigTemplate (): ConfigOptions {
   // locale that is both installed as a translation AND more or less the user's
   // wish.
   let locale = app.getLocale()
-  let locSchema = bcp47.parse(locale)
-  if (locSchema.language === undefined) {
+  const locSchema = bcp47.parse(locale)
+  if (locSchema === undefined) {
     // Fall back to en-US
     locale = 'en-US'
   } else {
