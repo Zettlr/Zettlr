@@ -17,6 +17,7 @@ import { renderBlockWidgets } from './base-renderer'
 import { type SyntaxNodeRef, type SyntaxNode } from '@lezer/common'
 import { WidgetType, EditorView } from '@codemirror/view'
 import { type EditorState } from '@codemirror/state'
+import { trans } from 'source/common/i18n-renderer'
 
 /**
  * Returns an iframe element with the given source as its src attribute.
@@ -54,11 +55,22 @@ function getIframeWrapper (): HTMLDivElement {
 function getPlaceholder (source: string, hostname: string): HTMLDivElement {
   const wrapper = getIframeWrapper()
   const info = document.createElement('p')
-  info.innerHTML = `iFrame elements can contain harmful content. The hostname <strong>${hostname}</strong> is not yet marked as safe. Do you wish to render this iFrame?`
+  // We need the hostname to be in bold. To keep the string translatable, we use
+  // a fixed string to split the message and turn the hostname bold.
+  const rawMessage = trans('iframe elements can contain malicious code. The hostname %s is not yet trusted. Do you wish to render this iframe?', '$HOSTNAME')
+  const [ part1, part2 ] = rawMessage.split('$HOSTNAME')
+  const elem1 = document.createTextNode(part1)
+  const elem2 = document.createTextNode(part2)
+  const strong = document.createElement('strong')
+  strong.textContent = hostname
+  info.appendChild(elem1)
+  info.appendChild(strong)
+  info.appendChild(elem2)
+
   const renderAlways = document.createElement('button')
-  renderAlways.textContent = `Always allow content from ${hostname}`
+  renderAlways.textContent = trans('Always render iframes from %s', hostname)
   const renderOnce = document.createElement('button')
-  renderOnce.textContent = 'Render this time only'
+  renderOnce.textContent = trans('Render this time only')
 
   wrapper.appendChild(info)
   wrapper.appendChild(renderAlways)
@@ -67,17 +79,45 @@ function getPlaceholder (source: string, hostname: string): HTMLDivElement {
   renderOnce.onclick = (event) => {
     // Render the iFrame, but only this time
     const iframe = getIframe(source)
-    wrapper.innerHTML = iframe.outerHTML
+    wrapper.innerHTML = ''
+    wrapper.appendChild(iframe)
   }
 
   renderAlways.onclick = (event) => {
     // Render the iFrame and also add the hostname to the whitelist
     const iframe = getIframe(source)
-    wrapper.innerHTML = iframe.outerHTML
+    wrapper.innerHTML = ''
+    wrapper.appendChild(iframe)
 
     const currentWhitelist: string[] = window.config.get('system.iframeWhitelist')
     currentWhitelist.push(hostname)
     window.config.set('system.iframeWhitelist', currentWhitelist)
+  }
+
+  return wrapper
+}
+
+/**
+ * Returns an info element that describes an error message instead of showing
+ * the iframe.
+ *
+ * @param   {string}          infoMessage    The message to display
+ * @param   {string}          strongMessage  Optional, shows a strong message if applicable
+ *
+ * @return  {HTMLDivElement}                 The DOM element
+ */
+function createErrorMessageContainer (infoMessage: string, strongMessage?: string): HTMLDivElement {
+  const wrapper = getIframeWrapper()
+  const info = document.createElement('p')
+  info.textContent = infoMessage
+  wrapper.appendChild(info)
+
+  if (strongMessage !== undefined) {
+    const strongContainer = document.createElement('p')
+    const strong = document.createElement('strong')
+    strong.textContent = strongMessage
+    strongContainer.appendChild(strong)
+    wrapper.appendChild(strongContainer)
   }
 
   return wrapper
@@ -93,7 +133,24 @@ class IFrameWidget extends WidgetType {
   }
 
   toDOM (_view: EditorView): HTMLElement {
-    const { hostname } = new URL(this.source)
+    try {
+      new URL(this.source)
+    } catch (e) {
+      return createErrorMessageContainer(trans('Cannot show iframe: Invalid URL'), this.source)
+    }
+
+    let { hostname, protocol } = new URL(this.source)
+
+    // For better security, we only allow http(s) and local connections.
+    if (![ 'http:', 'https:', 'safe-file:' ].includes(protocol.toLowerCase())) {
+      return createErrorMessageContainer(trans('Cannot show iframe: Unsupported protocol'), this.source)
+    }
+
+    // If the user wishes to preview an iframe from their own machine, this can
+    // have no hostname (happens with, e.g., file://-links)
+    if (hostname.trim() === '') {
+      hostname = 'localhost'
+    }
 
     // Check if the hostname is part of our whitelist. If so, render it directly
     // Otherwise, render a placeholder instead.
@@ -101,7 +158,8 @@ class IFrameWidget extends WidgetType {
 
     if (whitelist.includes(hostname)) {
       const wrapper = getIframeWrapper()
-      wrapper.innerHTML = getIframe(this.source).outerHTML
+      const iframe = getIframe(this.source)
+      wrapper.appendChild(iframe)
       return wrapper
     } else {
       return getPlaceholder(this.source, hostname)

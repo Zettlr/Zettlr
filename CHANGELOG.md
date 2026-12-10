@@ -2,6 +2,8 @@
 
 ## GUI and Functionality
 
+- **Security**: Only allow common protocols for iframes (http(s) and local
+  files).
 - We have corrected a citation error in the "citing" section of the Zettlr
   tutorial. The provided Marx-quote was correctly attributed to the German
   edition of the Marx-Engels-Werke (MEW) [2017/1962], page 249, but the wording
@@ -17,6 +19,10 @@
 - Updated translations:
   - `tr-TR` (#6691)
   - `ja-JP` (#6696)
+- Made all iframe prerendering strings translatable (previously they were hard-
+  coded to English).
+- Improve DOM element insertion in iframe pre-rendering logic.
+- More helpful errors if an iframe could not be rendered.
 
 ## Under the Hood
 
