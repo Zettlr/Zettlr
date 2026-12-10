@@ -27,6 +27,8 @@
 ## Under the Hood
 
 - Upgrade Electron to `v44.12.0`.
+- Replace deprecated function `EditorView.scrollMargins` with
+  `EditorView.cursorScrollMargin`.
 
 # 4.11.0
 
