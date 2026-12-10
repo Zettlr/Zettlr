@@ -23,6 +23,7 @@
   coded to English).
 - Improve DOM element insertion in iframe pre-rendering logic.
 - More helpful errors if an iframe could not be rendered.
+- Fixed a styling issue with the toolbar's three way toggle.
 
 ## Under the Hood
 

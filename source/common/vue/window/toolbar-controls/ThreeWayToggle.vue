@@ -119,6 +119,7 @@ body {
     margin: 0 10px;
     border: 1px solid transparent;
     display: flex;
+    height: 100%;
 
     &.active { border-color: rgb(230, 230, 230); }
     &:hover { border-color: rgb(180, 180, 180); }
