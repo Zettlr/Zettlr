@@ -28,6 +28,15 @@ import { trans } from 'source/common/i18n-renderer'
  */
 function getIframe (source: string): HTMLIFrameElement {
   const elem = document.createElement('iframe')
+  // By providing the `sandbox` argument, we place the iframe inside a sandbox.
+  // Without this argument, the iframe runs with the same permissions and access
+  // as the main window, which allows iframes to access the entire JavaScript
+  // context of the main window, which includes the IPC API which can allow them
+  // to issue various commands as if they were the user.
+  // We only grant iframes the ability to run scripts (but in their own isolated
+  // context), such that YouTube embeds etc. will function properly.
+  // This fixes GHSA-h48v-4cww-f8p8.
+  elem.sandbox = 'allow-scripts'
   elem.src = source
   return elem
 }

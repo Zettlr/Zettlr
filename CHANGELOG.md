@@ -1,7 +1,34 @@
 # Upcoming
 
+## Security Fix: `GHSA-h48v-4cww-f8p8`
+
+This update fixes a security issue pertaining to iframes. When Zettlr
+prerendered iframes, it did so without putting the contained files into a
+sandbox. A crafted HTML file would therefore gain access to the IPC API and was
+able to access the IPC channels, the configuration, and any other APIs that are
+part of the main window's renderer context.
+
+**Was I affected?**
+
+This issue only affects users who ran iframes in their documents. By default,
+Zettlr would require you to always confirm whether to actually render an iframe,
+and neither YouTube nor Vimeo embeds (which are trusted by default) are likely
+attack vectors. Therefore, if you never use iframes in your documents, you are
+unaffected by this.
+
+**How can I remain secure until I can update?**
+
+If you cannot update immediately, simply remove any hostnames from the iframe
+whitelist that you do not recognize and trust (Preferences -> Advanced), and
+then do not render iframes when prompted by Zettlr. In this case, no malicious
+code will be able to run.
+
 ## GUI and Functionality
 
+- **Security**: Fixed `GHSA-h48v-4cww-f8p8` – missing sandbox attribute on
+  prerendered iframes. Previously, iframes had access to the entire JavaScript
+  context of the main window and were able to issue arbitrary IPC commands that
+  could be used for unexpected remote code execution.
 - **Security**: Only allow common protocols for iframes (http(s) and local
   files).
 - We have corrected a citation error in the "citing" section of the Zettlr
