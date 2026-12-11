@@ -48,6 +48,30 @@ const DELAYED_SAVE_TIMEOUT = 5000
 // Even "immediate" should not save immediately to prevent race conditions on slower systems
 const IMMEDIATE_SAVE_TIMEOUT = 500
 
+/**
+ * Determines whether a write error was caused by a read-only file (or, more
+ * generally, by insufficient write permissions). On Windows, Node reports a
+ * read-only file as EPERM; on other platforms EACCES may be used instead.
+ */
+function isReadOnlyWriteError (err: unknown): boolean {
+  if (!(err instanceof Error)) {
+    return false
+  }
+  const code = (err as NodeJS.ErrnoException).code
+  return code === 'EPERM' || code === 'EACCES'
+}
+
+/**
+ * Provides a sensible default path for the Save As dialog that follows a
+ * failed write to a read-only file. Using a "(copy)" suffix prevents the user
+ * from accidentally selecting the same read-only file again.
+ */
+function getSaveAsDefaultPath (filePath: string): string {
+  const ext = path.extname(filePath)
+  const basename = path.basename(filePath, ext)
+  return path.join(path.dirname(filePath), `${basename} (copy)${ext}`)
+}
+
 export interface DocumentsUpdateContext {
   windowId?: string
   leafId?: string
@@ -1552,49 +1576,132 @@ current contents from the editor somewhere else, and restart the application.`
     // future prevent bugs like #4959
     const docLines = [...doc.document.iterLines()]
     const content = docLines.join('\n')
+
+    // Keep the previous "saved" state so that we can restore it in case the
+    // write (including the potential Save As fallback) fails or is cancelled.
+    const previousSavedVersion = doc.lastSavedVersion
+    const previousSavedContent = doc.lastSavedContent
+    const previousWordCount = doc.lastSavedWordCount
+    const previousCharCount = doc.lastSavedCharCount
+
     doc.lastSavedVersion = doc.currentVersion
     doc.lastSavedContent = content
 
-    if (doc.descriptor.type === 'file') {
-      // In case of an MD File increase the word or char count
-      const locale: string = this._app.config.get().appLang
-      const ast = markdownToAST(content)
-      const counts = countAll(ast, locale)
-      const newWordCount = counts.words
-      const newCharCount = counts.chars
+    const removeIgnoredPath = (ignoredPath: string): void => {
+      const idx = this._ignoreChanges.indexOf(ignoredPath)
+      if (idx !== -1) {
+        this._ignoreChanges.splice(idx, 1)
+      }
+    }
 
-      this._app.stats.updateCounts(
-        newWordCount - doc.lastSavedWordCount,
-        newCharCount - doc.lastSavedCharCount
-      )
+    const restoreState = (): void => {
+      doc.lastSavedVersion = previousSavedVersion
+      doc.lastSavedContent = previousSavedContent
+      doc.lastSavedWordCount = previousWordCount
+      doc.lastSavedCharCount = previousCharCount
+      removeIgnoredPath(filePath)
+    }
 
-      doc.lastSavedWordCount = newWordCount
-      doc.lastSavedCharCount = newCharCount
+    // Apply the original descriptor's BOM and linefeeds. This is used both for
+    // the regular save and for the Save As fallback so that the copy keeps the
+    // exact same formatting as the original file.
+    const getFileContents = (): string => {
+      if (doc.descriptor.type === 'file') {
+        return doc.descriptor.bom + content.split('\n').join(doc.descriptor.linefeed)
+      }
+      return content
     }
 
     this._ignoreChanges.push(filePath)
 
+    let savedPath = filePath
+    let newDescriptor: MDFileDescriptor|CodeFileDescriptor
+
     try {
-      if (doc.descriptor.type === 'file') {
-        const fileContents = doc.descriptor.bom + content.split('\n').join(doc.descriptor.linefeed)
-        await this._app.fsal.writeTextFile(doc.descriptor.path, fileContents)
-        doc.descriptor = await this._app.fsal.getDescriptorFor(doc.descriptor.path, false) as MDFileDescriptor
-        await this.synchronizeDatabases() // The file may have gotten a library
-      } else {
-        await this._app.fsal.writeTextFile(doc.descriptor.path, content)
-        doc.descriptor = await this._app.fsal.getDescriptorFor(doc.descriptor.path, false) as CodeFileDescriptor
-      }
+      await this._app.fsal.writeTextFile(filePath, getFileContents())
+      newDescriptor = await this._app.fsal.getDescriptorFor(filePath, false) as MDFileDescriptor|CodeFileDescriptor
     } catch (err: unknown) {
-      if (err instanceof Error) {
-        dialog.showErrorBox(trans('Could not save file'), trans('Could not save file %s: %s', doc.descriptor.name, err.message))
+      if (!isReadOnlyWriteError(err)) {
+        restoreState()
+        if (err instanceof Error) {
+          dialog.showErrorBox(trans('Could not save file'), trans('Could not save file %s: %s', doc.descriptor.name, err.message))
+        }
+        throw err
       }
 
-      throw err
+      // The file is read-only (or otherwise not writable). Instead of showing
+      // the raw EPERM/EACCES error, offer a Save As dialog so that the user can
+      // keep their changes in a new file.
+      this._app.log.info(`[DocumentManager] File ${filePath} is read-only; asking for a new location.`)
+      const chosenPath = await this._app.windows.saveFile(getSaveAsDefaultPath(filePath))
+
+      if (chosenPath === undefined) {
+        // The user cancelled Save As: keep the original file untouched and
+        // leave the document in its modified state.
+        restoreState()
+        return false
+      }
+
+      savedPath = chosenPath
+      this._ignoreChanges.push(savedPath)
+
+      try {
+        await this._app.fsal.writeTextFile(savedPath, getFileContents())
+        newDescriptor = await this._app.fsal.getDescriptorFor(savedPath, false) as MDFileDescriptor|CodeFileDescriptor
+      } catch (saveAsErr: unknown) {
+        restoreState()
+        removeIgnoredPath(savedPath)
+        if (saveAsErr instanceof Error) {
+          dialog.showErrorBox(trans('Could not save file'), trans('Could not save file %s: %s', path.basename(savedPath), saveAsErr.message))
+        }
+        throw saveAsErr
+      }
     }
 
-    this._app.log.info(`[DocumentManager] File ${filePath} saved.`)
-    this.broadcastEvent(DP_EVENTS.CHANGE_FILE_STATUS, { filePath, status: 'modification' })
-    this.broadcastEvent(DP_EVENTS.FILE_SAVED, { filePath })
+    // Update word/char counts only after the content is actually on disk.
+    if (newDescriptor.type === 'file') {
+      const locale: string = this._app.config.get().appLang
+      const counts = countAll(markdownToAST(content), locale)
+      this._app.stats.updateCounts(
+        counts.words - doc.lastSavedWordCount,
+        counts.chars - doc.lastSavedCharCount
+      )
+      doc.lastSavedWordCount = counts.words
+      doc.lastSavedCharCount = counts.chars
+    } else {
+      this._app.stats.updateCounts(-doc.lastSavedWordCount, -doc.lastSavedCharCount)
+      doc.lastSavedWordCount = 0
+      doc.lastSavedCharCount = 0
+    }
+
+    doc.descriptor = newDescriptor
+
+    if (savedPath !== filePath) {
+      // The document now lives at the new location. hasMovedFile updates the
+      // open tabs and notifies all renderer windows about the path change.
+      if (newDescriptor.type === 'code') {
+        const codeType = getDocumentTypeForExtension(savedPath)
+        doc.type = codeType ?? doc.type
+      } else {
+        doc.type = DocumentType.Markdown
+      }
+
+      await this.hasMovedFile(filePath, savedPath)
+
+      this._app.recentDocs.add(savedPath)
+      const { openFiles, openWorkspaces } = this._app.config.get().app
+      if (!openFiles.includes(savedPath) && openWorkspaces.every(p => !savedPath.startsWith(p))) {
+        this._app.config.addPath(savedPath)
+      }
+    }
+
+    if (newDescriptor.type === 'file') {
+      await this.synchronizeDatabases() // The file may have gotten a library
+    }
+
+    this._app.log.info(`[DocumentManager] File ${savedPath} saved.`)
+    this.broadcastEvent(DP_EVENTS.CHANGE_FILE_STATUS, { filePath: savedPath, status: 'modification' })
+    this.broadcastEvent(DP_EVENTS.FILE_SAVED, { filePath: savedPath })
 
     return true
   }
