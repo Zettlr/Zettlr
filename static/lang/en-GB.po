@@ -5737,3 +5737,6 @@ msgstr "Path to folder"
 #, javascript-format
 #~ msgid "%s matches"
 #~ msgstr "%s matches"
+
+msgid "Expand workspaces"
+msgstr "Expand workspaces"

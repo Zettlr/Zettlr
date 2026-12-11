@@ -6114,3 +6114,6 @@ msgstr "Pfad zu Ordner"
 
 #~ msgid "Check for updated translations on start"
 #~ msgstr "Beim Start auf aktualisierte Übersetzungen prüfen"
+
+msgid "Expand workspaces"
+msgstr "Arbeitsverzeichnisse aufklappen"
