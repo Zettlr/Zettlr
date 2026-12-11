@@ -21,13 +21,29 @@ import {
 import { trans } from '@common/i18n-main'
 
 /**
+ * How many lines of a list `detail` to show before summarizing the rest, so
+ * that a long list of files cannot overflow the dialog.
+ */
+const MAX_DETAIL_LINES = 5
+
+/**
  * Displays a prompt to ask the user if they want to save the files first
  *
  * @param   {BrowserWindow|null}  win       The window to attach to
- * @param   {string}              [detail]  An optional string to display in the
- *                                          `detail` section of the dialogue.
+ * @param   {string|string[]}     [detail]  An optional string to display in the
+ *                                          `detail` section of the dialogue. A
+ *                                          list is shown one entry per line, and
+ *                                          shortened if it is too long.
  */
-export default async function askSaveChanges (win: BrowserWindow|null, detail?: string): Promise<MessageBoxReturnValue> {
+export default async function askSaveChanges (win: BrowserWindow|null, detail?: string|string[]): Promise<MessageBoxReturnValue> {
+  if (Array.isArray(detail)) {
+    const shown = detail.slice(0, MAX_DETAIL_LINES)
+    if (detail.length > shown.length) {
+      shown.push(trans('… and %s more', detail.length - shown.length))
+    }
+    detail = shown.join('\n')
+  }
+
   const boxOptions: MessageBoxOptions = {
     type: 'warning',
     buttons: [

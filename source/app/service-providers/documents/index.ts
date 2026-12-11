@@ -21,7 +21,7 @@ import { constants as FSConstants } from 'fs'
 import ProviderContract, { type IPCAPI } from '@providers/provider-contract'
 import broadcastIpcMessage from '@common/util/broadcast-ipc-message'
 import { type AppServiceContainer } from '../../app-service-container'
-import { ipcMain, app, dialog, type BrowserWindow, type MessageBoxOptions, shell } from 'electron'
+import { ipcMain, app, dialog, type BrowserWindow, shell } from 'electron'
 import { DocumentTree, type DTLeaf } from './document-tree'
 import PersistentDataContainer from '@common/modules/persistent-data-container'
 import { type TabManager } from '@providers/documents/document-tree/tab-manager'
@@ -37,6 +37,7 @@ import type FSALWatchdog from '@providers/fsal/fsal-watchdog'
 import { getDocumentTypeForExtension, hasImageExt, hasMdOrCodeExt, hasPDFExt } from 'source/common/util/file-extention-checks'
 import isDir from 'source/common/util/is-dir'
 import crypto from 'crypto'
+import askSaveChanges from '@providers/windows/dialog/ask-save-changes'
 
 type DocumentWindows = Record<string, DocumentTree>
 type DocumentWindowsJSON = Record<string, BranchNodeJSON|LeafNodeJSON>
@@ -383,25 +384,18 @@ export default class DocumentManager extends ProviderContract {
       if (!this.isClean()) {
         event.preventDefault()
 
-        // NOTE: We are re-implementing `askSaveChanges` here since we cannot
-        // give the user the choice to cancel.
+        // NOTE: This calls the dialog directly rather than through
+        // `windows.askSaveChanges()`, since that throws if no main window is
+        // open.
         // TODO: Once the window management logic is put here, we have better
         // control over the windows and can ask this question *before* the
         // window is being closed.
-        const opt: MessageBoxOptions = {
-          type: 'question',
-          buttons: [
-            trans('Save changes'),
-            trans('Discard changes'),
-            trans('Cancel')
-          ],
-          defaultId: 0,
-          cancelId: 2,
-          title: trans('Unsaved changes'),
-          message: trans('There are unsaved changes. Do you want to save or discard them?')
-        }
+        // Tell the user which files the choice will apply to (#6486)
+        const unsavedFiles = this.documents
+          .filter(doc => this.isModified(doc.filePath))
+          .map(doc => trans('File: %s', doc.descriptor.name))
 
-        dialog.showMessageBox(opt)
+        askSaveChanges(null, unsavedFiles)
           .then(async ({ response }) => {
             // 0 = Save, 1 = Don't save, 2 = Cancel
             if (response === 2) {
