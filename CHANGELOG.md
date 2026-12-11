@@ -1,5 +1,15 @@
 # Upcoming
 
+## GUI and Functionality
+
+(Nothing here)
+
+## Under the Hood
+
+(Nothing here)
+
+# 4.11.1
+
 ## Security Fix: `GHSA-h48v-4cww-f8p8`
 
 This update fixes a security issue pertaining to iframes. When Zettlr
