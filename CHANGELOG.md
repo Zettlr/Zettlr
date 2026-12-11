@@ -8,6 +8,10 @@ sandbox. A crafted HTML file would therefore gain access to the IPC API and was
 able to access the IPC channels, the configuration, and any other APIs that are
 part of the main window's renderer context.
 
+In addition, we also went ahead and increased security further by only allowing
+sensible protocols that will actually be able to successfully render a document
+in an iframe (http(s) and file).
+
 **Was I affected?**
 
 This issue only affects users who ran iframes in their documents. By default,
