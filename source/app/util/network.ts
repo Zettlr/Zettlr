@@ -43,6 +43,11 @@ localNetworks.addSubnet('fe80::', 10, 'ipv6') // Link-local
  * @return  {boolean}            Whether it seems to point to a local resource.
  */
 export function isRemoteHost (hostname: string): boolean {
+  // The URL parser treats IPv6 IPs by surrounding it with brackets.
+  if (hostname.startsWith('[') && hostname.endsWith(']')) {
+    hostname = hostname.slice(1, hostname.length - 1)
+  }
+
   const ipFamily = isIP(hostname)
 
   if (ipFamily === 4) {
