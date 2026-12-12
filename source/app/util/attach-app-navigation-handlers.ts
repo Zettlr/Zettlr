@@ -17,8 +17,8 @@ import { app, dialog, shell } from 'electron'
 import type LogProvider from '../service-providers/log'
 import type ConfigProvider from '../service-providers/config'
 import { trans } from 'source/common/i18n-main'
-import { fileURLToPath } from 'url'
 import { isRemoteHost, canConnectToRemoteFiles } from './network'
+import { fileUrlToPath } from './file-url-to-path'
 
 /**
  * Takes an URL and decides if we should open it externally (web browser,
@@ -43,14 +43,17 @@ async function maybeOpenExternal (url: string, config: ConfigProvider): Promise<
     // resource. (We trust local network resources, since if someone has managed
     // to set up malicious stuff within the user's local network, they have
     // bigger issues than a possibly malicious link.)
-    if (isRemoteHost(hostname) && !await canConnectToRemoteFiles(url, config)) {
+    if (process.platform === 'win32' && isRemoteHost(hostname) && !await canConnectToRemoteFiles(url, config)) {
       // The file seems to point to a remote resource, and the user has not
       // given permission to open the file.
       return
     }
 
     // It's either a local file, or a remote one and the user has allowed it.
-    const filePath = fileURLToPath(parsedUrl.toString())
+    const filePath = fileUrlToPath(parsedUrl.toString())
+    if (filePath === undefined) {
+      throw new Error(`Cannot open URL ${parsedUrl.toString()}: Not a valid local path.`)
+    }
     const maybeErrorString = await shell.openPath(filePath)
     if (maybeErrorString !== '') {
       throw new Error(maybeErrorString)
