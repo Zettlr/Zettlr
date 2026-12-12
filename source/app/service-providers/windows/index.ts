@@ -58,6 +58,7 @@ import type ConfigProvider from '@providers/config'
 import PersistentDataContainer from '@common/modules/persistent-data-container'
 import { getCLIArgument, LAUNCH_MINIMIZED } from '@providers/cli-provider'
 import type { PasteModalResult } from '../commands/save-image-from-clipboard'
+import { fileUrlToPath } from 'source/app/util/file-url-to-path'
 
 export interface RequestFilesIPCAPI {
   filters: FileFilter[],
@@ -208,20 +209,15 @@ export default class WindowProvider extends ProviderContract {
           break
         case 'show-item-in-folder':
           let { itemPath } = payload
-          if (itemPath.startsWith('safe-file://')) {
-            itemPath = itemPath.replace('safe-file://', '')
-          } else if (itemPath.startsWith('file://')) {
-            itemPath = itemPath.replace('file://', '')
+          if (itemPath.startsWith('file://') || itemPath.startsWith('safe-file://')) {
+            const converted = fileUrlToPath(itemPath)
+            if (converted === undefined) {
+              return
+            }
+            itemPath = converted
           }
 
-          // Due to the colons in the drive letters on Windows, the pathname will
-          // look like this: /C:/Users/Documents/test.jpg
-          // See: https://github.com/Zettlr/Zettlr/issues/5489
-          if (/^\/[A-Z]:/i.test(itemPath)) {
-            itemPath = itemPath.slice(1)
-          }
-
-          shell.showItemInFolder(decodeURIComponent(itemPath))
+          shell.showItemInFolder(itemPath)
           break
       }
     })

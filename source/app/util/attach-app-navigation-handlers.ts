@@ -17,6 +17,8 @@ import { app, dialog, shell } from 'electron'
 import type LogProvider from '../service-providers/log'
 import type ConfigProvider from '../service-providers/config'
 import { trans } from 'source/common/i18n-main'
+import { isRemoteHost, canConnectToRemoteFiles } from './network'
+import { fileUrlToPath } from './file-url-to-path'
 
 /**
  * Takes an URL and decides if we should open it externally (web browser,
@@ -24,33 +26,47 @@ import { trans } from 'source/common/i18n-main'
  *
  * @param   {string}  url  The URL to check.
  */
-function maybeOpenExternal (url: string, config: ConfigProvider): void {
-  const parsed = new URL(url)
-  const protocol = parsed.protocol.toLowerCase()
+async function maybeOpenExternal (url: string, config: ConfigProvider): Promise<void> {
+  // Turn safe-file: into file:
+  if (url.toLowerCase().startsWith('safe-file:')) {
+    url = url.slice('safe-'.length)
+  }
+
+  const parsedUrl = new URL(url)
+  const protocol = parsedUrl.protocol.toLowerCase()
+  const hostname = parsedUrl.hostname.toLowerCase()
   const { allowedURIProtocols } = config.get().system
 
-  if (url.startsWith('safe-file://')) {
-    // will-navigate assumes an URL and will pass an encoded URI, so we have to
-    // make sure to decode the url so that %28 becomes ( again.
-    const unencoded = decodeURIComponent(url).substring(12)
-    // On Windows, it likes to add a third slash at the beginning (because
-    // unlike UNIX, absolute paths start with a letter, not a slash)
-    const leadingSlash = unencoded.startsWith('/') && process.platform === 'win32'
-    const realPath = leadingSlash ? unencoded.substring(1) : unencoded
-    // We need to remove the protocol to ensure shell.openPath works.
-    shell.openPath(realPath).catch(err => {
-      console.error(`[Window Manager] Could not open path ${realPath}: ${err.message}.`)
-    })
+  if (protocol === 'file:') {
+    // This URL seems to point to a local file. Check the hostname to try to
+    // determine whether this file link in actuality points to a remote
+    // resource. (We trust local network resources, since if someone has managed
+    // to set up malicious stuff within the user's local network, they have
+    // bigger issues than a possibly malicious link.)
+    // This is only relevant for Windows, since on all other OS, a protocol is
+    // required that is caught below.
+    if (process.platform === 'win32' && isRemoteHost(hostname) && !await canConnectToRemoteFiles(url, config)) {
+      throw new Error('Refused to open remote path.')
+    }
+
+    // It's either a local file, or a remote one and the user has allowed it.
+    const filePath = fileUrlToPath(parsedUrl.toString())
+    if (filePath === undefined) {
+      throw new Error('Not a valid local path.')
+    }
+    const maybeErrorString = await shell.openPath(filePath)
+    if (maybeErrorString !== '') {
+      throw new Error(maybeErrorString)
+    }
   } else if (allowedURIProtocols.includes(protocol)) {
     // Regular link with an allowed protocol
-    shell.openExternal(url).catch(err => {
-      console.error(`[Window Manager] Could not open URL ${url}: ${err.message}.`)
-    })
+    await shell.openExternal(parsedUrl.toString())
   } else {
     // Unknown protocol -> ask user
-    dialog.showMessageBox({
+    const response = await dialog.showMessageBox({
       title: trans('Open link?'),
       message: trans('This link uses the protocol "%s". Do you want to open this link?', protocol),
+      detail: parsedUrl.toString(),
       type: 'question',
       buttons: [
         trans('Cancel'),
@@ -62,21 +78,17 @@ function maybeOpenExternal (url: string, config: ConfigProvider): void {
       checkboxLabel: trans('Always open links using "%s"', protocol),
       checkboxChecked: false
     })
-      .then(response => {
-        if (response.response === 0) {
-          return // User has cancelled
-        }
 
-        // Whitelist protocol 
-        if (response.checkboxChecked) {
-          config.set('system.allowedURIProtocols', [ ...allowedURIProtocols, protocol ])
-        }
+    if (response.response === 0) {
+      return // User has cancelled
+    }
 
-        shell.openExternal(url).catch(err => {
-          console.error(`[Window Manager] Could not open URL ${url}: ${err.message}.`)
-        })
-      })
-      .catch(err => console.error(err))
+    // Whitelist protocol 
+    if (response.checkboxChecked) {
+      config.set('system.allowedURIProtocols', [ ...allowedURIProtocols, protocol ])
+    }
+
+    await shell.openExternal(parsedUrl.toString())
   }
 }
 
@@ -117,7 +129,10 @@ export function attachAppNavigationHandlers (log: LogProvider, config: ConfigPro
       // into a shell command to open in an actual browser, not within our own
       // browser windows.
       event.preventDefault()
-      maybeOpenExternal(url, config)
+      maybeOpenExternal(url, config).catch(err => {
+        const msg = err instanceof Error ? err.message : 'Unknown error'
+        log.error(`[Navigation Handler] Could not open URL ${url}: ${msg}`, err)
+      })
     })
   })
 }
