@@ -24,7 +24,7 @@ import { trans } from 'source/common/i18n-main'
  *
  * @param   {string}  url  The URL to check.
  */
-function maybeOpenExternal (url: string, config: ConfigProvider): void {
+async function maybeOpenExternal (url: string, config: ConfigProvider): Promise<void> {
   const parsed = new URL(url)
   const protocol = parsed.protocol.toLowerCase()
   const { allowedURIProtocols } = config.get().system
@@ -119,7 +119,10 @@ export function attachAppNavigationHandlers (log: LogProvider, config: ConfigPro
       // into a shell command to open in an actual browser, not within our own
       // browser windows.
       event.preventDefault()
-      maybeOpenExternal(url, config)
+      maybeOpenExternal(url, config).catch(err => {
+        const msg = err instanceof Error ? err.message : 'Unknown error'
+        log.error(`[Navigation Handler] Could not open URL ${url}: ${msg}`, err)
+      })
     })
   })
 }
