@@ -15,9 +15,9 @@ import type LogProvider from '@providers/log'
 import { protocol } from 'electron'
 import { promises as fs, constants as FSConstants } from 'fs'
 import path from 'path'
-import { fileURLToPath } from 'url'
 import type ConfigProvider from '../service-providers/config'
-import { canConnectToRemoteFiles, isRemoteHost } from './network'
+import { isRemoteHost } from './network'
+import { fileUrlToPath } from './file-url-to-path'
 
 // Reference if we need more: https://www.iana.org/assignments/media-types/media-types.xhtml
 const CONTENT_TYPE_MAP = new Map([
@@ -64,26 +64,14 @@ export default function registerCustomProtocols (logger: LogProvider, config: Co
       const url = new URL(request.url.slice('safe-'.length))
 
       // Check whether the file points to a remote host and whether we can load it.
-      if (isRemoteHost(url.hostname) && !await canConnectToRemoteFiles(request.url, config)) {
-        logger.error(`[Protocol Handler] Refused to load remote resource ${request.url}: User refused to connect`)
+      if (process.platform === 'win32' && isRemoteHost(url.hostname) && !config.get().system.alwaysConnectToRemoteFiles) {
+        logger.error(`[Protocol Handler] Refused to load remote resource ${request.url}: To load remote files using safe-file, turn on "Always connect to remote files" in the preferences.`)
         return new Response(null, { status: 403, statusText: `Refused to load remote resource ${request.url}` })
       }
 
-      let pathName = ''
-      if (process.platform === 'win32') {
-        // Pass the normalized URL, since fileURLToPath expects file: protocols.
-        // This works both for remote and local hosts
-        pathName = fileURLToPath(url.toString())
-      } else if (url.hostname !== '' && process.platform === 'darwin') {
-        // macOS -> here, fileURLToPath will throw an error if the host
-        // is not empty or localhost. We assume that network paths on macOS are
-        // mounted under /Volumes with the hostname.
-        pathName = `/Volumes/${url.hostname}${decodeURIComponent(url.pathname)}`
-      } else if (url.hostname === '') {
-        pathName = fileURLToPath(url.toString())
-      } else {
-        // UNIX system and hostname is not empty -> cannot resolve the URL
-        logger.error(`[Protocol Handler] Refused to load remote resource ${request.url}: Cannot load remote files on UNIX using safe-file:. Try smb: instead.`)
+      const pathName = fileUrlToPath(url.toString())
+      if (pathName === undefined) {
+        logger.error(`[Protocol Handler] Cannot load ${request.url}.`)
         return new Response(null, { status: 404, statusText: 'File not found' })
       }
 
