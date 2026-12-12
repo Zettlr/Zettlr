@@ -64,7 +64,11 @@ const makeUriTesters = [
   // WebDAV-style @SSL suffix
   { input: '//host@SSL/DavWWWRoot/file.md', expected: 'safe-file://host@SSL/DavWWWRoot/file.md' },
   { input: '/home/bar/file.md', expected: 'safe-file:///home/bar/file.md' },
-  { input: 'file://host/share/file.md', expected: 'safe-file:///home/foo/documents/host/share/file.md' }
+  { input: 'file://host/share/file.md', expected: 'safe-file:///home/foo/documents/host/share/file.md' },
+  // Test cases for #5495. We have removed the condition to simplify URL
+  // checking, and these tests ensure we don't accidentally regress on that.
+{ input: '\\\\server\\Shared Folder\\img.png', expected: 'safe-file://server/Shared%20Folder/img.png' },
+{ input: '//server/Shared Folder/img.png', expected: 'safe-file://server/Shared%20Folder/img.png' },
 ]
 
 describe('Utility#makeValidUri()', function () {
