@@ -15,6 +15,9 @@ import type LogProvider from '@providers/log'
 import { protocol } from 'electron'
 import { promises as fs, constants as FSConstants } from 'fs'
 import path from 'path'
+import { fileURLToPath } from 'url'
+import type ConfigProvider from '../service-providers/config'
+import { canConnectToRemoteFiles, isRemoteHost } from './network'
 
 // Reference if we need more: https://www.iana.org/assignments/media-types/media-types.xhtml
 const CONTENT_TYPE_MAP = new Map([
@@ -48,7 +51,7 @@ function headersForFileType (filePath: string): Record<string, string> {
   return headers
 }
 
-export default function registerCustomProtocols (logger: LogProvider): void {
+export default function registerCustomProtocols (logger: LogProvider, config: ConfigProvider): void {
   // Make it possible to safely load external files
   // In order to load files, the 'safe-file' protocol has to be used instead of 'file'
   // https://stackoverflow.com/a/61623585/873661
@@ -56,31 +59,32 @@ export default function registerCustomProtocols (logger: LogProvider): void {
 
   logger.info(`Registering custom protocol ${protocolName}`)
   protocol.handle(protocolName, async request => {
-    const url = new URL(request.url)
     try {
-      let pathName = decodeURIComponent(url.pathname)
+      const url = new URL(request.url)
+      url.protocol = 'file:'
 
-      // Due to the colons in the drive letters on Windows, the pathname will
-      // look like this: /C:/Users/Documents/test.jpg
-      // See: https://github.com/Zettlr/Zettlr/issues/5489
-      if (/^\/[A-Z]:/i.test(pathName)) {
-        pathName = pathName.slice(1)
+      // Check whether the file points to a remote host and whether we can load it.
+      if (isRemoteHost(url.hostname) && !await canConnectToRemoteFiles(request.url, config)) {
+        logger.error(`[Protocol Handler] Refused to load remote resource ${request.url}: User refused to connect`)
+        return new Response(null, { status: 403, statusText: `Refused to load remote resource ${request.url}` })
       }
 
-      if (pathName.startsWith('//')) {
-        // makeValidUri ensures that a network share path in the renderer
-        // process results in four slashes here, meaning pathName can start with
-        // two slashes. On Windows, apparently it works to simply transform
-        // safe-file:////remoteHost/file.png -> /remoteHost/file.png. On macOS,
-        // provided the share is currently mounted, we have to transform it to
-        // /Volumes/remoteHost/file.png, and on Linux we won't do s***.
-        if (process.platform === 'win32') {
-          pathName = pathName.slice(1)
-        } else if (process.platform === 'darwin') {
-          pathName = `/Volumes/${pathName.slice(2)}`
-        } else {
-          return new Response(null, { status: 404, statusText: 'File not found' })
-        }
+      let pathName = ''
+      if (process.platform === 'win32') {
+        // Pass the normalized URL, since fileURLToPath expects file: protocols.
+        // This works both for remote and local hosts
+        pathName = fileURLToPath(url.toString())
+      } else if (url.hostname !== '' && process.platform === 'darwin') {
+        // macOS -> here, fileURLToPath will throw an error if the host
+        // is not empty or localhost. We assume that network paths on macOS are
+        // mounted under /Volumes with the hostname.
+        pathName = `/Volumes/${url.hostname}${decodeURIComponent(url.pathname)}`
+      } else if (url.hostname === '') {
+        pathName = fileURLToPath(url.toString())
+      } else {
+        // UNIX system and hostname is not empty -> cannot resolve the URL
+        logger.error(`[Protocol Handler] Refused to load remote resource ${request.url}: Cannot load remote files on UNIX using safe-file:. Try smb: instead.`)
+        return new Response(null, { status: 404, statusText: 'File not found' })
       }
 
       // File must be visible to the process and readable
