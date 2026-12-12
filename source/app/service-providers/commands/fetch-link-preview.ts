@@ -58,15 +58,16 @@ export default class FetchLinkPreview extends ZettlrCommand {
       arg = filePath
     }
     
-    const { hostname } = pathToFileURL(arg)
-    // Ensure we don't connect to a remote resource on Windows just because it
-    // looks like a local file path and the user does not want that.
-    if (process.platform === 'win32' && isRemoteHost(hostname) && !this._app.config.get().system.alwaysConnectToRemoteFiles) {
-      return undefined
-    }
-
+    
     if (path.isAbsolute(arg)) {
       try {
+        const { hostname } = pathToFileURL(arg)
+        // Ensure we don't connect to a remote resource on Windows just because
+        // it looks like a local file path and the user does not want that.
+        if (process.platform === 'win32' && isRemoteHost(hostname) && !this._app.config.get().system.alwaysConnectToRemoteFiles) {
+          return undefined
+        }
+
         const descriptor = await this._app.fsal.getDescriptorForAnySupportedFile(arg)
         const returnValue: LinkPreviewResult = {
           title: descriptor.name,
