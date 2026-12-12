@@ -115,7 +115,6 @@ export async function fetchLinkPreview (rawUrl: string): Promise<LinkPreviewResu
   // First, inspect the headers to see if we can even preview this piece of
   // information.
   const responseHeaders = await fetchHeaders(rawUrl)
-  console.log(responseHeaders)
 
   if (!isPreviewableContent(responseHeaders)) {
     // TODO: Instead of just not rendering ANYTHING, decide based on the content
