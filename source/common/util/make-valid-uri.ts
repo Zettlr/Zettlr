@@ -77,7 +77,7 @@ export default function makeValidUri (uri: string, base: string = ''): string {
     // the URL will start with four slashes. This is important to give the main
     // process a chance to detect that this is supposed to be a network share.
     // For more context, please see issue #5495
-    return (new URL(`safe-file://${uri}`)).toString()
+    return (new URL(`safe-file:${uri}`)).toString()
   }
 
   // Set the isFile var to undefined
