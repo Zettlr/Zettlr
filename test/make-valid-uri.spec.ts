@@ -23,7 +23,8 @@ const makeUriTesters = [
   { input: 'file:///home/foo/documents/test.md', expected: 'safe-file:///home/foo/documents/test.md' },
   { input: 'http://www.example.com/', expected: 'http://www.example.com/' },
   { input: 'ftp://api.somelink.fm/api/test.php', expected: 'ftp://api.somelink.fm/api/test.php' },
-  { input: '//shared-host/docs/file.md', expected: 'safe-file:////shared-host/docs/file.md' },
+  // Update December 12, 2026: We have changed makeValidUri to not add two additional slashes.
+  { input: '//shared-host/docs/file.md', expected: 'safe-file://shared-host/docs/file.md' },
   // Relative files with file protocol should be converted to absolute
   { input: 'file://./relative/file.md', expected: 'safe-file:///home/foo/documents/relative/file.md' },
   // Links without protocol should receive the HTTPS protocol

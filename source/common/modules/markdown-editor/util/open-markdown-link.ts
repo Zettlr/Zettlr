@@ -64,8 +64,8 @@ export default function (url: string, view: EditorView): void {
     const base = pathDirname(view.state.field(configField).metadata.path)
     const validURI = makeValidUri(url, base)
 
-    // It's a valid file we can open if it's an absolute path to a Markdown or
-    // code file
+    // If it's a safe-file, we pass it to the document manager which will open
+    // it if it's a valid file.
     if (validURI.startsWith('safe-file://')) {
       ipcRenderer.invoke('documents-provider', {
         command: 'open-file-url',
