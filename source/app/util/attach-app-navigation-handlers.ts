@@ -38,19 +38,16 @@ async function maybeOpenExternal (url: string, config: ConfigProvider): Promise<
     const leadingSlash = unencoded.startsWith('/') && process.platform === 'win32'
     const realPath = leadingSlash ? unencoded.substring(1) : unencoded
     // We need to remove the protocol to ensure shell.openPath works.
-    void shell.openPath(realPath).then(maybeErrorString => {
-      if (maybeErrorString !== '') {
-        console.error(`[Window Manager] Could not open path ${realPath}: ${maybeErrorString}.`)
-      }
-    })
+    const maybeErrorString = await shell.openPath(realPath)
+    if (maybeErrorString !== '') {
+      throw new Error(maybeErrorString)
+    }
   } else if (allowedURIProtocols.includes(protocol)) {
     // Regular link with an allowed protocol
-    shell.openExternal(url).catch(err => {
-      console.error(`[Window Manager] Could not open URL ${url}: ${err.message}.`)
-    })
+    await shell.openExternal(url)
   } else {
     // Unknown protocol -> ask user
-    dialog.showMessageBox({
+    const response = await dialog.showMessageBox({
       title: trans('Open link?'),
       message: trans('This link uses the protocol "%s". Do you want to open this link?', protocol),
       type: 'question',
@@ -64,21 +61,17 @@ async function maybeOpenExternal (url: string, config: ConfigProvider): Promise<
       checkboxLabel: trans('Always open links using "%s"', protocol),
       checkboxChecked: false
     })
-      .then(response => {
-        if (response.response === 0) {
-          return // User has cancelled
-        }
 
-        // Whitelist protocol 
-        if (response.checkboxChecked) {
-          config.set('system.allowedURIProtocols', [ ...allowedURIProtocols, protocol ])
-        }
+    if (response.response === 0) {
+      return // User has cancelled
+    }
 
-        shell.openExternal(url).catch(err => {
-          console.error(`[Window Manager] Could not open URL ${url}: ${err.message}.`)
-        })
-      })
-      .catch(err => console.error(err))
+    // Whitelist protocol 
+    if (response.checkboxChecked) {
+      config.set('system.allowedURIProtocols', [ ...allowedURIProtocols, protocol ])
+    }
+
+    await shell.openExternal(url)
   }
 }
 
