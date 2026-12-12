@@ -18,6 +18,9 @@ import path from 'path'
 import extractYamlFrontmatter from '@common/util/extract-yaml-frontmatter'
 import { nativeImage } from 'electron'
 import type { AppServiceContainer } from 'source/app/app-service-container'
+import { fileUrlToPath } from 'source/app/util/file-url-to-path'
+import { isRemoteHost } from 'source/app/util/network'
+import { pathToFileURL } from 'url'
 
 const MAX_FILE_PREVIEW_LENGTH = 300
 
@@ -47,13 +50,18 @@ export default class FetchLinkPreview extends ZettlrCommand {
 
     // Next, is it an absolute path to a file on the computer?
     if (arg.startsWith('safe-file://')) {
-      arg = arg.slice(12)
-      // Due to the colons in the drive letters on Windows, the pathname will
-      // look like this: /C:/Users/Documents/test.jpg
-      // See: https://github.com/Zettlr/Zettlr/issues/5489
-      if (/^\/[A-Z]:/i.test(arg)) {
-        arg = arg.slice(1)
+      const filePath = fileUrlToPath(arg)
+      if (filePath === undefined) {
+        return undefined
       }
+
+      const { hostname } = pathToFileURL(filePath)
+      // Ensure we don't connect to a remote resource on Windows just because it
+      // looks like a local file path and the user does not want that.
+      if (process.platform === 'win32' && isRemoteHost(hostname) && !this._app.config.get().system.alwaysConnectToRemoteFiles) {
+        return undefined
+      }
+      arg = filePath
     }
 
     arg = decodeURIComponent(arg)
