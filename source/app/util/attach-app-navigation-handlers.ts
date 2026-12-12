@@ -27,12 +27,17 @@ import { isRemoteHost, canConnectToRemoteFiles } from './network'
  * @param   {string}  url  The URL to check.
  */
 async function maybeOpenExternal (url: string, config: ConfigProvider): Promise<void> {
+  // Turn safe-file: into file:
+  if (url.toLowerCase().startsWith('safe-file:')) {
+    url = url.slice('safe-'.length)
+  }
+
   const parsedUrl = new URL(url)
   const protocol = parsedUrl.protocol.toLowerCase()
   const hostname = parsedUrl.hostname.toLowerCase()
   const { allowedURIProtocols } = config.get().system
 
-  if ([ 'file:', 'safe-file:' ].includes(protocol)) {
+  if (protocol === 'file:') {
     // This URL seems to point to a local file. Check the hostname to try to
     // determine whether this file link in actuality points to a remote
     // resource. (We trust local network resources, since if someone has managed
@@ -45,11 +50,6 @@ async function maybeOpenExternal (url: string, config: ConfigProvider): Promise<
     }
 
     // It's either a local file, or a remote one and the user has allowed it.
-
-    // It looks like a file on the local network -> pass to openPath.
-    if (protocol === 'safe-file:') {
-      parsedUrl.protocol = 'file:'
-    }
     const filePath = fileURLToPath(parsedUrl.toString())
     const maybeErrorString = await shell.openPath(filePath)
     if (maybeErrorString !== '') {

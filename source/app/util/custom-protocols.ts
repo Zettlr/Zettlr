@@ -60,8 +60,8 @@ export default function registerCustomProtocols (logger: LogProvider, config: Co
   logger.info(`Registering custom protocol ${protocolName}`)
   protocol.handle(protocolName, async request => {
     try {
-      const url = new URL(request.url)
-      url.protocol = 'file:'
+      // Turn safe-file: into file:
+      const url = new URL(request.url.slice('safe-'.length))
 
       // Check whether the file points to a remote host and whether we can load it.
       if (isRemoteHost(url.hostname) && !await canConnectToRemoteFiles(request.url, config)) {
