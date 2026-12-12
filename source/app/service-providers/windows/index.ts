@@ -209,11 +209,7 @@ export default class WindowProvider extends ProviderContract {
           break
         case 'show-item-in-folder':
           let { itemPath } = payload
-          if (itemPath.startsWith('safe-file://')) {
-            itemPath = itemPath.slice('safe-'.length)
-          }
-          
-          if (itemPath.startsWith('file://')) {
+          if (itemPath.startsWith('file://') || itemPath.startsWith('safe-file://')) {
             const converted = fileUrlToPath(itemPath)
             if (converted === undefined) {
               return
@@ -221,7 +217,7 @@ export default class WindowProvider extends ProviderContract {
             itemPath = converted
           }
 
-          shell.showItemInFolder(decodeURIComponent(itemPath))
+          shell.showItemInFolder(itemPath)
           break
       }
     })

@@ -142,11 +142,8 @@ export default class CommandProvider extends ProviderContract {
       }
 
       let imgPath = payload
-      if (imgPath.startsWith('safe-file://')) {
-        imgPath = imgPath.slice('safe-'.length)
-      }
       
-      if (imgPath.startsWith('file://')) {
+      if (imgPath.startsWith('file://') || imgPath.startsWith('safe-file://')) {
         const converted = fileUrlToPath(imgPath)
         if (converted === undefined) {
           return false
