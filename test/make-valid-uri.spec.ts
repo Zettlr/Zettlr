@@ -25,6 +25,8 @@ const makeUriTesters = [
   { input: 'ftp://api.somelink.fm/api/test.php', expected: 'ftp://api.somelink.fm/api/test.php' },
   // Update December 12, 2026: We have changed makeValidUri to not add two additional slashes.
   { input: '//shared-host/docs/file.md', expected: 'safe-file://shared-host/docs/file.md' },
+  // New test (12.12.2026), to ensure we don't get weird URLs that have a file://, but are on the network
+  { input: 'file:////host/share', expected: 'safe-file://host/share' },
   // Relative files with file protocol should be converted to absolute
   { input: 'file://./relative/file.md', expected: 'safe-file:///home/foo/documents/relative/file.md' },
   // Links without protocol should receive the HTTPS protocol
@@ -46,7 +48,23 @@ const makeUriTesters = [
   { input: 'file://folder.bundle/file.md', expected: 'safe-file:///home/foo/documents/folder.bundle/file.md' },
   { input: './folder.bundle/file.md', expected: 'safe-file:///home/foo/documents/folder.bundle/file.md' },
   // Finally, our utility should also leave existing, but non-standard protocols alone (see #3853)
-  { input: 'test-proto://www.example.com', expected: 'test-proto://www.example.com' }
+  { input: 'test-proto://www.example.com', expected: 'test-proto://www.example.com' },
+  // Additional tests for the issues we're having with properly resolving network shares.
+  // Windows UNC path with backslashes
+  { input: '\\\\NAS\\share\\file.md', expected: 'safe-file://NAS/share/file.md' },
+  // file:// prefix plus a UNC path
+  { input: 'file:////NAS/share/file.md', expected: 'safe-file://NAS/share/file.md' },
+  // Spaces and angle brackets get percent-encoded
+  { input: '//shared-host/docs/my file.md', expected: 'safe-file://shared-host/docs/my%20file.md' },
+  { input: '//host/<script>.md', expected: 'safe-file://host/%3Cscript%3E.md' },
+  // IPv4, IPv6, FQDN hosts
+  { input: '//192.168.1.10/share/file.md', expected: 'safe-file://192.168.1.10/share/file.md' },
+  { input: '//[2001:db8::1]/share/file.md', expected: 'safe-file://[2001:db8::1]/share/file.md' },
+  { input: '//nas.example.com/share/file.md', expected: 'safe-file://nas.example.com/share/file.md' },
+  // WebDAV-style @SSL suffix
+  { input: '//host@SSL/DavWWWRoot/file.md', expected: 'safe-file://host@SSL/DavWWWRoot/file.md' },
+  { input: '/home/bar/file.md', expected: 'safe-file:///home/bar/file.md' },
+  { input: 'file://host/share/file.md', expected: 'safe-file:///home/foo/documents/host/share/file.md' }
 ]
 
 describe('Utility#makeValidUri()', function () {

@@ -167,7 +167,7 @@ export default function makeValidUri (uri: string, base: string = ''): string {
   // using the current base.
   if (isFile) {
     // Again, extract a possible file-protocol
-    if (uri.indexOf('file://') === 0) {
+    if (uri.startsWith('file://')) {
       uri = uri.substring(7)
     }
 
@@ -178,7 +178,7 @@ export default function makeValidUri (uri: string, base: string = ''): string {
 
     // See https://github.com/Zettlr/Zettlr/issues/5489
     // I was very salty.
-    if (process.platform === 'win32') {
+    if (process.platform === 'win32' && !uri.startsWith('//')) {
       uri = `/${uri}`
     }
 
@@ -187,7 +187,9 @@ export default function makeValidUri (uri: string, base: string = ''): string {
 
   // Now we can return the correct uri, made absolute
   if (!protocolRE.test(uri)) {
-    return new URL(protocol + '://' + uri).toString()
+    return uri.startsWith('//')
+      ? new URL(`${protocol}:${uri}`).toString()
+      : new URL(`${protocol}://${uri}`).toString()
   } else {
     return new URL(uri).toString()
   }
