@@ -17,6 +17,97 @@ import { app, dialog, shell } from 'electron'
 import type LogProvider from '../service-providers/log'
 import type ConfigProvider from '../service-providers/config'
 import { trans } from 'source/common/i18n-main'
+import { isIP, BlockList } from 'net'
+import { fileURLToPath } from 'url'
+
+// We use the block list functionality to check whether some IP address can be
+// considered local.
+const localNetworks = new BlockList()
+// Loopback interfaces
+localNetworks.addSubnet('127.0.0.0', 8)
+localNetworks.addAddress('::1', 'ipv6')
+// RFC 1918 (updated by RFC 6761) private subnets (which are never assigned to
+// non-local addresses)
+localNetworks.addSubnet('10.0.0.0', 8)
+localNetworks.addSubnet('172.16.0.0', 12)
+localNetworks.addSubnet('192.168.0.0', 16)
+// The following subnet is used by computers if they cannot receive an IP lease.
+localNetworks.addSubnet('169.254.0.0', 16)
+// Various local subnets
+localNetworks.addSubnet('100.64.0.0', 10) // CGNAT, used by Tailscale
+localNetworks.addSubnet('fc00::', 7, 'ipv6') // Unique local (incl. Tailscale)
+localNetworks.addSubnet('fe80::', 10, 'ipv6') // Link-local
+
+/**
+ * Checks the provided hostname (taken from url.hostname) and tries to determine
+ * whether it points to outside the local network.
+ *
+ * @param   {string}   hostname  The hostname part of a URL
+ *
+ * @return  {boolean}            Whether it seems to point to a local resource.
+ */
+function isRemoteHost (hostname: string): boolean {
+  const ipFamily = isIP(hostname)
+
+  if (ipFamily === 4) {
+    return !localNetworks.check(hostname, 'ipv4')
+  } else if (ipFamily === 6) {
+    return !localNetworks.check(hostname, 'ipv6')
+  } else {
+    // NOTE on this: According to the DNS specification in RFC 1034, anything
+    // that does NOT include a dot will be "auto-completed" to a domain that
+    // must point to the local network. (cf.: https://www.rfc-editor.org/info/rfc1034/)
+    return hostname.includes('.')
+  }
+}
+
+/**
+ * Checks whether the user has given permission to connect to remote files. If
+ * permission was given (the function prompts the user if applicable), returns
+ * true. This function only makes sense on Windows, since on UNIX platforms,
+ * remote resources must be mounted prior to accessing them, or they need to
+ * specify an smb:-protocol which is handled at another place.
+ * 
+ * @platform win32
+ *
+ * @param   {string}            url     The URL to prompt for
+ * @param   {ConfigProvider}    config  The config provider
+ *
+ * @return  {Promise<boolean>}          Returns whether permission is granted
+ */
+async function canConnectToRemoteFiles (url: string, config: ConfigProvider): Promise<boolean> {
+  const { alwaysConnectToRemoteFiles } = config.get().system
+
+  if (alwaysConnectToRemoteFiles) {
+    return true // Permission was given, do not prompt
+  }
+
+  const response =  await dialog.showMessageBox({
+    title: trans('Open link to remote file?'),
+    message: trans('This link points to a remote file location. Do you want to open this remote file?'),
+    type: 'question',
+    detail: url,
+    buttons: [
+      trans('Cancel'),
+      trans('Open file')
+    ],
+    defaultId: 0,
+    cancelId: 0,
+    checkboxLabel: trans('Always open links to remote files'),
+    checkboxChecked: false
+  })
+
+  if (response.response === 0) {
+    return false
+  }
+
+  // Remember the choice
+  if (response.checkboxChecked) {
+    config.set('system.alwaysConnectToRemoteFiles', true)
+  }
+
+  return true
+}
 
 /**
  * Takes an URL and decides if we should open it externally (web browser,
@@ -25,20 +116,31 @@ import { trans } from 'source/common/i18n-main'
  * @param   {string}  url  The URL to check.
  */
 async function maybeOpenExternal (url: string, config: ConfigProvider): Promise<void> {
-  const parsed = new URL(url)
-  const protocol = parsed.protocol.toLowerCase()
+  const parsedUrl = new URL(url)
+  const protocol = parsedUrl.protocol.toLowerCase()
+  const hostname = parsedUrl.hostname.toLowerCase()
   const { allowedURIProtocols } = config.get().system
 
-  if (url.startsWith('safe-file://')) {
-    // will-navigate assumes an URL and will pass an encoded URI, so we have to
-    // make sure to decode the url so that %28 becomes ( again.
-    const unencoded = decodeURIComponent(url).substring(12)
-    // On Windows, it likes to add a third slash at the beginning (because
-    // unlike UNIX, absolute paths start with a letter, not a slash)
-    const leadingSlash = unencoded.startsWith('/') && process.platform === 'win32'
-    const realPath = leadingSlash ? unencoded.substring(1) : unencoded
-    // We need to remove the protocol to ensure shell.openPath works.
-    const maybeErrorString = await shell.openPath(realPath)
+  if ([ 'file:', 'safe-file:' ].includes(protocol)) {
+    // This URL seems to point to a local file. Check the hostname to try to
+    // determine whether this file link in actuality points to a remote
+    // resource. (We trust local network resources, since if someone has managed
+    // to set up malicious stuff within the user's local network, they have
+    // bigger issues than a possibly malicious link.)
+    if (isRemoteHost(hostname) && !await canConnectToRemoteFiles(url, config)) {
+      // The file seems to point to a remote resource, and the user has not
+      // given permission to open the file.
+      return
+    }
+
+    // It's either a local file, or a remote one and the user has allowed it.
+
+    // It looks like a file on the local network -> pass to openPath.
+    if (protocol === 'safe-file:') {
+      parsedUrl.protocol = 'file:'
+    }
+    const filePath = fileURLToPath(parsedUrl.toString())
+    const maybeErrorString = await shell.openPath(filePath)
     if (maybeErrorString !== '') {
       throw new Error(maybeErrorString)
     }

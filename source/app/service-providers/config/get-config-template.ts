@@ -262,6 +262,7 @@ export interface ConfigOptions {
     avoidNewTabs: boolean
     iframeWhitelist: string[]
     allowedURIProtocols: string[]
+    alwaysConnectToRemoteFiles: boolean
     checkForUpdates: boolean
     zoomBehavior: 'gui'|'editor'
   }
@@ -539,6 +540,7 @@ export function getConfigTemplate (): ConfigOptions {
       avoidNewTabs: false, // Whether to avoid opening new tabs for documents if possible
       iframeWhitelist: [ 'www.youtube.com', 'player.vimeo.com' ], // Contains a list of whitelisted iFrame prerendering domains
       allowedURIProtocols: [ 'http:', 'https:' ],
+      alwaysConnectToRemoteFiles: false,
       checkForUpdates: true,
       zoomBehavior: 'gui' // Used to determine what gets zoomed: The GUI or the editor
     },

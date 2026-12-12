@@ -324,6 +324,21 @@ export function getAdvancedFields (config: ConfigOptions): PreferencesFieldset[]
       ]
     },
     {
+      title: trans('Miscellaneous security-related options'),
+      infoString: trans('Additional security-related settings.'),
+      group: PreferencesGroups.Advanced,
+      help: undefined, // TODO
+      fields: [
+        {
+          type: 'checkbox',
+          model: 'system.alwaysConnectToRemoteFiles',
+          label: trans('Always connect to remote files'),
+          info: trans('By default, Zettlr asks you when you follow a link that points to a remote network resource. If this setting is active, Zettlr will simply follow remote network links and load remote network resources without asking. This is only applicable to Windows systems.'),
+          disabled: process.platform !== 'win32'
+        }
+      ]
+    },
+    {
       title: trans('Watchdog polling'),
       infoString: trans('In rare instances, Zettlr may be unable to check for changes to your files. In that case, you can try activating watchdog polling. Do not use this option unless necessary: Polling is very slow and resource-heavy.'),
       group: PreferencesGroups.Advanced,
