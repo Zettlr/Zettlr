@@ -43,16 +43,16 @@ async function maybeOpenExternal (url: string, config: ConfigProvider): Promise<
     // resource. (We trust local network resources, since if someone has managed
     // to set up malicious stuff within the user's local network, they have
     // bigger issues than a possibly malicious link.)
+    // This is only relevant for Windows, since on all other OS, a protocol is
+    // required that is caught below.
     if (process.platform === 'win32' && isRemoteHost(hostname) && !await canConnectToRemoteFiles(url, config)) {
-      // The file seems to point to a remote resource, and the user has not
-      // given permission to open the file.
-      return
+      throw new Error('Refused to open remote path.')
     }
 
     // It's either a local file, or a remote one and the user has allowed it.
     const filePath = fileUrlToPath(parsedUrl.toString())
     if (filePath === undefined) {
-      throw new Error(`Cannot open URL ${parsedUrl.toString()}: Not a valid local path.`)
+      throw new Error('Not a valid local path.')
     }
     const maybeErrorString = await shell.openPath(filePath)
     if (maybeErrorString !== '') {
@@ -60,12 +60,13 @@ async function maybeOpenExternal (url: string, config: ConfigProvider): Promise<
     }
   } else if (allowedURIProtocols.includes(protocol)) {
     // Regular link with an allowed protocol
-    await shell.openExternal(url)
+    await shell.openExternal(parsedUrl.toString())
   } else {
     // Unknown protocol -> ask user
     const response = await dialog.showMessageBox({
       title: trans('Open link?'),
       message: trans('This link uses the protocol "%s". Do you want to open this link?', protocol),
+      detail: parsedUrl.toString(),
       type: 'question',
       buttons: [
         trans('Cancel'),
@@ -87,7 +88,7 @@ async function maybeOpenExternal (url: string, config: ConfigProvider): Promise<
       config.set('system.allowedURIProtocols', [ ...allowedURIProtocols, protocol ])
     }
 
-    await shell.openExternal(url)
+    await shell.openExternal(parsedUrl.toString())
   }
 }
 

@@ -38,15 +38,17 @@ export function fileUrlToPath (url: string): string|undefined {
     const parsedURL = new URL(url)
 
     if (process.platform === 'win32') {
-      // Pass the normalized URL, since fileURLToPath expects file: protocols.
-      // This works both for remote and local hosts
+      // On Windows, fileURLToPath allows for custom hostnames, so we can just
+      // use this function as-is.
       return fileURLToPath(parsedURL.toString())
     } else if (parsedURL.hostname !== '' && process.platform === 'darwin') {
-      // macOS -> here, fileURLToPath will throw an error if the host
-      // is not empty or localhost. We assume that network paths on macOS are
-      // mounted under /Volumes with the hostname.
+      // On UNIX systems, fileURLToPath throws an error if the hostname is not
+      // empty or "localhost," but on macOS we can make a reasonable assumption
+      // that //host/file.md is mapped to /Volumes/host/file.md.
       return `/Volumes/${parsedURL.hostname}${decodeURIComponent(parsedURL.pathname)}`
-    } else if (parsedURL.hostname === '') {
+    } else if (parsedURL.hostname === '' || parsedURL.hostname === 'localhost') {
+      // On every OS, fileURLToPath works fine if the hostname is empty or
+      // localhost.
       return fileURLToPath(parsedURL.toString())
     } else {
       // UNIX system and hostname is not empty -> cannot resolve the URL

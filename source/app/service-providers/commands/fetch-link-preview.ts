@@ -38,8 +38,10 @@ export default class FetchLinkPreview extends ZettlrCommand {
    * @return  {Promise<LinkPreviewResult|undefined>}       The result
    */
   async run (evt: string, arg: string): Promise<LinkPreviewResult|undefined> {
-    const { editor } = this._app.config.getConfig()
-    if (!editor.showLinkPreviews) {
+    const { showLinkPreviews } = this._app.config.getConfig().editor
+    const { alwaysConnectToRemoteFiles } = this._app.config.getConfig().system
+
+    if (!showLinkPreviews) {
       return undefined // No link previews wanted
     }
 
@@ -48,8 +50,8 @@ export default class FetchLinkPreview extends ZettlrCommand {
       return undefined
     }
 
-    // Next, is it an absolute path to a file on the computer?
-    if (arg.startsWith('safe-file://')) {
+    // If the link is a file or safe-file link, try to turn the URL into a path.
+    if (arg.startsWith('safe-file://') || arg.startsWith('file://')) {
       const filePath = fileUrlToPath(arg)
       if (filePath === undefined) {
         return undefined
@@ -58,13 +60,12 @@ export default class FetchLinkPreview extends ZettlrCommand {
       arg = filePath
     }
     
-    
     if (path.isAbsolute(arg)) {
       try {
         const { hostname } = pathToFileURL(arg)
         // Ensure we don't connect to a remote resource on Windows just because
         // it looks like a local file path and the user does not want that.
-        if (process.platform === 'win32' && isRemoteHost(hostname) && !this._app.config.get().system.alwaysConnectToRemoteFiles) {
+        if (process.platform === 'win32' && isRemoteHost(hostname) && !alwaysConnectToRemoteFiles) {
           return undefined
         }
 
@@ -123,7 +124,7 @@ export default class FetchLinkPreview extends ZettlrCommand {
       } catch (err: unknown) {
         return undefined
       }
-    }
+    } // END: Local files (absolute paths)
 
     try {
       return await fetchLinkPreview(arg)

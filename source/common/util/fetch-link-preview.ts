@@ -17,7 +17,8 @@
 import ky from 'ky'
 
 /**
- * This is the result that we
+ * This is the result that we return to the renderer, which can then be
+ * displayed to the user.
  */
 export interface LinkPreviewResult {
   /**
@@ -35,6 +36,9 @@ export interface LinkPreviewResult {
   image?: string
 }
 
+/**
+ * This is the result the MediaWiki API returns when querying such systems.
+ */
 interface MediaWikiAPIResponse {
   batchcomplete: string
   query: {

@@ -52,9 +52,10 @@ function headersForFileType (filePath: string): Record<string, string> {
 }
 
 export default function registerCustomProtocols (logger: LogProvider, config: ConfigProvider): void {
-  // Make it possible to safely load external files
-  // In order to load files, the 'safe-file' protocol has to be used instead of 'file'
-  // https://stackoverflow.com/a/61623585/873661
+  // Make it possible to safely load external files.
+  // To do so, we use a custom safe-file: protocol that essentially looks like
+  // file:, but allows us to handle it separately.
+  // See https://stackoverflow.com/a/61623585/873661
   const protocolName = 'safe-file'
 
   logger.info(`Registering custom protocol ${protocolName}`)
@@ -62,16 +63,18 @@ export default function registerCustomProtocols (logger: LogProvider, config: Co
     try {
       // Turn safe-file: into file:
       const url = new URL(request.url.slice('safe-'.length))
+      const hostname = url.hostname.toLowerCase()
+      const { alwaysConnectToRemoteFiles } = config.get().system
 
       // Check whether the file points to a remote host and whether we can load it.
-      if (process.platform === 'win32' && isRemoteHost(url.hostname) && !config.get().system.alwaysConnectToRemoteFiles) {
-        logger.error(`[Protocol Handler] Refused to load remote resource ${request.url}: To load remote files using safe-file, turn on "Always connect to remote files" in the preferences.`)
-        return new Response(null, { status: 403, statusText: `Refused to load remote resource ${request.url}` })
+      if (process.platform === 'win32' && isRemoteHost(hostname) && !alwaysConnectToRemoteFiles) {
+        logger.error(`[Protocol Handler] Refused to load remote resource ${url.toString()}: To load remote files using safe-file, turn on "Always connect to remote files" in the preferences.`)
+        return new Response(null, { status: 403, statusText: `Refused to load remote resource ${url.toString()}` })
       }
 
       const pathName = fileUrlToPath(url.toString())
       if (pathName === undefined) {
-        logger.error(`[Protocol Handler] Cannot load ${request.url}.`)
+        logger.error(`[Protocol Handler] Cannot load ${url.toString()}.`)
         return new Response(null, { status: 404, statusText: 'File not found' })
       }
 
