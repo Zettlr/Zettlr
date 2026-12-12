@@ -38,8 +38,10 @@ function maybeOpenExternal (url: string, config: ConfigProvider): void {
     const leadingSlash = unencoded.startsWith('/') && process.platform === 'win32'
     const realPath = leadingSlash ? unencoded.substring(1) : unencoded
     // We need to remove the protocol to ensure shell.openPath works.
-    shell.openPath(realPath).catch(err => {
-      console.error(`[Window Manager] Could not open path ${realPath}: ${err.message}.`)
+    void shell.openPath(realPath).then(maybeErrorString => {
+      if (maybeErrorString !== '') {
+        console.error(`[Window Manager] Could not open path ${realPath}: ${maybeErrorString}.`)
+      }
     })
   } else if (allowedURIProtocols.includes(protocol)) {
     // Regular link with an allowed protocol
