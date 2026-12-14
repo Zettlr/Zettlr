@@ -4394,14 +4394,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"bcp-47@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "bcp-47@npm:3.0.0"
+"bcp-47@npm:^3.0.1":
+  version: 3.0.1
+  resolution: "bcp-47@npm:3.0.1"
   dependencies:
     is-alphabetical: "npm:^2.0.0"
     is-alphanumerical: "npm:^2.0.0"
     is-decimal: "npm:^2.0.0"
-  checksum: 10/451e52fc141aeae26f29e7b4351cc205ec243c361266b76d4f56f002ee16d8ae41708d98eef5f0ac8b7c929ce5cf9aa7b3bedb85bd0c005c84629740ca3f7e55
+  checksum: 10/aba40510fa493ca72af313a2432be920bbc4f79c5feaafc0d00101a2b15c18bf1b6c08d07a2a5277cf08b5d6eb2e3b434784a186bc136eeb2ffabcb72c0a22f3
   languageName: node
   linkType: hard
 
@@ -15145,7 +15145,7 @@ __metadata:
     adm-zip: "npm:^0.6.1"
     archiver: "npm:^8.0.0"
     astrocite: "npm:^0.16.4"
-    bcp-47: "npm:^3.0.0"
+    bcp-47: "npm:^3.0.1"
     bibliojson: "npm:^4.1.0"
     chalk: "npm:^6.0.1"
     chokidar: "npm:^6.0.0"
