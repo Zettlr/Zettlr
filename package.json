@@ -89,7 +89,7 @@
     "adm-zip": "^0.6.1",
     "archiver": "^8.0.0",
     "astrocite": "^0.16.4",
-    "bcp-47": "^3.0.0",
+    "bcp-47": "^3.0.1",
     "bibliojson": "^4.1.0",
     "chalk": "^6.0.1",
     "chokidar": "^6.0.0",
