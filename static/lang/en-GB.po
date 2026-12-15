@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zettlr 4.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Zettlr/Zettlr/issues\n"
-"POT-Creation-Date: 2026-12-09 22:44+0100\n"
+"POT-Creation-Date: 2026-12-15 02:31+0000\n"
 "PO-Revision-Date: 2026-03-07 15:09+0100\n"
 "Last-Translator: Hendrik Erz <info@zettlr.com>\n"
 "Language-Team: \n"
@@ -1237,7 +1237,7 @@ msgstr ""
 msgid "Always load remote changes to the current file"
 msgstr "Always load remote changes to the current file"
 
-#: source/app/service-providers/windows/index.ts:243
+#: source/app/service-providers/windows/index.ts:247
 msgid "Open project folder"
 msgstr "Open project folder"
 
@@ -1513,6 +1513,32 @@ msgstr "Warning"
 
 #: source/common/modules/markdown-editor/renderers/render-admonitions.ts:92
 msgid "Caution"
+msgstr ""
+
+#. We need the hostname to be in bold. To keep the string translatable, we use
+#. a fixed string to split the message and turn the hostname bold.
+#: source/common/modules/markdown-editor/renderers/render-iframes.ts:69
+#, javascript-format
+msgid ""
+"iframe elements can contain malicious code. The hostname %s is not yet "
+"trusted. Do you wish to render this iframe?"
+msgstr ""
+
+#: source/common/modules/markdown-editor/renderers/render-iframes.ts:80
+#, javascript-format
+msgid "Always render iframes from %s"
+msgstr ""
+
+#: source/common/modules/markdown-editor/renderers/render-iframes.ts:82
+msgid "Render this time only"
+msgstr ""
+
+#: source/common/modules/markdown-editor/renderers/render-iframes.ts:148
+msgid "Cannot show iframe: Invalid URL"
+msgstr ""
+
+#: source/common/modules/markdown-editor/renderers/render-iframes.ts:155
+msgid "Cannot show iframe: Unsupported protocol"
 msgstr ""
 
 #: source/common/modules/markdown-editor/renderers/render-images.ts:165
