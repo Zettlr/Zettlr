@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Zettlr 2.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Zettlr/Zettlr/issues\n"
 "POT-Creation-Date: 2026-12-09 22:44+0100\n"
-"PO-Revision-Date: 2026-08-31 21:44-0300\n"
+"PO-Revision-Date: 2026-12-17 18:44-0300\n"
 "Last-Translator: Felipe Rocha\n"
 "Language-Team: \n"
 "Language: pt_BR\n"
@@ -34,21 +34,21 @@ msgstr "O banco de dados de citações não pôde ser carregado"
 
 #: source/app/service-providers/citeproc/index.ts:359
 msgid "Loading database"
-msgstr ""
+msgstr "Carregando banco de dados"
 
 #: source/app/service-providers/citeproc/index.ts:360
 #, javascript-format
 msgid "Loading database %s"
-msgstr ""
+msgstr "Carregando banco de dados %s"
 
 #: source/app/service-providers/citeproc/index.ts:364
 msgid "Database loaded"
-msgstr ""
+msgstr "Banco de dados carregado"
 
 #: source/app/service-providers/citeproc/index.ts:365
 #, javascript-format
 msgid "Database %s has been loaded. It contains %s items."
-msgstr ""
+msgstr "O banco de dados %s foi carregado. Ele contém %s itens."
 
 #: source/app/service-providers/citeproc/index.ts:449
 msgid "Changes to the library file detected. Reloading …"
@@ -1096,18 +1096,20 @@ msgstr "Ocorreu um erro ao buscar atualizações. %s: %s"
 
 #: source/app/service-providers/updates/index.ts:399
 msgid "Zettlr: Update available"
-msgstr ""
+msgstr "Zettlr: Atualização disponível"
 
 #: source/app/service-providers/updates/index.ts:400
 #, javascript-format
 msgid "An update to Zettlr version %s is available."
-msgstr ""
+msgstr "Está disponível uma atualização para a versão %s do Zettlr."
 
 #: source/app/service-providers/updates/index.ts:401
 msgid ""
 "Please update Zettlr at your earliest convenience. You can open the updater "
 "now, or update later."
 msgstr ""
+"Por favor, atualize o Zettlr assim que possível. Você pode abrir o programa "
+"de atualização agora ou atualizar mais tarde."
 
 #: source/app/service-providers/updates/index.ts:403
 msgid "Open updater"
@@ -1148,11 +1150,13 @@ msgstr "Não foi possível buscar por atualizações. %s: %s"
 #: source/app/service-providers/updates/index.ts:450
 #, javascript-format
 msgid "Could not check for updates: %s"
-msgstr ""
+msgstr "Não foi possível verificar se há atualizações: %s"
 
 #: source/app/service-providers/updates/index.ts:465
 msgid "Could not check for updates: Server has sent invalid data"
 msgstr ""
+"Não foi possível verificar se há atualizações: o servidor enviou dados "
+"inválidos"
 
 #: source/app/service-providers/updates/index.ts:543
 msgid "The SHA256 checksums file seems to be missing for this release."
@@ -1255,12 +1259,12 @@ msgstr "Abrir pasta do projeto"
 
 #: source/app/util/attach-app-navigation-handlers.ts:52
 msgid "Open link?"
-msgstr ""
+msgstr "Abrir link?"
 
 #: source/app/util/attach-app-navigation-handlers.ts:53
 #, javascript-format
 msgid "This link uses the protocol \"%s\". Do you want to open this link?"
-msgstr ""
+msgstr "Este link usa o protocolo “%s”. Deseja abrir este link?"
 
 #: source/app/util/attach-app-navigation-handlers.ts:57
 #: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:105
@@ -1271,7 +1275,7 @@ msgstr "Abrir link"
 #: source/app/util/attach-app-navigation-handlers.ts:62
 #, javascript-format
 msgid "Always open links using \"%s\""
-msgstr ""
+msgstr "Sempre abrir links com \"%s\""
 
 #: source/common/modules/markdown-editor/autocomplete/code-blocks.ts:42
 msgid "No highlighting"
@@ -1309,7 +1313,7 @@ msgstr "Itálico"
 
 #: source/common/modules/markdown-editor/context-menu/insert-items.ts:22
 msgid "Insert"
-msgstr ""
+msgstr "Inserir"
 
 #: source/common/modules/markdown-editor/context-menu/insert-items.ts:27
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:40
@@ -1513,11 +1517,11 @@ msgstr "Nota"
 
 #: source/common/modules/markdown-editor/renderers/render-admonitions.ts:89
 msgid "Tip"
-msgstr ""
+msgstr "Dica"
 
 #: source/common/modules/markdown-editor/renderers/render-admonitions.ts:90
 msgid "Important"
-msgstr ""
+msgstr "Importante"
 
 #: source/common/modules/markdown-editor/renderers/render-admonitions.ts:91
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:69
@@ -1526,7 +1530,7 @@ msgstr "Atenção"
 
 #: source/common/modules/markdown-editor/renderers/render-admonitions.ts:92
 msgid "Caution"
-msgstr ""
+msgstr "Cuidado"
 
 #: source/common/modules/markdown-editor/renderers/render-images.ts:165
 #, javascript-format
@@ -1754,7 +1758,7 @@ msgstr "Asturiano"
 
 #: source/common/util/map-lang-code.ts:36
 msgid "Azerbaijani"
-msgstr ""
+msgstr "Azerbaijano (Azərbaycan dili)"
 
 #: source/common/util/map-lang-code.ts:37
 msgid "Belarus"
@@ -2005,7 +2009,6 @@ msgid "Mongolian"
 msgstr "Mongol"
 
 #: source/common/util/map-lang-code.ts:99
-#, fuzzy
 msgid "Malaysian (Brunei Darussalam)"
 msgstr "Malaio (Brunei Darussalam)"
 
@@ -2014,7 +2017,6 @@ msgid "Malaysian (Malaysia)"
 msgstr "Malaio (Malásia)"
 
 #: source/common/util/map-lang-code.ts:101
-#, fuzzy
 msgid "Malaysian"
 msgstr "Malaio"
 
@@ -2095,12 +2097,10 @@ msgid "Serbian"
 msgstr "Sérvio"
 
 #: source/common/util/map-lang-code.ts:121
-#, fuzzy
 msgid "Albanian"
 msgstr "Albanês"
 
 #: source/common/util/map-lang-code.ts:122
-#, fuzzy
 msgid "Albanian (Albania)"
 msgstr "Albanês (Albania)"
 
@@ -2109,7 +2109,6 @@ msgid "Swedish"
 msgstr "Sueco"
 
 #: source/common/util/map-lang-code.ts:124
-#, fuzzy
 msgid "Tamil (India)"
 msgstr "Tâmil (Índia)"
 
@@ -2589,11 +2588,11 @@ msgstr "%s resultados entre %s arquivos"
 
 #: source/tmp/win-main/PopoverDocInfo.vue.ts:21
 msgid "Document"
-msgstr ""
+msgstr "Documento"
 
 #: source/tmp/win-main/PopoverDocInfo.vue.ts:22
 msgid "Selections"
-msgstr ""
+msgstr "Seleções"
 
 #: source/tmp/win-main/PopoverDocInfo.vue.ts:23
 msgid "words"
@@ -2727,7 +2726,7 @@ msgstr "Mais estatísticas…"
 #: source/tmp/win-main/PopoverTable.vue.ts:30
 #, javascript-format
 msgid "Table size: %s × %s"
-msgstr ""
+msgstr "Tamanho da tabela: %s × %s"
 
 #: source/tmp/win-main/PopoverTags.vue.ts:39
 #: source/win-preferences/schema/spellchecking.ts:227
@@ -4110,7 +4109,7 @@ msgstr "Filtro"
 
 #: source/win-preferences/schema/advanced.ts:310
 msgid "Allowed URI protocols"
-msgstr ""
+msgstr "Protocolos URI permitidos"
 
 #: source/win-preferences/schema/advanced.ts:311
 msgid ""
@@ -4118,10 +4117,14 @@ msgid ""
 "other apps. Zettlr always asks you to confirm before following untrusted "
 "links. The list below lists all previously trusted protocols."
 msgstr ""
+"Alguns links podem fazer com que seu computador execute ações como controlar "
+"outros aplicativos. O Zettlr sempre pede que você confirme antes de acessar "
+"links não confiáveis. A lista abaixo apresenta todos os protocolos "
+"anteriormente considerados confiáveis."
 
 #: source/win-preferences/schema/advanced.ts:320
 msgid "Protocol"
-msgstr ""
+msgstr "Protocolo"
 
 #: source/win-preferences/schema/advanced.ts:327
 msgid "Watchdog polling"
@@ -4457,7 +4460,7 @@ msgstr "Renderizar divs e spans do Pandoc"
 
 #: source/win-preferences/schema/editor.ts:130
 msgid "Render admonitions"
-msgstr ""
+msgstr "Fazer advertências"
 
 #: source/win-preferences/schema/editor.ts:136
 msgid "Render horizontal rules"
@@ -4547,9 +4550,8 @@ msgid "Hide toolbar in distraction-free mode"
 msgstr "Esconder barra de ferramentas no modo sem distrações"
 
 #: source/win-preferences/schema/editor.ts:249
-#, fuzzy
 msgid "Word counter"
-msgstr "Contagem de palavras"
+msgstr "Contador de palavras"
 
 #: source/win-preferences/schema/editor.ts:255
 msgid "Show character count instead of word count"
@@ -4994,6 +4996,10 @@ msgid ""
 "its first argument the file or project folder to be exported. If necessary, "
 "you may also have Zettlr run a command in the shell."
 msgstr ""
+"Especifique comandos personalizados para executar o exportador. Cada comando "
+"recebe como primeiro argumento o arquivo ou a pasta do projeto a ser "
+"exportado. Se necessário, você também pode fazer com que o Zettlr execute um "
+"comando no shell."
 
 #: source/win-preferences/schema/import-export.ts:119
 msgid "Display name"
@@ -5005,53 +5011,58 @@ msgstr "Comando"
 
 #: source/win-preferences/schema/import-export.ts:119
 msgid "Shell"
-msgstr ""
+msgstr "Shell"
 
 #: source/win-preferences/schema/import-export.ts:129
 msgid "Pandoc Extensions"
-msgstr ""
+msgstr "Extensões do Pandoc"
 
 #: source/win-preferences/schema/import-export.ts:130
 msgid ""
 "Add support for certain Markdown syntax elements during exports. We "
 "recommend to keep all enabled, unless you know what you are doing."
 msgstr ""
+"Adicionar suporte a determinados elementos da sintaxe Markdown durante as "
+"exportações. Recomendamos manter todos ativados, a menos que você saiba "
+"exatamente o que está fazendo."
 
 #: source/win-preferences/schema/import-export.ts:136
 msgid "Mark extension"
-msgstr ""
+msgstr "Extensão de marca"
 
 #: source/win-preferences/schema/import-export.ts:137
 msgid "Enable support for ==highlighted== text."
-msgstr ""
+msgstr "Ativar o suporte a texto ==destacado==."
 
 #: source/win-preferences/schema/import-export.ts:142
 msgid "Alerts extension"
-msgstr ""
+msgstr "Extensão de alertas"
 
 #: source/win-preferences/schema/import-export.ts:143
 msgid "Enable support for admonitions (also known as alerts or callouts)."
 msgstr ""
+"Ativar o suporte a avisos (também conhecidos como alertas ou notas "
+"explicativas)."
 
 #: source/win-preferences/schema/shortcuts.ts:122
 msgid "Editor Shortcuts"
-msgstr ""
+msgstr "Atalhos do editor"
 
 #: source/win-preferences/schema/shortcuts.ts:123
 msgid "Customize available editor shortcuts."
-msgstr ""
+msgstr "Personalize os atalhos de teclado disponíveis no editor."
 
 #: source/win-preferences/schema/shortcuts.ts:129
 msgid "Find next search result"
-msgstr ""
+msgstr "Encontrar o próximo resultado da pesquisa"
 
 #: source/win-preferences/schema/shortcuts.ts:136
 msgid "Find previous search result"
-msgstr ""
+msgstr "Encontrar o anterior resultado da pesquisa"
 
 #: source/win-preferences/schema/shortcuts.ts:143
 msgid "Insert a comment at the cursor position"
-msgstr ""
+msgstr "Inserir um comentário na posição do cursor"
 
 #: source/win-preferences/schema/shortcuts.ts:151
 msgid "Table Shortcuts"
@@ -5187,7 +5198,6 @@ msgid "Strictness"
 msgstr "Rigor"
 
 #: source/win-preferences/schema/spellchecking.ts:96
-#, fuzzy
 msgid "Standard"
 msgstr "Padrão"
 
@@ -5238,7 +5248,6 @@ msgid "LanguageTool Provider"
 msgstr "Provedor de ferramenta de idioma"
 
 #: source/win-preferences/schema/spellchecking.ts:178
-#, fuzzy
 msgid "Custom server"
 msgstr "Servidor personalilzado"
 
