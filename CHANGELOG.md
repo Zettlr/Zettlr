@@ -10,6 +10,8 @@
   `\\network-share\file.md`). Nothing essential has changed, and the refactor
   was mostly done to stop the flood of LLM-generated, unvetted security reports
   that clogged up maintainer time (#6704).
+* Update translations:
+  * `pt-BR` (#6711).
 
 ## Under the Hood
 
