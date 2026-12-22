@@ -2,6 +2,10 @@
 
 ## GUI and Functionality
 
+* The "save changes" dialog that appears when quitting the app with unsaved
+  documents now lists up to five modified documents to give you a better idea of
+  which files you will discard all changes to, or save changes from (#6558;
+  #6486).
 * Cleaned up navigation handlers. This version streamlines and slightly improves
   construction of URLs, file paths, and the transformation of paths into URLs
   and vice versa. It also features a small new check that allows Windows users
