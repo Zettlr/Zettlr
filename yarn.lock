@@ -6354,9 +6354,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"electron@npm:^44.12.0":
-  version: 44.12.0
-  resolution: "electron@npm:44.12.0"
+"electron@npm:^45.6.1":
+  version: 45.6.1
+  resolution: "electron@npm:45.6.1"
   dependencies:
     "@electron-internal/extract-zip": "npm:^1.0.1"
     "@electron/get": "npm:^5.0.0"
@@ -6364,7 +6364,7 @@ __metadata:
   bin:
     electron: cli.js
     install-electron: install.js
-  checksum: 10/a465243e2517b07e6998e7dc873843350e026d51047d34b847d0d4f3501ff188de32e63185984e6c269ea1ed9c6210255665e9d676a40a3532c37109146ad3a7
+  checksum: 10/acda8270ecf10779a17dd625af502643fcf010820fb2be049a14e75ef3c64108839587d6951795d995b18113862a74011dd5f91c3bc834ae29be899c98a395c0
   languageName: node
   linkType: hard
 
@@ -15157,7 +15157,7 @@ __metadata:
     css-loader: "npm:^7.1.5"
     d3: "npm:^7.9.2"
     dompurify: "npm:^3.5.1"
-    electron: "npm:^44.12.0"
+    electron: "npm:^45.6.1"
     electron-builder: "npm:^26.18.1"
     electron-devtools-installer: "npm:^4.0.0"
     eslint: "npm:^10.16.0"
