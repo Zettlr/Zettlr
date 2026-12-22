@@ -21,6 +21,7 @@
 ## Under the Hood
 
 * Update Electron to `v44.12.2`.
+* Update Pandoc to `v3.15`.
 * Refactored state fields in the main editor to ensure immutability and improve
   behavior across a range of contexts, bringing the implementation of Codemirror
   closer to its creator's intentions (#6634).
