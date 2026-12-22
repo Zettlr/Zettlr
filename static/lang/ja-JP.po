@@ -6,10 +6,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Zettlr 4.10.0\n"
+"Project-Id-Version: Zettlr 4.11.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Zettlr/Zettlr/issues\n"
 "POT-Creation-Date: 2026-12-09 22:44+0100\n"
-"PO-Revision-Date: 2026-11-14 02:13+0900\n"
+"PO-Revision-Date: 2026-12-14 00:00+0900\n"
 "Last-Translator: coolvitto\n"
 "Language-Team: \n"
 "Language: ja_JP\n"
@@ -1099,18 +1099,20 @@ msgstr "更新の確認中にエラーが発生しました。%s : %s"
 
 #: source/app/service-providers/updates/index.ts:399
 msgid "Zettlr: Update available"
-msgstr ""
+msgstr "Zettlr : アップデートが利用可能です"
 
 #: source/app/service-providers/updates/index.ts:400
 #, javascript-format
 msgid "An update to Zettlr version %s is available."
-msgstr ""
+msgstr "Zettlr バージョン %s へのアップデートが利用可能です。"
 
 #: source/app/service-providers/updates/index.ts:401
 msgid ""
 "Please update Zettlr at your earliest convenience. You can open the updater "
 "now, or update later."
 msgstr ""
+"きるだけ早く Zettlr をアップデートしてください。今すぐアップデータを起動する"
+"か、後でアップデートすることもできます。"
 
 #: source/app/service-providers/updates/index.ts:403
 msgid "Open updater"
@@ -1253,12 +1255,13 @@ msgstr "プロジェクト フォルダーを開く"
 
 #: source/app/util/attach-app-navigation-handlers.ts:52
 msgid "Open link?"
-msgstr ""
+msgstr "リンクを開きますか?"
 
 #: source/app/util/attach-app-navigation-handlers.ts:53
 #, javascript-format
 msgid "This link uses the protocol \"%s\". Do you want to open this link?"
 msgstr ""
+"このリンクは \"%s\" プロトコルを使用しています。このリンクを開きますか?"
 
 #: source/app/util/attach-app-navigation-handlers.ts:57
 #: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:105
@@ -1269,7 +1272,7 @@ msgstr "リンクを開く"
 #: source/app/util/attach-app-navigation-handlers.ts:62
 #, javascript-format
 msgid "Always open links using \"%s\""
-msgstr ""
+msgstr "常に \"%s\" を使用してリンクを開く"
 
 #: source/common/modules/markdown-editor/autocomplete/code-blocks.ts:42
 msgid "No highlighting"
@@ -4100,7 +4103,7 @@ msgstr "フィルター"
 
 #: source/win-preferences/schema/advanced.ts:310
 msgid "Allowed URI protocols"
-msgstr ""
+msgstr "許可された URI プロトコル"
 
 #: source/win-preferences/schema/advanced.ts:311
 msgid ""
@@ -4108,10 +4111,14 @@ msgid ""
 "other apps. Zettlr always asks you to confirm before following untrusted "
 "links. The list below lists all previously trusted protocols."
 msgstr ""
+"リンクの中には、他のアプリを操作するなど、コンピュータ上で何らかの動作を引き"
+"起こすものがあります。Zettlr では、信頼できないリンクを開く前に、必ず確認を求"
+"めます。以下のリストには、これまでに信頼済みとして設定されたプロトコルがすべ"
+"て記載されています。"
 
 #: source/win-preferences/schema/advanced.ts:320
 msgid "Protocol"
-msgstr ""
+msgstr "プロトコル"
 
 #: source/win-preferences/schema/advanced.ts:327
 msgid "Watchdog polling"
@@ -4958,6 +4965,9 @@ msgid ""
 "its first argument the file or project folder to be exported. If necessary, "
 "you may also have Zettlr run a command in the shell."
 msgstr ""
+"エクスポーターを実行する際のカスタムコマンドを指定します。各コマンドには、エ"
+"クスポート対象のファイルまたはプロジェクトフォルダーが、第1引数として渡されま"
+"す。必要に応じて、Zettlr からシェル上でコマンドを実行させることも可能です。"
 
 #: source/win-preferences/schema/import-export.ts:119
 msgid "Display name"
@@ -4969,7 +4979,7 @@ msgstr "コマンド"
 
 #: source/win-preferences/schema/import-export.ts:119
 msgid "Shell"
-msgstr ""
+msgstr "Shell"
 
 #: source/win-preferences/schema/import-export.ts:129
 msgid "Pandoc Extensions"
@@ -5019,7 +5029,7 @@ msgstr "前の検索結果"
 
 #: source/win-preferences/schema/shortcuts.ts:143
 msgid "Insert a comment at the cursor position"
-msgstr ""
+msgstr "カーソル位置にコメントを挿入する"
 
 #: source/win-preferences/schema/shortcuts.ts:151
 msgid "Table Shortcuts"
