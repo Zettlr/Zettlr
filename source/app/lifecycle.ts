@@ -63,7 +63,7 @@ export async function bootApplication (): Promise<AppServiceContainer> {
     }
   }
 
-  registerCustomProtocols(log)
+  registerCustomProtocols(log, config)
 
   // Prevent navigation away from our main windows and the creation of arbitrary
   // browser windows with external URLs
