@@ -38,6 +38,9 @@ import { getDocumentTypeForExtension, hasImageExt, hasMdOrCodeExt, hasPDFExt } f
 import isDir from 'source/common/util/is-dir'
 import crypto from 'crypto'
 import askSaveChanges from '@providers/windows/dialog/ask-save-changes'
+import { fileUrlToPath } from 'source/app/util/file-url-to-path'
+import { pathToFileURL } from 'url'
+import { canConnectToRemoteFiles, isRemoteHost } from 'source/app/util/network'
 
 type DocumentWindows = Record<string, DocumentTree>
 type DocumentWindowsJSON = Record<string, BranchNodeJSON|LeafNodeJSON>
@@ -140,6 +143,7 @@ export type DocumentManagerIPCAPI = IPCAPI<{
   'retrieve-tab-config': { windowId: string }
   'save-file': { path: string }
   'open-file': LeafLoc & { path: string, newTab: boolean }
+  'open-file-url': LeafLoc & { url: string, newTab: boolean }
   'close-file': LeafLoc & { path: string }
   'close-file-everywhere': { path: string }
   'get-open-workspace-files': { path: string }
@@ -300,6 +304,14 @@ export default class DocumentManager extends ProviderContract {
         case 'open-file': {
           const { windowId, leafId, path, newTab } = payload
           return await this.openFile(windowId, leafId, path, newTab)
+        }
+        case 'open-file-url': {
+          const { windowId, leafId, url, newTab } = payload
+          const filePath = fileUrlToPath(url)
+          if (filePath === undefined) {
+            throw new Error(`Cannot open ${url}: Not a valid file path.`)
+          }
+          return await this.openFile(windowId, leafId, filePath, newTab)
         }
         case 'close-file': {
           const { windowId, leafId, path } = payload
@@ -787,6 +799,17 @@ current contents from the editor somewhere else, and restart the application.`
    * @return {Promise<boolean>} True if it successfully opens the file
    */
   public async openFile (windowId: string|undefined, leafId: string|undefined, filePath: string, newTab?: boolean): Promise<boolean> {
+    // The path may be a network path that, on Windows, does not require a
+    // protocol. Meaning: It looks like a (local) file path, but it actually
+    // points to a remote source. Thus, we need to check if we can connect to
+    // remote points here.
+    if (process.platform === 'win32') {
+      const { hostname } = pathToFileURL(filePath)
+      if (isRemoteHost(hostname) && !await canConnectToRemoteFiles(filePath, this._app.config)) {
+        return false
+      }
+    }
+
     if (!isFile(filePath)) {
       // The renderer process essentially just throws paths at the documents
       // provider when the user intents to open them. Users can also link

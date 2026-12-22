@@ -15,7 +15,7 @@
  * END HEADER
  */
 
-import * as bcp47 from 'bcp-47/index.js'
+import * as bcp47 from 'bcp-47'
 
 export interface LanguageCandidates<T> {
   exact: Candidate & T|undefined
@@ -54,21 +54,27 @@ const CLOSE = 'close'
  */
 export default function findLangCandidates<T> (lang: string, candidates: Array<T & Candidate>): LanguageCandidates<T> {
   const parsedLang = bcp47.parse(lang)
+  if (parsedLang === undefined || parsedLang.type !== 'language') {
+    throw new Error(`Could not parse language tag "${lang}" - it was either unparseable or an unsupported type`)
+  }
 
   let bestMatch
   let closeMatch
-  for (let candidate of candidates) {
+  for (const candidate of candidates) {
     // Re-convert the language tag
-    let cand = bcp47.parse(candidate.tag)
+    const candidateSchema = bcp47.parse(candidate.tag)
+    if (candidateSchema?.type !== 'language') {
+      continue
+    }
 
     // Every candidate must under all circumstances match the language.
-    if (cand.language !== parsedLang.language) {
+    if (candidateSchema.language !== parsedLang.language) {
       continue
     }
 
     // If given, the extended subtag must also be given.
     if (parsedLang.extendedLanguageSubtags.length > 0) {
-      if (parsedLang.extendedLanguageSubtags !== cand.extendedLanguageSubtags) {
+      if (parsedLang.extendedLanguageSubtags !== candidateSchema.extendedLanguageSubtags) {
         // Nope, sorry.
         continue
       }
@@ -80,7 +86,7 @@ export default function findLangCandidates<T> (lang: string, candidates: Array<T
     // wants.) We check this against the length of the original language's
     // variant, because if there are no variants requested, then we assume the
     // user does not care which variant s/he gets.
-    if (parsedLang.script !== '' && parsedLang.script !== cand.script) {
+    if (parsedLang.script !== '' && parsedLang.script !== candidateSchema.script) {
       continue
     }
 
@@ -89,9 +95,9 @@ export default function findLangCandidates<T> (lang: string, candidates: Array<T
 
     // Every language that has made it until here comes into consideration for a
     // close match.
-    if (cand.region === parsedLang.region &&
-    cand.variants.length === parsedLang.variants.length &&
-    cand.extensions.length === parsedLang.extensions.length) {
+    if (candidateSchema.region === parsedLang.region &&
+    candidateSchema.variants.length === parsedLang.variants.length &&
+    candidateSchema.extensions.length === parsedLang.extensions.length) {
       candidateType = 'best'
     }
 

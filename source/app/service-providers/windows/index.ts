@@ -58,6 +58,7 @@ import type ConfigProvider from '@providers/config'
 import PersistentDataContainer from '@common/modules/persistent-data-container'
 import { getCLIArgument, LAUNCH_MINIMIZED } from '@providers/cli-provider'
 import type { PasteModalResult } from '../commands/save-image-from-clipboard'
+import { fileUrlToPath } from 'source/app/util/file-url-to-path'
 
 export interface RequestFilesIPCAPI {
   filters: FileFilter[],
@@ -136,20 +137,24 @@ export default class WindowProvider extends ProviderContract {
     this.suppressWindowOpening = getCLIArgument(LAUNCH_MINIMIZED) === true
 
     // Detect whether we have an RTL locale for correct traffic light positions.
-    const schema = bcp47.parse(app.getLocale())
 
     /**
      * List of RTL languages, taken from https://ask.libreoffice.org/en/question/250893/
      */
-    const LTR_SCRIPTS = [
+    const RTL_SCRIPTS = [
       'ar', 'he', 'yi', 'ur', 'fa', 'ks', 'sd', 'ug',
       'ky', 'nqo', 'ckb', 'sdh', 'ku', 'hu', 'ms'
     ]
 
-    if (schema.language != null && LTR_SCRIPTS.includes(schema.language)) {
+    // Default: not an RTL Locale.
+    this._hasRTLLocale = false
+
+    // Check the current app locale. It must be a regular language schema which
+    // is contained in our list.
+    const schema = bcp47.parse(app.getLocale())
+
+    if (schema?.type === 'language' && RTL_SCRIPTS.includes(schema.language)) {
       this._hasRTLLocale = true
-    } else {
-      this._hasRTLLocale = false
     }
 
     // Listen to window control commands
@@ -204,20 +209,15 @@ export default class WindowProvider extends ProviderContract {
           break
         case 'show-item-in-folder':
           let { itemPath } = payload
-          if (itemPath.startsWith('safe-file://')) {
-            itemPath = itemPath.replace('safe-file://', '')
-          } else if (itemPath.startsWith('file://')) {
-            itemPath = itemPath.replace('file://', '')
+          if (itemPath.startsWith('file://') || itemPath.startsWith('safe-file://')) {
+            const converted = fileUrlToPath(itemPath)
+            if (converted === undefined) {
+              return
+            }
+            itemPath = converted
           }
 
-          // Due to the colons in the drive letters on Windows, the pathname will
-          // look like this: /C:/Users/Documents/test.jpg
-          // See: https://github.com/Zettlr/Zettlr/issues/5489
-          if (/^\/[A-Z]:/i.test(itemPath)) {
-            itemPath = itemPath.slice(1)
-          }
-
-          shell.showItemInFolder(decodeURIComponent(itemPath))
+          shell.showItemInFolder(itemPath)
           break
       }
     })

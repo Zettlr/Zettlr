@@ -54,7 +54,7 @@ export default class ImportLangFile extends ZettlrCommand {
     for (let f of files) {
       // Let's see if the filename resembles a bcp47 language tag
       let schema = bcp47.parse(path.basename(f, path.extname(f)))
-      if (schema.language !== undefined) {
+      if (schema !== undefined) {
         // It's a language file!
         try {
           fs.copyFileSync(f, path.join(langDir, path.basename(f)))

@@ -92,7 +92,7 @@ function getExtensions (mode: SupportedLanguage): Extension[] {
     EditorState.tabSize.of(numSpaces),
     indentUnit.of(useTabs ? '\t' : ' '.repeat(numSpaces)),
     // Ensure the cursor never completely sticks to the top or bottom of the editor
-    EditorView.scrollMargins.of(_view => { return { top: 30, bottom: 30 } }),
+    EditorView.cursorScrollMargin.of(30),
     lintGutter(),
     lineNumbers(),
     closeBrackets(),

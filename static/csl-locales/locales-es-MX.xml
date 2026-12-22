@@ -5,8 +5,12 @@
       <name>Juan Ignacio Flores Salgado</name>
       <uri>https://www.mendeley.com/profiles/juan-ignacio-flores-salgado/</uri>
     </translator>
+    <translator>
+      <name>Patrick O'Brien</name>
+      <uri>https://citationstyler.com/en/</uri>
+    </translator>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
-    <updated>2026-01-10T00:00:00+00:00</updated>
+    <updated>2026-12-02T00:00:00+00:00</updated>
   </info>
   <style-options punctuation-in-quote="false"/>
   <date form="text">
@@ -22,22 +26,22 @@
   <terms>
     <!-- LONG GENERAL TERMS -->
     <term name="accessed">consultado</term>
-    <term name="advance-online-publication">advance online publication</term>
-    <term name="album">album</term>
+    <term name="advance-online-publication">publicación anticipada en línea</term>
+    <term name="album">álbum</term>
     <term name="and">y</term>
     <term name="and others">et&#160;al.</term>
     <term name="anonymous">anónimo</term>
     <term name="at">en</term>
-    <term name="audio-recording">audio recording</term>
+    <term name="audio-recording">grabación de audio</term>
     <term name="available at">disponible en</term>
     <term name="by">de</term>
     <term name="circa">circa</term>
     <term name="cited">citado</term>
     <term name="et-al">et&#160;al.</term>
-    <term name="film">film</term>
+    <term name="film">película</term>
     <term name="forthcoming">en preparación</term>
     <term name="from">a partir de</term>
-    <term name="henceforth">henceforth</term>
+    <term name="henceforth">en adelante</term>
     <term name="ibid">ibid.</term>
     <term name="in">en</term>
     <term name="in press">en imprenta</term>
@@ -45,126 +49,126 @@
     <term name="letter">carta</term>
     <term name="loc-cit">loc. cit.</term> <!-- like ibid., the abbreviated form is the regular form  -->
     <term name="no date">sin fecha</term>
-    <term name="no-place">no place</term>
-    <term name="no-publisher">no publisher</term> <!-- sine nomine -->
-    <term name="on">on</term>
+    <term name="no-place">sin lugar</term>
+    <term name="no-publisher">sin editorial</term> <!-- sine nomine -->
+    <term name="on">sobre</term>
     <term name="online">en línea</term>
     <term name="op-cit">op. cit.</term> <!-- like ibid., the abbreviated form is the regular form  -->
     <term name="original-work-published">obra original publicada en</term>
     <term name="personal-communication">comunicación personal</term>
-    <term name="podcast">podcast</term>
-    <term name="podcast-episode">podcast episode</term>
-    <term name="preprint">preprint</term>
+    <term name="podcast">pódcast</term>
+    <term name="podcast-episode">episodio de pódcast</term>
+    <term name="preprint">prepublicación</term>
     <term name="presented at">presentado en</term>
-    <term name="radio-broadcast">radio broadcast</term>
-    <term name="radio-series">radio series</term>
-    <term name="radio-series-episode">radio series episode</term>
+    <term name="radio-broadcast">emisión de radio</term>
+    <term name="radio-series">serie de radio</term>
+    <term name="radio-series-episode">episodio de serie de radio</term>
     <term name="reference">
       <single>referencia</single>
       <multiple>referencias</multiple>
     </term>
     <term name="retrieved">recuperado</term>
-    <term name="review-of">review of</term>
+    <term name="review-of">reseña de</term>
     <term name="scale">escala</term>
-    <term name="special-issue">special issue</term>
-    <term name="special-section">special section</term>
-    <term name="television-broadcast">television broadcast</term>
-    <term name="television-series">television series</term>
-    <term name="television-series-episode">television series episode</term>
+    <term name="special-issue">número especial</term>
+    <term name="special-section">sección especial</term>
+    <term name="television-broadcast">emisión de televisión</term>
+    <term name="television-series">serie de televisión</term>
+    <term name="television-series-episode">episodio de serie de televisión</term>
     <term name="video">video</term>
-    <term name="working-paper">working paper</term>
+    <term name="working-paper">documento de trabajo</term>
 
     <!-- SHORT GENERAL TERMS -->
     <term name="anonymous" form="short">anón.</term>
     <term name="circa" form="short">c.</term>
     <term name="no date" form="short">s/f</term>
-    <term name="no-place" form="short">n.p.</term>
-    <term name="no-publisher" form="short">n.p.</term>
+    <term name="no-place" form="short">s.&#160;l.</term>
+    <term name="no-publisher" form="short">s.&#160;n.</term>
     <term name="reference" form="short">
       <single>ref.</single>
       <multiple>refs.</multiple>
     </term>
-    <term name="review-of" form="short">rev. of</term>
+    <term name="review-of" form="short">res. de</term>
 
     <!-- SYMBOLIC GENERAL FORMS -->
 
     <!-- LONG ITEM TYPE FORMS -->
-    <term name="article">preprint</term>
-    <term name="article-journal">journal article</term>
-    <term name="article-magazine">magazine article</term>
-    <term name="article-newspaper">newspaper article</term>
-    <term name="bill">bill</term>
+    <term name="article">prepublicación</term>
+    <term name="article-journal">artículo de revista académica</term>
+    <term name="article-magazine">artículo de revista</term>
+    <term name="article-newspaper">artículo de periódico</term>
+    <term name="bill">proyecto de ley</term>
     <!-- book is in the list of locator terms -->
-    <term name="broadcast">broadcast</term>
+    <term name="broadcast">emisión</term>
     <!-- chapter is in the list of locator terms -->
-    <term name="classic">classic</term>
-    <term name="collection">collection</term>
-    <term name="dataset">dataset</term>
-    <term name="document">document</term>
-    <term name="entry">entry</term>
-    <term name="entry-dictionary">dictionary entry</term>
-    <term name="entry-encyclopedia">encyclopedia entry</term>
-    <term name="event">event</term>
+    <term name="classic">obra clásica</term>
+    <term name="collection">colección</term>
+    <term name="dataset">conjunto de datos</term>
+    <term name="document">documento</term>
+    <term name="entry">entrada</term>
+    <term name="entry-dictionary">entrada de diccionario</term>
+    <term name="entry-encyclopedia">entrada de enciclopedia</term>
+    <term name="event">evento</term>
     <!-- figure is in the list of locator terms -->
-    <term name="graphic">graphic</term>
-    <term name="hearing">hearing</term>
+    <term name="graphic">gráfico</term>
+    <term name="hearing">audiencia</term>
     <term name="interview">entrevista</term>
-    <term name="legal_case">legal case</term>
-    <term name="legislation">legislation</term>
-    <term name="manuscript">manuscript</term>
-    <term name="map">map</term>
-    <term name="motion_picture">video recording</term>
-    <term name="musical_score">musical score</term>
-    <term name="pamphlet">pamphlet</term>
-    <term name="paper-conference">conference paper</term>
-    <term name="patent">patent</term>
-    <term name="performance">performance</term>
-    <term name="periodical">periodical</term>
+    <term name="legal_case">caso judicial</term>
+    <term name="legislation">legislación</term>
+    <term name="manuscript">manuscrito</term>
+    <term name="map">mapa</term>
+    <term name="motion_picture">grabación de video</term>
+    <term name="musical_score">partitura</term>
+    <term name="pamphlet">folleto</term>
+    <term name="paper-conference">ponencia en congreso</term>
+    <term name="patent">patente</term>
+    <term name="performance">representación</term>
+    <term name="periodical">publicación periódica</term>
     <term name="personal_communication">comunicación personal</term>
-    <term name="post">post</term>
-    <term name="post-weblog">blog post</term>
-    <term name="regulation">regulation</term>
-    <term name="report">report</term>
-    <term name="review">review</term>
-    <term name="review-book">book review</term>
+    <term name="post">publicación</term>
+    <term name="post-weblog">entrada de blog</term>
+    <term name="regulation">reglamento</term>
+    <term name="report">informe</term>
+    <term name="review">reseña</term>
+    <term name="review-book">reseña de libro</term>
     <term name="software">software</term>
-    <term name="song">audio recording</term>
-    <term name="speech">presentation</term>
-    <term name="standard">standard</term>
-    <term name="thesis">thesis</term>
-    <term name="treaty">treaty</term>
-    <term name="webpage">webpage</term>
+    <term name="song">grabación de audio</term>
+    <term name="speech">presentación</term>
+    <term name="standard">norma</term>
+    <term name="thesis">tesis</term>
+    <term name="treaty">tratado</term>
+    <term name="webpage">página web</term>
 
     <!-- SHORT ITEM TYPE FORMS -->
-    <term name="article-journal" form="short">journal art.</term>
-    <term name="article-magazine" form="short">mag. art.</term>
-    <term name="article-newspaper" form="short">newspaper art.</term>
+    <term name="article-journal" form="short">art. de rev. académica</term>
+    <term name="article-magazine" form="short">art. de revista</term>
+    <term name="article-newspaper" form="short">art. de periódico</term>
     <!-- book is in the list of locator terms -->
     <!-- chapter is in the list of locator terms -->
     <term name="document" form="short">doc.</term>
     <!-- figure is in the list of locator terms -->
-    <term name="graphic" form="short">graph.</term>
-    <term name="interview" form="short">interv.</term>
-    <term name="manuscript" form="short">MS</term>
-    <term name="motion_picture" form="short">video rec.</term>
-    <term name="report" form="short">rep.</term>
-    <term name="review" form="short">rev.</term>
-    <term name="review-book" form="short">bk. rev.</term>
-    <term name="song" form="short">audio rec.</term>
+    <term name="graphic" form="short">gráf.</term>
+    <term name="interview" form="short">entrev.</term>
+    <term name="manuscript" form="short">ms.</term>
+    <term name="motion_picture" form="short">grab. de video</term>
+    <term name="report" form="short">inf.</term>
+    <term name="review" form="short">res.</term>
+    <term name="review-book" form="short">res. de libro</term>
+    <term name="song" form="short">grab. de audio</term>
 
     <!-- LONG VERB ITEM TYPE FORMS -->
     <!-- Only where applicable -->
-    <term name="hearing" form="verb">testimony of</term>
-    <term name="review" form="verb">review of</term>
-    <term name="review-book" form="verb">review of the book</term>
+    <term name="hearing" form="verb">testimonio de</term>
+    <term name="review" form="verb">reseña de</term>
+    <term name="review-book" form="verb">reseña del libro</term>
 
     <!-- SHORT VERB ITEM TYPE FORMS -->
 
     <!-- HISTORICAL ERA TERMS -->
     <term name="ad">d.&#160;C.</term>
     <term name="bc">a.&#160;C.</term>
-    <term name="bce">BCE</term>
-    <term name="ce">CE</term>
+    <term name="bce">a.&#160;e.&#160;c.</term>
+    <term name="ce">e.&#160;c.</term>
 
     <!-- PUNCTUATION -->
     <term name="open-quote">“</term>
@@ -195,16 +199,16 @@
 
     <!-- LONG LOCATOR FORMS -->
     <term name="act">
-      <single>act</single>
-      <multiple>acts</multiple>
+      <single>acto</single>
+      <multiple>actos</multiple>
     </term>
     <term name="appendix">
-      <single>appendix</single>
-      <multiple>appendices</multiple>
+      <single>apéndice</single>
+      <multiple>apéndices</multiple>
     </term>
     <term name="article-locator">
-      <single>article</single>
-      <multiple>articles</multiple>
+      <single>artículo</single>
+      <multiple>artículos</multiple>
     </term>
     <term name="book">
       <single>libro</single>
@@ -212,7 +216,7 @@
     </term>
     <term name="canon">
       <single>canon</single>
-      <multiple>canons</multiple>
+      <multiple>cánones</multiple>
     </term>
     <term name="chapter">
       <single>capítulo</single>
@@ -223,12 +227,12 @@
       <multiple>columnas</multiple>
     </term>
     <term name="elocation">
-      <single>location</single>
-      <multiple>locations</multiple>
+      <single>ubicación</single>
+      <multiple>ubicaciones</multiple>
     </term>
     <term name="equation">
-      <single>equation</single>
-      <multiple>equations</multiple>
+      <single>ecuación</single>
+      <multiple>ecuaciones</multiple>
     </term>
     <term name="figure">
       <single>figura</single>
@@ -267,12 +271,12 @@
       <multiple>partes</multiple>
     </term>
     <term name="rule">
-      <single>rule</single>
-      <multiple>rules</multiple>
+      <single>regla</single>
+      <multiple>reglas</multiple>
     </term>
     <term name="scene">
-      <single>scene</single>
-      <multiple>scenes</multiple>
+      <single>escena</single>
+      <multiple>escenas</multiple>
     </term>
     <term name="section">
       <single>sección</single>
@@ -283,20 +287,20 @@
       <multiple>sub vocibus</multiple>
     </term>
     <term name="supplement">
-      <single>supplement</single>
-      <multiple>supplements</multiple>
+      <single>suplemento</single>
+      <multiple>suplementos</multiple>
     </term>
     <term name="table">
-      <single>table</single>
-      <multiple>tables</multiple>
+      <single>tabla</single>
+      <multiple>tablas</multiple>
     </term>
     <term name="timestamp"> <!-- generally blank -->
       <single/>
       <multiple/>
     </term>
     <term name="title-locator">
-      <single>title</single>
-      <multiple>titles</multiple>
+      <single>título</single>
+      <multiple>títulos</multiple>
     </term>
     <term name="verse">
       <single>verso</single>
@@ -309,8 +313,8 @@
 
     <!-- SHORT LOCATOR FORMS -->
     <term name="appendix" form="short">
-      <single>app.</single>
-      <multiple>apps.</multiple>
+      <single>apénd.</single>
+      <multiple>apénds.</multiple>
     </term>
     <term name="article-locator" form="short">
       <single>art.</single>
@@ -333,8 +337,8 @@
       <multiple>locs.</multiple>
     </term>
     <term name="equation" form="short">
-      <single>eq.</single>
-      <multiple>eqs.</multiple>
+      <single>ec.</single>
+      <multiple>ecs.</multiple>
     </term>
     <term name="figure" form="short">
       <single>fig.</single>
@@ -377,8 +381,8 @@
       <multiple>rr.</multiple>
     </term>
     <term name="scene" form="short">
-      <single>sc.</single>
-      <multiple>scs.</multiple>
+      <single>esc.</single>
+      <multiple>escs.</multiple>
     </term>
     <term name="section" form="short">
       <single>sec.</single>
@@ -389,20 +393,20 @@
       <multiple>s.&#160;vv.</multiple>
     </term>
     <term name="supplement" form="short">
-      <single>supp.</single>
-      <multiple>supps.</multiple>
+      <single>supl.</single>
+      <multiple>supls.</multiple>
     </term>
     <term name="table" form="short">
-      <single>tbl.</single>
-      <multiple>tbls.</multiple>
+      <single>tabla</single>
+      <multiple>tablas</multiple>
     </term>
     <term name="timestamp" form="short"> <!-- generally blank -->
       <single/>
       <multiple/>
     </term>
     <term name="title-locator" form="short">
-      <single>tit.</single>
-      <multiple>tits.</multiple>
+      <single>tít.</single>
+      <multiple>títs.</multiple>
     </term>
     <term name="verse" form="short">
       <single>v.</single>
@@ -425,12 +429,12 @@
 
     <!-- LONG NUMBER VARIABLE FORMS -->
     <term name="chapter-number">
-      <single>chapter</single>
-      <multiple>chapters</multiple>
+      <single>capítulo</single>
+      <multiple>capítulos</multiple>
     </term>
     <term name="citation-number">
-      <single>citation</single>
-      <multiple>citations</multiple>
+      <single>cita</single>
+      <multiple>citas</multiple>
     </term>
     <term name="collection-number">
       <single>número</single>
@@ -445,31 +449,31 @@
       <multiple>notas</multiple>
     </term>
     <term name="number">
-      <single>number</single>
-      <multiple>numbers</multiple>
+      <single>número</single>
+      <multiple>números</multiple>
     </term>
     <term name="number-of-pages">
       <single>página</single>
       <multiple>páginas</multiple>
     </term>
     <term name="number-of-volumes">
-      <single>volume</single>
-      <multiple>volumes</multiple>
+      <single>volumen</single>
+      <multiple>volúmenes</multiple>
     </term>
     <term name="page-first">
-      <single>page</single>
-      <multiple>pages</multiple>
+      <single>página</single>
+      <multiple>páginas</multiple>
     </term>
     <term name="printing">
-      <single>printing</single>
-      <multiple>printings</multiple>
+      <single>impresión</single>
+      <multiple>impresiones</multiple>
     </term>
     <term name="version">versión</term>
 
     <!-- SHORT NUMBER VARIABLE FORMS -->
     <term name="chapter-number" form="short">
-      <single>chap.</single>
-      <multiple>chaps.</multiple>
+      <single>cap.</single>
+      <multiple>caps.</multiple>
     </term>
     <term name="citation-number" form="short">
       <single>cit.</single>
@@ -488,8 +492,8 @@
       <multiple>nn.</multiple>
     </term>
     <term name="number" form="short">
-      <single>no.</single>
-      <multiple>nos.</multiple>
+      <single>núm.</single>
+      <multiple>núms.</multiple>
     </term>
     <term name="number-of-pages" form="short">
       <single>p.</single>
@@ -504,33 +508,33 @@
       <multiple>pp.</multiple>
     </term>
     <term name="printing" form="short">
-      <single>print.</single>
-      <multiple>prints.</multiple>
+      <single>impr.</single>
+      <multiple>imprs.</multiple>
     </term>
 
     <!-- LONG ROLE FORMS -->
     <term name="author"/> <!-- generally blank -->
     <term name="chair">
-      <single>chair</single>
-      <multiple>chairs</multiple>
+      <single>presidente</single>
+      <multiple>presidentes</multiple>
     </term>
     <term name="collection-editor">
       <single>ed.</single>
       <multiple>eds.</multiple>
     </term>
     <term name="compiler">
-      <single>compiler</single>
-      <multiple>compilers</multiple>
+      <single>compilador</single>
+      <multiple>compiladores</multiple>
     </term>
     <term name="composer"/> <!-- generally blank -->
     <term name="container-author"/> <!-- generally blank -->
     <term name="contributor">
-      <single>contributor</single>
-      <multiple>contributors</multiple>
+      <single>colaborador</single>
+      <multiple>colaboradores</multiple>
     </term>
     <term name="curator">
-      <single>curator</single>
-      <multiple>curators</multiple>
+      <single>curador</single>
+      <multiple>curadores</multiple>
     </term>
     <term name="director">
       <single>director</single>
@@ -553,16 +557,16 @@
       <multiple>coordinadores</multiple>
     </term>
     <term name="executive-producer">
-      <single>executive producer</single>
-      <multiple>executive producers</multiple>
+      <single>productor ejecutivo</single>
+      <multiple>productores ejecutivos</multiple>
     </term>
     <term name="guest">
-      <single>guest</single>
-      <multiple>guests</multiple>
+      <single>invitado</single>
+      <multiple>invitados</multiple>
     </term>
     <term name="host">
-      <single>host</single>
-      <multiple>hosts</multiple>
+      <single>conductor</single>
+      <multiple>conductores</multiple>
     </term>
     <term name="illustrator">
       <single>ilustrador</single>
@@ -570,31 +574,31 @@
     </term>
     <term name="interviewer"/> <!-- generally blank -->
     <term name="narrator">
-      <single>narrator</single>
-      <multiple>narrators</multiple>
+      <single>narrador</single>
+      <multiple>narradores</multiple>
     </term>
     <term name="organizer">
-      <single>organizer</single>
-      <multiple>organizers</multiple>
+      <single>organizador</single>
+      <multiple>organizadores</multiple>
     </term>
     <term name="original-author"/> <!-- generally blank -->
     <term name="performer">
-      <single>performer</single>
-      <multiple>performers</multiple>
+      <single>intérprete</single>
+      <multiple>intérpretes</multiple>
     </term>
     <term name="producer">
-      <single>producer</single>
-      <multiple>producers</multiple>
+      <single>productor</single>
+      <multiple>productores</multiple>
     </term>
     <term name="recipient"/> <!-- generally blank -->
     <term name="reviewed-author"/> <!-- generally blank -->
     <term name="script-writer">
-      <single>writer</single>
-      <multiple>writers</multiple>
+      <single>guionista</single>
+      <multiple>guionistas</multiple>
     </term>
     <term name="series-creator">
-      <single>series creator</single>
-      <multiple>series creators</multiple>
+      <single>creador de la serie</single>
+      <multiple>creadores de la serie</multiple>
     </term>
     <term name="translator">
       <single>traductor</single>
@@ -607,8 +611,8 @@
       <multiple>comps.</multiple>
     </term>
     <term name="contributor" form="short">
-      <single>contrib.</single>
-      <multiple>contribs.</multiple>
+      <single>colab.</single>
+      <multiple>colabs.</multiple>
     </term>
     <term name="curator" form="short">
       <single>cur.</single>
@@ -635,8 +639,8 @@
       <multiple>coords.</multiple>
     </term>
     <term name="executive-producer" form="short">
-      <single>exec. prod.</single>
-      <multiple>exec. prods.</multiple>
+      <single>prod. ejec.</single>
+      <multiple>prods. ejecs.</multiple>
     </term>
     <term name="illustrator" form="short">
       <single>ilust.</single>
@@ -651,20 +655,20 @@
       <multiple>orgs.</multiple>
     </term>
     <term name="performer" form="short">
-      <single>perf.</single>
-      <multiple>perfs.</multiple>
+      <single>intérp.</single>
+      <multiple>intérps.</multiple>
     </term>
     <term name="producer" form="short">
       <single>prod.</single>
       <multiple>prods.</multiple>
     </term>
     <term name="script-writer" form="short">
-      <single>writ.</single>
-      <multiple>writs.</multiple>
+      <single>guion.</single>
+      <multiple>guions.</multiple>
     </term>
     <term name="series-creator" form="short">
-      <single>cre.</single>
-      <multiple>cres.</multiple>
+      <single>cread.</single>
+      <multiple>creads.</multiple>
     </term>
     <term name="translator" form="short">
       <single>trad.</single>
@@ -672,52 +676,52 @@
     </term>
 
     <!-- VERB ROLE FORMS -->
-    <term name="chair" form="verb">chaired by</term>
-    <term name="collection-editor" form="verb">edited by</term>
-    <term name="compiler" form="verb">compiled by</term>
+    <term name="chair" form="verb">presidido por</term>
+    <term name="collection-editor" form="verb">editado por</term>
+    <term name="compiler" form="verb">compilado por</term>
     <term name="container-author" form="verb">de</term>
-    <term name="contributor" form="verb">with</term>
-    <term name="curator" form="verb">curated by</term>
+    <term name="contributor" form="verb">con</term>
+    <term name="curator" form="verb">curado por</term>
     <term name="director" form="verb">dirigido por</term>
     <term name="editor" form="verb">editado por</term>
     <term name="editor-translator" form="verb">editado y traducido por</term>
     <term name="editortranslator" form="verb">editado y traducido por</term>
     <term name="editorial-director" form="verb">coordinado por</term>
-    <term name="executive-producer" form="verb">executive produced by</term>
-    <term name="guest" form="verb">with guest</term>
-    <term name="host" form="verb">hosted by</term>
+    <term name="executive-producer" form="verb">con producción ejecutiva de</term>
+    <term name="guest" form="verb">con la participación de</term>
+    <term name="host" form="verb">conducido por</term>
     <term name="illustrator" form="verb">ilustrado por</term>
     <term name="interviewer" form="verb">entrevistado por</term>
-    <term name="narrator" form="verb">narrated by</term>
-    <term name="organizer" form="verb">organized by</term>
-    <term name="performer" form="verb">performed by</term>
-    <term name="producer" form="verb">produced by</term>
+    <term name="narrator" form="verb">narrado por</term>
+    <term name="organizer" form="verb">organizado por</term>
+    <term name="performer" form="verb">interpretado por</term>
+    <term name="producer" form="verb">producido por</term>
     <term name="recipient" form="verb">a</term>
     <term name="reviewed-author" form="verb">por</term>
-    <term name="script-writer" form="verb">written by</term>
-    <term name="series-creator" form="verb">created by</term>
+    <term name="script-writer" form="verb">escrito por</term>
+    <term name="series-creator" form="verb">creado por</term>
     <term name="translator" form="verb">traducido por</term>
 
     <!-- SHORT VERB ROLE FORMS -->
-    <term name="collection-editor" form="verb-short">ed. by</term>
-    <term name="compiler" form="verb-short">comp. by</term>
-    <term name="contributor" form="verb-short">w.</term>
-    <term name="curator" form="verb-short">cur. by</term>
+    <term name="collection-editor" form="verb-short">ed.</term>
+    <term name="compiler" form="verb-short">comp.</term>
+    <term name="contributor" form="verb-short">con</term>
+    <term name="curator" form="verb-short">cur.</term>
     <term name="director" form="verb-short">dir.</term>
     <term name="editor" form="verb-short">ed.</term>
     <term name="editor-translator" form="verb-short">ed. y trad.</term>
     <term name="editortranslator" form="verb-short">ed. y trad.</term>
     <term name="editorial-director" form="verb-short">coord.</term>
-    <term name="executive-producer" form="verb-short">exec. prod. by</term>
-    <term name="guest" form="verb-short">w. guest</term>
-    <term name="host" form="verb-short">hosted by</term>
+    <term name="executive-producer" form="verb-short">prod. ejec.</term>
+    <term name="guest" form="verb-short">con</term>
+    <term name="host" form="verb-short">cond.</term>
     <term name="illustrator" form="verb-short">ilust.</term>
-    <term name="narrator" form="verb-short">narr. by</term>
-    <term name="organizer" form="verb-short">org. by</term>
-    <term name="performer" form="verb-short">perf. by</term>
-    <term name="producer" form="verb-short">prod. by</term>
-    <term name="script-writer" form="verb-short">writ. by</term>
-    <term name="series-creator" form="verb-short">cre. by</term>
+    <term name="narrator" form="verb-short">narr.</term>
+    <term name="organizer" form="verb-short">org.</term>
+    <term name="performer" form="verb-short">intérp.</term>
+    <term name="producer" form="verb-short">prod.</term>
+    <term name="script-writer" form="verb-short">guion.</term>
+    <term name="series-creator" form="verb-short">cread.</term>
     <term name="translator" form="verb-short">trad.</term>
 
     <!-- LONG MONTH FORMS -->

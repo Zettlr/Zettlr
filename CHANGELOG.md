@@ -2,6 +2,59 @@
 
 ## GUI and Functionality
 
+* Cleaned up navigation handlers. This version streamlines and slightly improves
+  construction of URLs, file paths, and the transformation of paths into URLs
+  and vice versa. It also features a small new check that allows Windows users
+  to prevent connections to remote network shares if Zettlr sees what is known
+  as a "UNC-path" (paths that start with something like
+  `\\network-share\file.md`). Nothing essential has changed, and the refactor
+  was mostly done to stop the flood of LLM-generated, unvetted security reports
+  that clogged up maintainer time (#6704).
+* Update translations:
+  * `ja-JP` (#6705).
+  * `pt-BR` (#6711).
+
+## Under the Hood
+
+(Nothing here)
+
+# 4.11.1
+
+## Security Fix: `GHSA-h48v-4cww-f8p8`
+
+This update fixes a security issue pertaining to iframes. When Zettlr
+prerendered iframes, it did so without putting the contained files into a
+sandbox. A crafted HTML file would therefore gain access to the IPC API and was
+able to access the IPC channels, the configuration, and any other APIs that are
+part of the main window's renderer context.
+
+In addition, we also went ahead and increased security further by only allowing
+sensible protocols that will actually be able to successfully render a document
+in an iframe (http(s) and file).
+
+**Was I affected?**
+
+This issue only affects users who ran iframes in their documents. By default,
+Zettlr would require you to always confirm whether to actually render an iframe,
+and neither YouTube nor Vimeo embeds (which are trusted by default) are likely
+attack vectors. Therefore, if you never use iframes in your documents, you are
+unaffected by this.
+
+**How can I remain secure until I can update?**
+
+If you cannot update immediately, simply remove any hostnames from the iframe
+whitelist that you do not recognize and trust (Preferences -> Advanced), and
+then do not render iframes when prompted by Zettlr. In this case, no malicious
+code will be able to run.
+
+## GUI and Functionality
+
+- **Security**: Fixed `GHSA-h48v-4cww-f8p8` – missing sandbox attribute on
+  prerendered iframes. Previously, iframes had access to the entire JavaScript
+  context of the main window and were able to issue arbitrary IPC commands that
+  could be used for unexpected remote code execution.
+- **Security**: Only allow common protocols for iframes (http(s) and local
+  files).
 - We have corrected a citation error in the "citing" section of the Zettlr
   tutorial. The provided Marx-quote was correctly attributed to the German
   edition of the Marx-Engels-Werke (MEW) [2017/1962], page 249, but the wording
@@ -14,10 +67,20 @@
   been re-exported to avoid the cut off. This has primarily affected Linux
   distributions which have displayed one of these two sizes as application
   icons (see repository `flathub/com.zettlr.Zettlr`, #76).
+- Updated translations:
+  - `tr-TR` (#6691)
+  - `ja-JP` (#6696)
+- Made all iframe prerendering strings translatable (previously they were hard-
+  coded to English).
+- Improve DOM element insertion in iframe pre-rendering logic.
+- More helpful errors if an iframe could not be rendered.
+- Fixed a styling issue with the toolbar's three way toggle.
 
 ## Under the Hood
 
-(Nothing here)
+- Upgrade Electron to `v44.12.0`.
+- Replace deprecated function `EditorView.scrollMargins` with
+  `EditorView.cursorScrollMargin`.
 
 # 4.11.0
 
