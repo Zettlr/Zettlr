@@ -19,6 +19,11 @@ import { trans } from 'source/common/i18n-main'
 // We use the block list functionality to check whether some IP address can be
 // considered local.
 const localNetworks = new BlockList()
+// The following have been taken from https://nodejs.org/api/net.html#blocklistprivate_ranges
+// TODO: This has been added in Node 26.8, so we can uncomment the following
+// line as soon as Electron switches to Node 26.8:
+// localNetworks.addCIDRs(BlockList.PRIVATE_RANGES)
+
 // Loopback interfaces
 localNetworks.addSubnet('127.0.0.0', 8)
 localNetworks.addAddress('::1', 'ipv6')
@@ -27,12 +32,10 @@ localNetworks.addAddress('::1', 'ipv6')
 localNetworks.addSubnet('10.0.0.0', 8)
 localNetworks.addSubnet('172.16.0.0', 12)
 localNetworks.addSubnet('192.168.0.0', 16)
-// The following subnet is used by computers if they cannot receive an IP lease.
-localNetworks.addSubnet('169.254.0.0', 16)
-// Various local subnets
-localNetworks.addSubnet('100.64.0.0', 10) // CGNAT, used by Tailscale
-localNetworks.addSubnet('fc00::', 7, 'ipv6') // Unique local (incl. Tailscale)
-localNetworks.addSubnet('fe80::', 10, 'ipv6') // Link-local
+// Link-Locals
+localNetworks.addSubnet('169.254.0.0', 16) // IPv4 link-local
+localNetworks.addSubnet('fe80::', 10, 'ipv6') // IPv& link-local
+localNetworks.addSubnet('fc00::', 7, 'ipv6') // Unique local (ULA)
 
 /**
  * Checks the provided hostname (taken from url.hostname) and tries to determine
