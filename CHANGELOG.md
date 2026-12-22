@@ -11,6 +11,7 @@
   was mostly done to stop the flood of LLM-generated, unvetted security reports
   that clogged up maintainer time (#6704).
 * Update translations:
+  * `ja-JP` (#6705).
   * `pt-BR` (#6711).
 
 ## Under the Hood
