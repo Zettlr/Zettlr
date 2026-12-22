@@ -59,8 +59,11 @@ export function isRemoteHost (hostname: string): boolean {
     return !localNetworks.check(hostname, 'ipv6')
   } else {
     // NOTE on this: According to the DNS specification in RFC 1034, anything
-    // that does NOT include a dot will be "auto-completed" to a domain that
+    // that does NOT include a dot should be "auto-completed" to a domain that
     // must point to the local network. (cf.: https://www.rfc-editor.org/info/rfc1034/)
+    // Important, if there's some odd DNS setting, of course there is the
+    // possibility that even `local-nas` may resolve to `local-nas.evil.org`,
+    // but that's not something we can check or guard against.
     return hostname.includes('.')
   }
 }
