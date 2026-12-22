@@ -2,7 +2,14 @@
 
 ## GUI and Functionality
 
-(Nothing here)
+* Cleaned up navigation handlers. This version streamlines and slightly improves
+  construction of URLs, file paths, and the transformation of paths into URLs
+  and vice versa. It also features a small new check that allows Windows users
+  to prevent connections to remote network shares if Zettlr sees what is known
+  as a "UNC-path" (paths that start with something like
+  `\\network-share\file.md`). Nothing essential has changed, and the refactor
+  was mostly done to stop the flood of LLM-generated, unvetted security reports
+  that clogged up maintainer time (#6704).
 
 ## Under the Hood
 
