@@ -62,3 +62,11 @@ export default function enumDictFiles (paths = [ path.join(app.getPath('userData
   }
   return candidates
 }
+
+/**
+ * A selected dictionary is identified by its installed directory name, not a
+ * language tag. In particular, pt_BR and pt-BR may name different word lists.
+ */
+export function findDictionaryFile (name: string, paths?: string[]): (Candidate & DictFileMetadata)|undefined {
+  return enumDictFiles(paths).find(candidate => candidate.tag === name)
+}

@@ -26,8 +26,7 @@ import { promises as fs } from 'fs'
 
 import { ipcMain, app, shell } from 'electron'
 import broadcastIpcMessage from '@common/util/broadcast-ipc-message'
-import findLangCandidates, { type Candidate } from '@common/util/find-lang-candidates'
-import enumDictFiles, { type DictFileMetadata } from '@common/util/enum-dict-files'
+import { findDictionaryFile } from '@common/util/enum-dict-files'
 import ProviderContract from '../provider-contract'
 import type LogProvider from '../log'
 import type ConfigProvider from '@providers/config'
@@ -155,33 +154,6 @@ export default class DictionaryProvider extends ProviderContract {
   }
 
   /**
- * Returns metadata for a given dictionary dir and provides a status code.
- * @param  {string} query         The language metadata is requested for (BCP 47 compatible)
- * @return {Object}               A language metadata object.
- */
-  private _getDictionaryFile (query: string): Candidate & DictFileMetadata {
-    // First of all, create the fallback object.
-    const fallback: Candidate & DictFileMetadata = {
-      tag: 'en-US',
-      status: 'fallback',
-      aff: path.join(__dirname, 'dict/en-US/en-US.aff'),
-      dic: path.join(__dirname, 'dict/en-US/en-US.dic')
-    }
-
-    // Now we should have a list of all available dictionaries. Next, we need to
-    // search for a best and a close match.
-    const { exact, close } = findLangCandidates(query, enumDictFiles())
-
-    if (exact !== undefined) {
-      return exact
-    } else if (close !== undefined) {
-      return close
-    } else {
-      return fallback
-    }
-  }
-
-  /**
    * (Re)Loads the dictionaries efficiently based upon the selected dictionaries
    * @return {Promise} Does not throw, as we catch errors.
    */
@@ -211,21 +183,19 @@ export default class DictionaryProvider extends ProviderContract {
     }
 
     // 2. Which of the already loaded dicts can be trashed?
-    for (let dict of this._loadedDicts) {
-      if (!selectedDicts.includes(dict)) {
-        let index = this._loadedDicts.indexOf(dict)
-        this._loadedDicts.splice(index, 1) // Remove both from the loadedDicts...
-        this.hunspell.splice(index, 1) // ... and the typos themselves
+    for (let index = this._loadedDicts.length - 1; index >= 0; index--) {
+      if (!selectedDicts.includes(this._loadedDicts[index])) {
+        this._loadedDicts.splice(index, 1)
+        this.hunspell.splice(index, 1)
         changeWanted = true
       }
     }
 
     for (const dict of dictsToLoad) {
-      // First request a dictionary.
-      const dictMeta = this._getDictionaryFile(dict)
-      if (dictMeta.status !== 'exact') {
-        this._logger.error(`[Dictionary Provider] Could not load ${dict}: No exact match found.`, dictMeta)
-        continue // Only consider exact matches
+      const dictMeta = findDictionaryFile(dict)
+      if (dictMeta === undefined) {
+        this._logger.error(`[Dictionary Provider] Could not load ${dict}: No exact match found.`)
+        continue
       }
 
       let aff: null|Buffer = null
@@ -322,16 +292,8 @@ export default class DictionaryProvider extends ProviderContract {
    * @return {Boolean}      True if the word was confirmed by any dictionary, or false.
    */
   check (term: string): boolean {
-    // Don't check until all are loaded
-    if (this._config.get().selectedDicts.length !== this.hunspell.length) {
-      return true
-    }
-
-    // We need to differentiate between not ready and ready, but there are no
-    // dictionaries. Because in the latter case, returning true means to let the
-    // renderer save the words anyway. Object indexing is still more efficient
-    // than querying the main process via IPC.
-    if (this.hunspell.length === 0) {
+    // A missing dictionary should not disable the others once loading finishes.
+    if (this._reloadLock || this.hunspell.length === 0) {
       return true
     }
 
@@ -359,12 +321,7 @@ export default class DictionaryProvider extends ProviderContract {
    * @return {Array}      An array containing all returned possible alternatives.
    */
   suggest (term: string): string[] {
-    if (this.hunspell.length === 0) {
-      return []
-    }
-
-    // Return no suggestions
-    if (this._config.get().selectedDicts.length !== this.hunspell.length) {
+    if (this._reloadLock || this.hunspell.length === 0) {
       return []
     }
 
