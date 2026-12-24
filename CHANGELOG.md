@@ -6,6 +6,12 @@
   documents now lists up to five modified documents to give you a better idea of
   which files you will discard all changes to, or save changes from (#6558;
   #6486).
+* New menu item: File > Save as… (`Cmd/Ctrl+Shift+S`). It writes the contents
+  of the current editor to a new file and replaces the open tab with it. The
+  original file remains untouched on disk (#6290).
+* New menu item: File > Save as… (`Cmd/Ctrl+Shift+S`). It writes the contents
+  of the current editor to a new file and replaces the open tab with it. The
+  original file remains untouched on disk (#6290).
 * Cleaned up navigation handlers. This version streamlines and slightly improves
   construction of URLs, file paths, and the transformation of paths into URLs
   and vice versa. It also features a small new check that allows Windows users
@@ -88,7 +94,9 @@ code will be able to run.
 
 - Upgrade Electron to `v44.12.0`.
 - Replace deprecated function `EditorView.scrollMargins` with
-  `EditorView.cursorScrollMargin`.
+ `EditorView.cursorScrollMargin`.
+- New documents provider command `save-file-as` and corresponding
+  `DocumentManager.saveFileAs()` method.
 
 # 4.11.0
 
