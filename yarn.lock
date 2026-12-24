@@ -835,6 +835,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@electron-forge/multi-logger@npm:8.1.2":
+  version: 8.1.2
+  resolution: "@electron-forge/multi-logger@npm:8.1.2"
+  dependencies:
+    debug: "npm:^4.3.1"
+    ink: "npm:^7.1.1"
+    react: "npm:^19.2.0"
+    string-width: "npm:^8.2.0"
+    wrap-ansi: "npm:^10.0.0"
+  checksum: 10/6ab270b3cad0249baac4f61e1004d249e229a71eb79e99a5e98c8c5bd1d9e02113824ff059752003dba69096f2d1029028b80b4159456798341299492e41c133
+  languageName: node
+  linkType: hard
+
 "@electron-forge/plugin-base@npm:8.1.1":
   version: 8.1.1
   resolution: "@electron-forge/plugin-base@npm:8.1.1"
@@ -844,15 +857,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@electron-forge/plugin-fuses@npm:^8.1.1":
-  version: 8.1.1
-  resolution: "@electron-forge/plugin-fuses@npm:8.1.1"
+"@electron-forge/plugin-base@npm:8.1.2":
+  version: 8.1.2
+  resolution: "@electron-forge/plugin-base@npm:8.1.2"
   dependencies:
-    "@electron-forge/plugin-base": "npm:8.1.1"
-    "@electron-forge/shared-types": "npm:8.1.1"
+    "@electron-forge/shared-types": "npm:8.1.2"
+  checksum: 10/b242aee465defbff25524bed2a0f9375a6a4b8e524deef8a5046a0bdb5d7436f53a0caed252c78bbe15ad0516fd98d5d2f672dd3e0368b78c8fad28265372dd0
+  languageName: node
+  linkType: hard
+
+"@electron-forge/plugin-fuses@npm:^8.1.2":
+  version: 8.1.2
+  resolution: "@electron-forge/plugin-fuses@npm:8.1.2"
+  dependencies:
+    "@electron-forge/plugin-base": "npm:8.1.2"
+    "@electron-forge/shared-types": "npm:8.1.2"
   peerDependencies:
     "@electron/fuses": ^2.1.3
-  checksum: 10/093151e78d2eb817454960907fc29bc106bdb21245ae6e885dd721217dc5d93f6f792796a6f0301da829c53b00876760716dc87563f2836760ae2ba3014f4c76
+  checksum: 10/4b857c666340ecac706967f63da23d654239cf976a2cb1ccc5dd05f6a7f53a393dc0e25d3655eed6678b12285e19a7416d6866c831757bc67daa5d3ba55a5371
   languageName: node
   linkType: hard
 
@@ -897,12 +919,34 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@electron-forge/shared-types@npm:8.1.2":
+  version: 8.1.2
+  resolution: "@electron-forge/shared-types@npm:8.1.2"
+  dependencies:
+    "@electron-forge/multi-logger": "npm:8.1.2"
+    "@electron-forge/tracer": "npm:8.1.2"
+    "@electron/packager": "npm:^20.3.0"
+    "@electron/rebuild": "npm:^4.2.0"
+    listr2: "npm:^11.1.0"
+  checksum: 10/b429b22a4be3a47582219e9931b6b3cb1fbe4490fe8f31e1a90fe7012b7abe0661750066a0edac68df59c330a634b920fc71c9fb0ad24cd4863324c8d420ad2e
+  languageName: node
+  linkType: hard
+
 "@electron-forge/tracer@npm:8.1.1":
   version: 8.1.1
   resolution: "@electron-forge/tracer@npm:8.1.1"
   dependencies:
     chrome-trace-event: "npm:^1.0.3"
   checksum: 10/5e228cd79e947e157fbd15363d1df5f5e06e0f77742522b6358c65ebec03b1fed9cd34f84c11099efe7da88e39669074cd10e5c55c22bd9f59c3c24145008e21
+  languageName: node
+  linkType: hard
+
+"@electron-forge/tracer@npm:8.1.2":
+  version: 8.1.2
+  resolution: "@electron-forge/tracer@npm:8.1.2"
+  dependencies:
+    chrome-trace-event: "npm:^1.0.3"
+  checksum: 10/27524a7e2d67efe23df52df59a65db5f35c20ec1cc59031ff998f3cc7745a5180220f7e9c5e1859a0d724a5a54766dba5ef7763276f0434986fc9cb9b773d8ee
   languageName: node
   linkType: hard
 
@@ -15088,7 +15132,7 @@ __metadata:
     "@electron-forge/maker-deb": "npm:^8.1.1"
     "@electron-forge/maker-rpm": "npm:^8.1.1"
     "@electron-forge/maker-zip": "npm:^8.1.1"
-    "@electron-forge/plugin-fuses": "npm:^8.1.1"
+    "@electron-forge/plugin-fuses": "npm:^8.1.2"
     "@electron-forge/plugin-webpack": "npm:^8.1.1"
     "@electron/fuses": "npm:^2.1.3"
     "@electron/notarize": "npm:^3.1.2"
