@@ -188,11 +188,12 @@ const props = defineProps<{
    */
   valueType: 'simpleArray'|'multiArray'|'record'
   /**
-   * Provide the key names if your value type is object
+   * Provide the key names if your value type is object. Omit keys to hide them
+   * in the table view.
    */
   keyNames?: string[]
   /**
-   * An optional label for the data table
+   * An optional label for the data table.
    */
   label?: string
   /**
@@ -400,8 +401,14 @@ function columnValues (element: SupportedRecord|SupportedValues[]|SupportedValue
   } else if (Array.isArray(element)) {
     return element // It's already an array
   } else {
-    // Return all object values
-    return Object.values(element)
+    // Return all object values, in the order of keyNames, if available
+    const entries = Object.entries(element)
+    entries.sort((a, b) => {
+      const aIdx = props.keyNames?.indexOf(a[0]) ?? -1
+      const bIdx = props.keyNames?.indexOf(b[0]) ?? -1
+      return aIdx - bIdx
+    })
+    return entries.map(e => e[1])
   }
 }
 
