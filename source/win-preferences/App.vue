@@ -77,7 +77,7 @@ import { getZettelkastenFields } from './schema/zettelkasten'
 import { getSpellcheckingFields } from './schema/spellchecking'
 import { getAutocorrectFields } from './schema/autocorrect'
 import { getAdvancedFields } from './schema/advanced'
-import { ref, computed, watch, onMounted, onBeforeMount } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeMount, type ComputedRef } from 'vue'
 import { resolveLangCode } from '@common/util/map-lang-code'
 import SplitView from '@common/vue/window/SplitView.vue'
 import SelectableList, { type SelectableListItem } from '@common/vue/form/elements/SelectableList.vue'
@@ -89,8 +89,16 @@ import { getSnippetsFields } from './schema/snippets'
 import { useConfigStore } from 'source/pinia'
 import { PreferencesGroups } from './schema/_preferences-groups'
 import { getShortcutFields } from './schema/shortcuts'
+import type { DictionaryMetadata } from 'source/common/util/enum-dict-files'
 
 export type PreferencesFieldset = Fieldset & { group: PreferencesGroups }
+
+// Stub record for the dictionary ListView
+interface AvailableDictionary {
+  selected: boolean
+  dictionaryTag: string
+  location: 'builtin'|''
+}
 
 const ipcRenderer = window.ipc
 const configStore = useConfigStore()
@@ -102,7 +110,16 @@ const query = ref('')
 // Will be populated afterwards, contains the user dict
 const userDictionaryContents = ref<string[]>([])
 // Will be populated afterwards, contains all dictionaries
-const availableDictionaries = ref<Array<{ selected: boolean, value: string, key: string }>>([])
+const availableDictionaries = ref<DictionaryMetadata[]>([])
+const dictionariesRecord: ComputedRef<AvailableDictionary[]> = computed<AvailableDictionary[]>(() => {
+  return availableDictionaries.value.map(d => {
+    return {
+      selected: model.value.selectedDicts.includes(d.absPath),
+      location: d.builtin ? 'builtin' : '',
+      dictionaryTag: resolveLangCode(d.tag, 'name')
+    } satisfies AvailableDictionary
+  })
+})
 // Will be populated afterwards, contains the available languages
 const appLangOptions = ref<Record<string, string>>({})
 
@@ -273,7 +290,7 @@ const model = computed(() => {
   // done in a previous iteration of the preferences ...)
   return {
     userDictionaryContents: userDictionaryContents.value,
-    availableDictionaries: availableDictionaries.value,
+    availableDictionaries: dictionariesRecord.value,
     ...config.value
   }
 })
@@ -291,7 +308,7 @@ watch(currentGroup, () => {
  */
 onMounted(() => {
   setTitle()
-  populateDynamicValues()
+  populateDynamicValues().catch(err => console.error(err))
   if (location.hash !== '') {
     const groupId = parseInt(location.hash.substring(1), 10)
     if (Object.values(PreferencesGroups).includes(groupId)) {
@@ -307,7 +324,7 @@ onBeforeMount(() => {
   ipcRenderer.on('dictionary-provider', (event, message) => {
     const { command } = message
     if (command === 'invalidate-dict') {
-      populateDynamicValues()
+      populateDynamicValues().catch(err => console.error(err))
     }
   })
 })
@@ -329,11 +346,25 @@ function handleInput (prop: string, val: unknown): void {
       .catch(err => console.error(err))
   } else if (prop === 'availableDictionaries') {
     // We have to extract the selected dictionaries and send their keys only
-    const enabled = (val as Array<{ selected: boolean, value: string, key: string }>)
-      .filter(elem => elem.selected).map(elem => elem.key)
-    configStore.setConfigValue('selectedDicts', enabled)
-    // Additionally, we have to backpropagate the new stuff down the pipe
-    // so that the list view has them again
+    const enabled = (val as AvailableDictionary[])
+      // Filter only selected
+      .filter(elem => elem.selected)
+      .map(elem => {
+        // Turn the builtin string back into a boolean
+        return {
+          ...elem,
+          builtin: elem.location === 'builtin'
+        }
+      })
+      // Then, find the corresponding availableDictionary based on builtin and
+      // the resolved language tag
+      .map(elem => availableDictionaries.value.find(d => {
+        return d.builtin === elem.builtin && resolveLangCode(d.tag, 'name') === elem.dictionaryTag
+      }))
+      // This should not happen, but in case we can't find the original record,
+      // filter out so we don't have any undefines in the config.
+      .filter(d => d !== undefined)
+    configStore.setConfigValue('selectedDicts', enabled.map(d => d.absPath))
   } else {
     // By default, we should have the correct value already, we just need to
     // treat (complex) lists as special (not even token inputs).
@@ -362,39 +393,20 @@ function setTitle (): void {
  * Populates dynamic fields (that is, those configurations that are not
  * controlled by the configuration provider).
  */
-function populateDynamicValues (): void {
+async function populateDynamicValues (): Promise<void> {
   // Get a list of all available languages
-  ipcRenderer.invoke('application', {
-    command: 'get-available-languages'
+  const languages = await ipcRenderer.invoke('application', { command: 'get-available-languages' })
+  const options: Record<string, string> = {}
+  languages.map((lang: string) => {
+    options[lang] = resolveLangCode(lang, 'name')
+    return null
   })
-    .then((languages) => {
-      const options: Record<string, string> = {}
-      languages.map((lang: string) => {
-        options[lang] = resolveLangCode(lang, 'name')
-        return null
-      })
-      appLangOptions.value = options
-    })
-    .catch(err => console.error(err))
+  appLangOptions.value = options
 
   // Also, get a list of all available dictionaries
-  ipcRenderer.invoke('application', {
+  availableDictionaries.value = await ipcRenderer.invoke('application', {
     command: 'get-available-dictionaries'
   })
-    .then((dictionaries) => {
-      const values: Array<{ selected: boolean, value: string, key: string }> = []
-      dictionaries.map((dict: string) => {
-        values.push({
-          selected: model.value.selectedDicts.includes(dict),
-          value: resolveLangCode(dict, 'name'),
-          key: dict
-        })
-        return null
-      })
-
-      availableDictionaries.value = values
-    })
-    .catch(err => console.error(err))
 
   // Retrieve the user dictionary
   ipcRenderer.invoke('dictionary-provider', {

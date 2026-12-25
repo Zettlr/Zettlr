@@ -30,6 +30,7 @@
 
 <script setup lang="ts">
 import { trans } from 'source/common/i18n-renderer'
+import type { DictionaryMetadata } from 'source/common/util/enum-dict-files'
 import findLangCandidates from 'source/common/util/find-lang-candidates'
 import { resolveLangCode } from 'source/common/util/map-lang-code'
 import { useConfigStore } from 'source/pinia'
@@ -62,13 +63,14 @@ const dictionaryCandidateLanguage = computed(() => {
   }
   return resolveLangCode(dictionaryCandidate.value, 'name')
 })
+const availableDictionaries = ref<DictionaryMetadata[]>([])
 
 onMounted(async () => {
-  const dictionaries: string[] = await ipcRenderer.invoke('application', {
+  availableDictionaries.value = await ipcRenderer.invoke('application', {
     command: 'get-available-dictionaries'
   })
 
-  const candidates = dictionaries.map(dict => ({ tag: dict }))
+  const candidates = availableDictionaries.value.map(dict => ({ tag: dict.tag }))
   // Now we should have a list of all available dictionaries. Next, we need to
   // search for a best and a close match.
   const { exact, close } = findLangCandidates(String(window.config.get('appLang')), candidates)
@@ -85,7 +87,10 @@ function toggleDictionary () {
   if (hasChosenDict.value) {
     window.config.set('selectedDicts', [])
   } else {
-    window.config.set('selectedDicts', [dictionaryCandidate.value])
+    const d = availableDictionaries.value.find(d => d.tag === dictionaryCandidate.value)
+    if (d !== undefined) {
+      window.config.set('selectedDicts', [d.absPath])
+    }
   }
 }
 

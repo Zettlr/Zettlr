@@ -28,12 +28,11 @@ export function getSpellcheckingFields (config: ConfigOptions): PreferencesField
       group: PreferencesGroups.Spellchecking,
       help: undefined, // TODO
       fields: [
-        // TODO: Add switch to title area later on that doesn#t exist yet
         {
           type: 'list',
           valueType: 'record',
-          keyNames: [ 'selected', 'key', 'value' ],
-          columnLabels: [ trans('Active'), trans('Language'), trans('Code') ],
+          keyNames: [ 'selected', 'dictionaryTag', 'location' ],
+          columnLabels: [ trans('Active'), trans('Language or Name'), trans('Location') ],
           label: trans('Select the languages for which you want to enable automatic spell checking.'),
           model: 'availableDictionaries',
           deletable: false,
