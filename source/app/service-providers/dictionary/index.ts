@@ -333,16 +333,7 @@ export default class DictionaryProvider extends ProviderContract {
    * @return  {boolean}        True if the word was confirmed by any dictionary.
    */
   check (term: string): boolean {
-    // Don't check until all are loaded
-    if (this._config.get().selectedDicts.length !== this.dictionaries.length) {
-      return true
-    }
-
-    // We need to differentiate between not ready and ready, but there are no
-    // dictionaries. Because in the latter case, returning true means to let the
-    // renderer save the words anyway. Object indexing is still more efficient
-    // than querying the main process via IPC.
-    if (this.dictionaries.length === 0) {
+    if (this._reloadLock || this.dictionaries.length === 0) {
       return true
     }
 
@@ -371,12 +362,7 @@ export default class DictionaryProvider extends ProviderContract {
    * @return {Array}      An array containing all returned possible alternatives.
    */
   suggest (term: string): string[] {
-    if (this.dictionaries.length === 0) {
-      return []
-    }
-
-    // Return no suggestions
-    if (this._config.get().selectedDicts.length !== this.dictionaries.length) {
+    if (this._reloadLock || this.dictionaries.length === 0) {
       return []
     }
 
