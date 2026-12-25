@@ -102,8 +102,8 @@ export function compileBooleanQuery (query: string, caseInsensitive: boolean = t
         operator = 'AND' // Reset the operator
       }
       continue
-    } else if (c === '|') {
-      // We got an OR operator
+    } else if (c === '|' && !hasExact) {
+      // We got an OR operator (except we're in an exact match)
       // If the next character is a space, we can use a shortcut here
       if (query.charAt(i + 1) === ' ') {
         ++i
@@ -246,6 +246,13 @@ export function searchFileBoolean (descriptor: MDFileDescriptor|CodeFileDescript
 
   // Save the info on whether all terms have been matched in the metadata alone.
   const hasAllTermsMatchedInMetadata = termsMatched === termsToSearch.length
+
+  // A match in the filename or the tags has no line in the file's content
+  // (tags from the YAML frontmatter have no leading #), so it needs a result of
+  // its own. Otherwise the result set stays empty and the file is not reported.
+  if (hasAllTermsMatchedInMetadata) {
+    matches.push({ type: 'metadata', weight: 2 })
+  }
 
   // Now, regardless of whether we have already matched everything in the
   // metadata, perform a search over the full text. This way we can show
