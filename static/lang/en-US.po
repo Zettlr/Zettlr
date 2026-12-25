@@ -5328,3 +5328,6 @@ msgstr ""
 #: source/win-preferences/schema/zettelkasten.ts:98
 msgid "Path to folder"
 msgstr "Path to folder"
+
+msgid "Expand workspaces"
+msgstr "Expand workspaces"
