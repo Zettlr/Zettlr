@@ -194,7 +194,7 @@ export default class CommandProvider extends ProviderContract {
       } else if (command === 'get-available-languages') {
         return enumLangFiles().map(elem => elem.tag)
       } else if (command === 'get-available-dictionaries') {
-        return enumDictFiles().map(elem => elem.tag)
+        return enumDictFiles()
       } else {
         this._app.log.warning(`[Application] Received a request to run command ${command}, but it's not registered.`)
       }
