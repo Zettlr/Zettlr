@@ -260,6 +260,12 @@ export function mapLangCodeToFlag (): Record<string, string> {
  * @return  {string}              The resolved name/flag, or code if no match
  */
 export function resolveLangCode (code: string, which: 'name'|'flag' = 'name'): string {
+  try {
+    code = Intl.getCanonicalLocales(code.replace(/_/g, '-'))[0]
+  } catch (err: unknown) {
+    return code
+  }
+
   const shortCode = code.split('-')[0]
   const map = (which === 'name') ? mapLangCodeToName() : mapLangCodeToFlag()
 
