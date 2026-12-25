@@ -32,9 +32,9 @@ export interface DictionaryMetadata {
    * show up as literal folder names rather than localized language names.
    */
   tag: string
-  // TODO: const tag = Intl.getCanonicalLocales(raw.replace(/_/g, '-'))[0]
   /**
-   * The full path to the dictionary folder.
+   * The full path to the dictionary folder. May start with __dirname for
+   * builtin dictionaries.
    */
   absPath: string
   /**
@@ -72,6 +72,13 @@ export default function enumDictFiles (searchPaths?: string[]): DictionaryMetada
   const availableDictionaries: Array<Candidate & DictionaryMetadata> = []
 
   for (const directory of searchPaths) {
+    try {
+      fs.accessSync(directory, fs.constants.F_OK|fs.constants.R_OK)
+    } catch (err: unknown) {
+      // This folder was not readable. This doesn't happen under normal
+      // operations, but may if the user does shenanigans to the dict folder.
+      continue
+    }
     for (const subdir of fs.readdirSync(directory)) {
       const dictionaryFolder = path.join(directory, subdir)
       if (!isDir(dictionaryFolder)) {
@@ -90,11 +97,19 @@ export default function enumDictFiles (searchPaths?: string[]): DictionaryMetada
         }
       }
 
-      // Only add the found dictionary if it is not already present. Useful
-      // to override the shipped dictionaries.
+      // Since some of the executables we ship have constantly changing path
+      // names (since they are mounted within temporary directories; AppImages)
+      // we unfortunately have to make a carveout for those systems. If the
+      // found dictionary resides within the `__dirname`, we replace that path
+      // with `__dirname` to indicate that we have to exchange this one before
+      // loading.
+      const resolvedPath = dictionaryFolder.startsWith(__dirname)
+        ? dictionaryFolder.replace(__dirname, '__dirname')
+        : dictionaryFolder
+
       availableDictionaries.push({
         tag: subdir,
-        absPath: dictionaryFolder,
+        absPath: resolvedPath,
         aff, dic,
         builtin: dictionaryFolder.startsWith(__dirname)
       })

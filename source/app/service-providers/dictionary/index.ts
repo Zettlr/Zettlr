@@ -91,14 +91,18 @@ export default class DictionaryProvider extends ProviderContract {
     })
 
     // Reload as soon as the config has been updated
-    this._config.on('update', (_opt: string) => {
+    this._config.on('update', (opt: string) => {
       // Reload the dictionaries (if applicable) ...
-      this.synchronizeHunspellDictionaries()
-        .catch(err => {
-          this._logger.error(`[Dictionary Provider] Could not (re)load dictionaries: ${err.message as string}`, err)
-        })
-      // ... and add cache the autocorrect replacements so they are not seen as "wrong"
-      this._cacheAutoCorrectValues()
+      if (opt === 'selectedDicts') {
+        this.synchronizeHunspellDictionaries()
+          .catch(err => {
+            this._logger.error(`[Dictionary Provider] Could not (re)load dictionaries: ${err.message as string}`, err)
+          })
+      }
+      if (opt === 'editor.autoCorrect.replacements') {
+        // ... and add cache the autocorrect replacements so they are not seen as "wrong"
+        this._cacheAutoCorrectValues()
+      }
     })
   }
 
@@ -107,7 +111,7 @@ export default class DictionaryProvider extends ProviderContract {
 
     // Before we do anything, check this provider's config settings.
     const availableDicts = enumDictFiles()
-    let selectedDicts = this._config.get().selectedDicts
+    let selectedDicts = [...this._config.get().selectedDicts]
 
     // MIGRATION after Zettlr 4.11.1: Dictionaries are no longer loaded based
     // on their tag, but on their full path to give users more freedom. Migrate
@@ -120,7 +124,8 @@ export default class DictionaryProvider extends ProviderContract {
       if (findByTag !== undefined) {
         // This looks like a tag -> replace with the full path. NOTE: This may
         // switch a user's dictionary from a custom overwrite one to a builtin
-        // one -> indicate to the user.
+        // one. Since this a one-time migration and will be announced in the
+        // Changelog, this is fine.
         selectedDicts[i] = findByTag.absPath
         configChanged = true
       } else if (findByPath === undefined) {
@@ -226,39 +231,41 @@ export default class DictionaryProvider extends ProviderContract {
     }
 
     // Then, unload dictionaries we no longer need
-    for (const d of this.dictionaries) {
-      const idx = selectedAndAvailableDicts.findIndex(s => s.absPath === d.metadata.absPath)
-      if (idx > -1) {
-        this._logger.info(`[Dictionary Provider] Unloading dictionary ${d.metadata.tag}`)
-        this.dictionaries.splice(idx, 1)
+    for (let i = 0; i < this.dictionaries.length; i++) {
+      const { absPath, tag } = this.dictionaries[i].metadata
+      const found = selectedAndAvailableDicts.find(s => s.absPath === absPath)
+      if (found === undefined) {
+        this._logger.info(`[Dictionary Provider] Unloading dictionary ${tag}`)
+        this.dictionaries.splice(i, 1)
+        --i
         changeWanted = true
       }
     }
 
     // Now, load all missing dictionaries
     for (const dictMeta of dictsToLoad) {
-      let aff: null|Buffer = null
-      let dic: null|Buffer = null
-
+      // Wrap in try/catch, since especially Nodehun will throw on incompatible
+      // files. This way, we only load what we can, and log errors for
+      // problematic dicts.
       try {
-        aff = await fs.readFile(path.join(dictMeta.absPath, dictMeta.aff))
-      } catch (err: unknown) {
-        this._logger.error(`[Dictionary Provider] Could not load affix file for ${dictMeta.tag}`, err)
-        continue
-      }
+        // Re-hydrate __dirname variables with the actual dirname again. This is
+        // necessary since on some systems, the executable path may always
+        // change.
+        const actualPath = dictMeta.absPath.startsWith('__dirname')
+          ? dictMeta.absPath.replace('__dirname', __dirname)
+          : dictMeta.absPath
 
-      try {
-        dic = await fs.readFile(path.join(dictMeta.absPath, dictMeta.dic))
+        const aff = await fs.readFile(path.join(actualPath, dictMeta.aff))
+        const dic = await fs.readFile(path.join(actualPath, dictMeta.dic))
+        if (aff.length === 0 || dic.length === 0) {
+          throw new Error('Aff and/or Dic file was empty.')
+        }
+        this.dictionaries.push({ metadata: dictMeta, hunspell: new Nodehun(aff, dic) })
       } catch (err: unknown) {
-        this._logger.error(`[Dictionary Provider] Could not load .dic-file for ${dictMeta.tag}`, err)
-        continue
+        const msg = err instanceof Error ? err.message : 'Unknown error'
+        this._logger.error(`[Dictionary Provider] Could not load dictionary ${dictMeta.tag}: ${msg}`, err)
       }
-
-      this.dictionaries.push({
-        metadata: dictMeta,
-        hunspell: new Nodehun(aff, dic)
-      })
-    } // END for
+    }
 
     if (changeWanted) {
       // If we had to change something in the loaded dictionaries, indicate this.

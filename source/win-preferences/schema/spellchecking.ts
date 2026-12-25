@@ -31,8 +31,8 @@ export function getSpellcheckingFields (config: ConfigOptions): PreferencesField
         {
           type: 'list',
           valueType: 'record',
-          keyNames: [ 'selected', 'dictionaryTag', 'location' ],
-          columnLabels: [ trans('Active'), trans('Language or Name'), trans('Location') ],
+          keyNames: [ 'selected', 'dictionaryTag', 'rawTag', 'location' ],
+          columnLabels: [ trans('Active'), trans('Language'), trans('Foldername'), trans('Location') ],
           label: trans('Select the languages for which you want to enable automatic spell checking.'),
           model: 'availableDictionaries',
           deletable: false,

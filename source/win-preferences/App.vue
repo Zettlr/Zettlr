@@ -97,6 +97,7 @@ export type PreferencesFieldset = Fieldset & { group: PreferencesGroups }
 interface AvailableDictionary {
   selected: boolean
   dictionaryTag: string
+  rawTag: string
   location: 'builtin'|''
 }
 
@@ -114,8 +115,9 @@ const availableDictionaries = ref<DictionaryMetadata[]>([])
 const dictionariesRecord: ComputedRef<AvailableDictionary[]> = computed<AvailableDictionary[]>(() => {
   return availableDictionaries.value.map(d => {
     return {
-      selected: model.value.selectedDicts.includes(d.absPath),
+      selected: config.value.selectedDicts.includes(d.absPath),
       location: d.builtin ? 'builtin' : '',
+      rawTag: d.tag,
       dictionaryTag: resolveLangCode(d.tag, 'name')
     } satisfies AvailableDictionary
   })
@@ -347,23 +349,19 @@ function handleInput (prop: string, val: unknown): void {
   } else if (prop === 'availableDictionaries') {
     // We have to extract the selected dictionaries and send their keys only
     const enabled = (val as AvailableDictionary[])
-      // Filter only selected
-      .filter(elem => elem.selected)
-      .map(elem => {
-        // Turn the builtin string back into a boolean
+      // Then, find the corresponding availableDictionary based on row index
+      // since availableDictionaries === our shim records from the ListView
+      .map((elem, idx) => {
         return {
-          ...elem,
-          builtin: elem.location === 'builtin'
+          selected: elem.selected,
+          record: availableDictionaries.value[idx]
         }
       })
-      // Then, find the corresponding availableDictionary based on builtin and
-      // the resolved language tag
-      .map(elem => availableDictionaries.value.find(d => {
-        return d.builtin === elem.builtin && resolveLangCode(d.tag, 'name') === elem.dictionaryTag
-      }))
-      // This should not happen, but in case we can't find the original record,
-      // filter out so we don't have any undefines in the config.
-      .filter(d => d !== undefined)
+      // Filter by only selected
+      .filter(elem => elem.selected)
+      // And finally, carve out the records again.
+      .map(d => d.record)
+
     configStore.setConfigValue('selectedDicts', enabled.map(d => d.absPath))
   } else {
     // By default, we should have the correct value already, we just need to
