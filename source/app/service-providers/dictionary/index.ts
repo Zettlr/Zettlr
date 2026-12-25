@@ -26,8 +26,7 @@ import { promises as fs } from 'fs'
 
 import { ipcMain, app, shell } from 'electron'
 import broadcastIpcMessage from '@common/util/broadcast-ipc-message'
-import findLangCandidates, { type Candidate } from '@common/util/find-lang-candidates'
-import enumDictFiles, { type DictFileMetadata } from '@common/util/enum-dict-files'
+import enumDictFiles, { type DictionaryMetadata } from '@common/util/enum-dict-files'
 import ProviderContract from '../provider-contract'
 import type LogProvider from '../log'
 import type ConfigProvider from '@providers/config'
@@ -38,8 +37,7 @@ import type ConfigProvider from '@providers/config'
  * loaded dictionaries for words and even change the dictionaries during runtime.
  */
 export default class DictionaryProvider extends ProviderContract {
-  private readonly hunspell: Nodehun[]
-  private readonly _loadedDicts: string[]
+  private readonly dictionaries: Array<{ metadata: DictionaryMetadata, hunspell: Nodehun }>
   private readonly _userDictionaryPath: string
   private readonly _emitter: EventEmitter
   private _userDictionary: string[]
@@ -52,9 +50,7 @@ export default class DictionaryProvider extends ProviderContract {
   constructor (private readonly _logger: LogProvider, private readonly _config: ConfigProvider) {
     super()
     // Array containing all loaded Hunspell dictionaries
-    this.hunspell = []
-    // Array containing the language codes for which checking currently works
-    this._loadedDicts = []
+    this.dictionaries = []
     // Path to the user dictionary
     this._userDictionaryPath = path.join(app.getPath('userData'), 'user.dic')
     // The user dictionary
@@ -108,6 +104,40 @@ export default class DictionaryProvider extends ProviderContract {
 
   async boot (): Promise<void> {
     this._logger.verbose('Dictionary provider booting up ...')
+
+    // Before we do anything, check this provider's config settings.
+    const availableDicts = enumDictFiles()
+    let selectedDicts = this._config.get().selectedDicts
+
+    // MIGRATION after Zettlr 4.11.1: Dictionaries are no longer loaded based
+    // on their tag, but on their full path to give users more freedom. Migrate
+    // by checking if a dict looks more like the foldername rather than a path
+    let configChanged = false
+    for (let i = 0; i < selectedDicts.length; i++) {
+      const findByPath = availableDicts.find(d => d.absPath === selectedDicts[i])
+      const findByTag = availableDicts.find(d => d.tag === selectedDicts[i])
+
+      if (findByTag !== undefined) {
+        // This looks like a tag -> replace with the full path. NOTE: This may
+        // switch a user's dictionary from a custom overwrite one to a builtin
+        // one -> indicate to the user.
+        selectedDicts[i] = findByTag.absPath
+        configChanged = true
+      } else if (findByPath === undefined) {
+        // We couldn't find by tag, but also not by path -> indicates that this
+        // dictionary is not available anymore.
+        selectedDicts.splice(i, 1)
+        --i
+        configChanged = true
+      }
+    }
+
+    if (configChanged) {
+      this._config.set('selectedDicts', selectedDicts)
+    }
+
+    // Now that the configuration is sane, we can go ahead and load the first
+    // batch of files.
     await this.synchronizeHunspellDictionaries()
     await this.loadUserDictionary()
     this._cacheAutoCorrectValues()
@@ -155,33 +185,6 @@ export default class DictionaryProvider extends ProviderContract {
   }
 
   /**
- * Returns metadata for a given dictionary dir and provides a status code.
- * @param  {string} query         The language metadata is requested for (BCP 47 compatible)
- * @return {Object}               A language metadata object.
- */
-  private _getDictionaryFile (query: string): Candidate & DictFileMetadata {
-    // First of all, create the fallback object.
-    const fallback: Candidate & DictFileMetadata = {
-      tag: 'en-US',
-      status: 'fallback',
-      aff: path.join(__dirname, 'dict/en-US/en-US.aff'),
-      dic: path.join(__dirname, 'dict/en-US/en-US.dic')
-    }
-
-    // Now we should have a list of all available dictionaries. Next, we need to
-    // search for a best and a close match.
-    const { exact, close } = findLangCandidates(query, enumDictFiles())
-
-    if (exact !== undefined) {
-      return exact
-    } else if (close !== undefined) {
-      return close
-    } else {
-      return fallback
-    }
-  }
-
-  /**
    * (Re)Loads the dictionaries efficiently based upon the selected dictionaries
    * @return {Promise} Does not throw, as we catch errors.
    */
@@ -194,66 +197,73 @@ export default class DictionaryProvider extends ProviderContract {
 
     this._reloadWanted = false
     this._reloadLock = true
-
-    const { selectedDicts } = this._config.get()
-    let dictsToLoad = []
-
     let changeWanted = false
 
-    // This function can also be called during runtime to exchange some dicts,
-    // so make sure we don't reload these monstrous things all too often.
-    // 1. Which dicts do we have to load?
-    for (let dict of selectedDicts) {
-      if (!this._loadedDicts.includes(dict)) {
-        dictsToLoad.push(dict)
+    const availableDictionaries = enumDictFiles()
+
+    const { selectedDicts } = this._config.get()
+
+    // Remove selected but non-available dictionaries based on what we actually
+    // have.
+    const selectedAndAvailableDicts = selectedDicts
+      .map(p => availableDictionaries.find(d => d.absPath === p))
+      .filter(x => x !== undefined)
+
+    if (selectedAndAvailableDicts.length !== selectedDicts.length) {
+      this._config.set('selectedDicts', selectedAndAvailableDicts.map(d => d.absPath))
+    }
+
+    // Next, determine any new dictionaries we have to load.
+    const dictsToLoad: DictionaryMetadata[] = []
+
+    for (const d of selectedAndAvailableDicts) {
+      const loaded = this.dictionaries.find(loaded => loaded.metadata.absPath === d.absPath)
+      if (loaded === undefined) {
+        this._logger.info(`[Dictionary Provider] Loading previously unselected dictionary ${d.tag}`)
+        dictsToLoad.push(d)
         changeWanted = true
       }
     }
 
-    // 2. Which of the already loaded dicts can be trashed?
-    for (let dict of this._loadedDicts) {
-      if (!selectedDicts.includes(dict)) {
-        let index = this._loadedDicts.indexOf(dict)
-        this._loadedDicts.splice(index, 1) // Remove both from the loadedDicts...
-        this.hunspell.splice(index, 1) // ... and the typos themselves
+    // Then, unload dictionaries we no longer need
+    for (const d of this.dictionaries) {
+      const idx = selectedAndAvailableDicts.findIndex(s => s.absPath === d.metadata.absPath)
+      if (idx > -1) {
+        this._logger.info(`[Dictionary Provider] Unloading dictionary ${d.metadata.tag}`)
+        this.dictionaries.splice(idx, 1)
         changeWanted = true
       }
     }
 
-    for (const dict of dictsToLoad) {
-      // First request a dictionary.
-      const dictMeta = this._getDictionaryFile(dict)
-      if (dictMeta.status !== 'exact') {
-        this._logger.error(`[Dictionary Provider] Could not load ${dict}: No exact match found.`, dictMeta)
-        continue // Only consider exact matches
-      }
-
+    // Now, load all missing dictionaries
+    for (const dictMeta of dictsToLoad) {
       let aff: null|Buffer = null
       let dic: null|Buffer = null
 
       try {
-        aff = await fs.readFile(dictMeta.aff)
+        aff = await fs.readFile(path.join(dictMeta.absPath, dictMeta.aff))
       } catch (err: unknown) {
-        this._logger.error(`[Dictionary Provider] Could not load affix file for ${dict}`, err)
+        this._logger.error(`[Dictionary Provider] Could not load affix file for ${dictMeta.tag}`, err)
         continue
       }
 
       try {
-        dic = await fs.readFile(dictMeta.dic)
+        dic = await fs.readFile(path.join(dictMeta.absPath, dictMeta.dic))
       } catch (err: unknown) {
-        this._logger.error(`[Dictionary Provider] Could not load .dic-file for ${dict}`, err)
+        this._logger.error(`[Dictionary Provider] Could not load .dic-file for ${dictMeta.tag}`, err)
         continue
       }
 
-      this._loadedDicts.push(dict)
-      this.hunspell.push(new Nodehun(aff, dic))
+      this.dictionaries.push({
+        metadata: dictMeta,
+        hunspell: new Nodehun(aff, dic)
+      })
     } // END for
 
     if (changeWanted) {
-      // Don't be noisy: Only emit if necessary
-      // Finally emit the update event
-      this._emitter.emit('update', this._loadedDicts)
-      this._logger.info(`[Dictionary Provider] Loaded dictionaries: ${this._loadedDicts.join(', ')}`)
+      // If we had to change something in the loaded dictionaries, indicate this.
+      this._emitter.emit('update', this.dictionaries.map(d => d.metadata.absPath))
+      this._logger.info(`[Dictionary Provider] Loaded dictionaries: ${this.dictionaries.map(d => d.metadata.tag).join(', ')}`)
 
       // Send an invalidation message to the renderer
       broadcastIpcMessage('dictionary-provider', { command: 'invalidate-dict' })
@@ -267,7 +277,6 @@ export default class DictionaryProvider extends ProviderContract {
 
   /**
    * Loads the user dictionary from file.
-   * @return {Promise} Will resolve after the dictionary has been loaded.
    */
   async loadUserDictionary (): Promise<void> {
     try {
@@ -318,12 +327,14 @@ export default class DictionaryProvider extends ProviderContract {
   /**
    * Checks the given term against the dictionaries and determines whether its
    * accurate.
-   * @param  {String} term The word/term to check
-   * @return {Boolean}      True if the word was confirmed by any dictionary, or false.
+   *
+   * @param   {string}   term  The word/term to check
+   *
+   * @return  {boolean}        True if the word was confirmed by any dictionary.
    */
   check (term: string): boolean {
     // Don't check until all are loaded
-    if (this._config.get().selectedDicts.length !== this.hunspell.length) {
+    if (this._config.get().selectedDicts.length !== this.dictionaries.length) {
       return true
     }
 
@@ -331,7 +342,7 @@ export default class DictionaryProvider extends ProviderContract {
     // dictionaries. Because in the latter case, returning true means to let the
     // renderer save the words anyway. Object indexing is still more efficient
     // than querying the main process via IPC.
-    if (this.hunspell.length === 0) {
+    if (this.dictionaries.length === 0) {
       return true
     }
 
@@ -344,8 +355,9 @@ export default class DictionaryProvider extends ProviderContract {
       return true
     }
 
-    for (const dictionary of this.hunspell) {
-      if (dictionary.spellSync(term)) {
+    // Next, check the big dictionaries
+    for (const { hunspell } of this.dictionaries) {
+      if (hunspell.spellSync(term)) {
         return true
       }
     }
@@ -359,18 +371,18 @@ export default class DictionaryProvider extends ProviderContract {
    * @return {Array}      An array containing all returned possible alternatives.
    */
   suggest (term: string): string[] {
-    if (this.hunspell.length === 0) {
+    if (this.dictionaries.length === 0) {
       return []
     }
 
     // Return no suggestions
-    if (this._config.get().selectedDicts.length !== this.hunspell.length) {
+    if (this._config.get().selectedDicts.length !== this.dictionaries.length) {
       return []
     }
 
     const suggestions: string[] = []
-    for (const dictionary of this.hunspell) {
-      suggestions.push(...(dictionary.suggestSync(term) ?? []))
+    for (const { hunspell } of this.dictionaries) {
+      suggestions.push(...(hunspell.suggestSync(term) ?? []))
     }
 
     return suggestions
@@ -400,22 +412,5 @@ export default class DictionaryProvider extends ProviderContract {
     }
 
     return false
-  }
-
-  /**
-   * Get all dictionaries that have been actually loaded.
-   * @return {Array} All loaded dicts (precisely: their language codes)
-   */
-  getDicts (): string[] {
-    return this._loadedDicts
-  }
-
-  /**
-   * Does ZettlrDictionary check for the given language, i.e. did it load?
-   * @param  {string} lang The language code, e.g. en_GB
-   * @return {Boolean}      True, if the dictionary has been loaded, or false.
-   */
-  checks (lang: string): boolean {
-    return this._loadedDicts.includes(lang)
   }
 }
