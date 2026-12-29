@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zettlr 2.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Zettlr/Zettlr/issues\n"
-"POT-Creation-Date: 2026-12-09 22:44+0100\n"
+"POT-Creation-Date: 2026-12-29 02:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Ander Romero <anderromeroaldana@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -69,15 +69,14 @@ msgstr "D'acord"
 #: source/app/service-providers/commands/dir-delete.ts:37
 #: source/app/service-providers/commands/file-delete.ts:38
 #: source/app/service-providers/commands/rename-tag.ts:48
-#: source/app/service-providers/documents/index.ts:396
 #: source/app/service-providers/menu/menu.darwin.ts:714
 #: source/app/service-providers/menu/menu.win32.ts:690
-#: source/app/service-providers/windows/dialog/ask-save-changes.ts:36
+#: source/app/service-providers/windows/dialog/ask-save-changes.ts:52
 #: source/app/service-providers/windows/dialog/should-close-all.ts:36
 #: source/app/service-providers/windows/dialog/should-overwrite-file.ts:32
 #: source/app/service-providers/windows/dialog/should-replace-file.ts:36
-#: source/app/util/attach-app-navigation-handlers.ts:56
-#: source/tmp/win-main/GlobalSearch.vue.ts:65
+#: source/app/util/attach-app-navigation-handlers.ts:72
+#: source/app/util/network.ts:98 source/tmp/win-main/GlobalSearch.vue.ts:65
 #: source/tmp/win-paste-image/App.vue.ts:67
 msgid "Cancel"
 msgstr "Cancel·lar"
@@ -304,7 +303,7 @@ msgstr ""
 
 #: source/app/service-providers/commands/file-rename.ts:159
 #: source/app/service-providers/commands/rename-tag.ts:44
-#: source/app/service-providers/config/index.ts:612
+#: source/app/service-providers/config/index.ts:600
 msgid "Confirm"
 msgstr "Confirma"
 
@@ -315,13 +314,13 @@ msgstr ""
 
 #: source/app/service-providers/commands/file-rename.ts:162
 #: source/app/service-providers/commands/rename-tag.ts:47
-#: source/app/service-providers/windows/dialog/ask-save-changes.ts:34
+#: source/app/service-providers/windows/dialog/ask-save-changes.ts:50
 msgid "Yes"
 msgstr "Sí"
 
 #. 0: Save all changes
 #: source/app/service-providers/commands/file-rename.ts:163
-#: source/app/service-providers/windows/dialog/ask-save-changes.ts:35
+#: source/app/service-providers/windows/dialog/ask-save-changes.ts:51
 msgid "No"
 msgstr "No"
 
@@ -540,91 +539,66 @@ msgstr "L'opció %s ha de tenir com a mínim %s caràcters de llargària"
 msgid "Option %s is required."
 msgstr "L'opció %s és obligatòria"
 
-#: source/app/service-providers/config/index.ts:604
+#: source/app/service-providers/config/index.ts:592
 msgid "Changing this option requires a restart to take effect."
 msgstr "Un canvi en aquesta opció necessita un reinici per veure's reflectit."
 
-#: source/app/service-providers/config/index.ts:607
+#: source/app/service-providers/config/index.ts:595
 #: source/app/service-providers/menu/menu.darwin.ts:713
 #: source/app/service-providers/menu/menu.win32.ts:689
 msgid "Restart now"
 msgstr "Reinicia ara mateix"
 
-#: source/app/service-providers/config/index.ts:608
+#: source/app/service-providers/config/index.ts:596
 msgid "Restart later"
 msgstr "Reinicia més tard"
 
-#: source/app/service-providers/documents/index.ts:394
-#, fuzzy
-msgid "Save changes"
-msgstr "Desa els canvis"
-
-#: source/app/service-providers/documents/index.ts:395
-#, fuzzy
-msgid "Discard changes"
-msgstr "No desis els canvis"
-
-#. If the user cancels, do not omit (the default) but actually cancel
-#: source/app/service-providers/documents/index.ts:400
-#: source/app/service-providers/windows/dialog/ask-save-changes.ts:40
-#: source/tmp/win-assets/CustomCSS.vue.ts:36
-#: source/tmp/win-assets/DefaultsTab.vue.ts:113
-#: source/tmp/win-assets/FilterTab.vue.ts:62
-#: source/tmp/win-assets/SnippetsTab.vue.ts:49
-#: source/tmp/win-tag-manager/App.vue.ts:94
-msgid "Unsaved changes"
-msgstr "Canvis no desats"
-
-#: source/app/service-providers/documents/index.ts:401
-#, fuzzy
-msgid "There are unsaved changes. Do you want to save or discard them?"
-msgstr "Hi ha canvis no desats. Voleu desar-los primer?"
-
-#: source/app/service-providers/documents/index.ts:945
+#: source/app/service-providers/documents/index.ts:408
+#: source/app/service-providers/documents/index.ts:962
 #, javascript-format
 msgid "File: %s"
 msgstr ""
 
-#: source/app/service-providers/documents/index.ts:1108
+#: source/app/service-providers/documents/index.ts:1125
 #, fuzzy
 msgid "File changed on disk"
 msgstr "Mode del gestor de fitxers"
 
-#: source/app/service-providers/documents/index.ts:1109
+#: source/app/service-providers/documents/index.ts:1126
 #, javascript-format
 msgid "%s changed on disk"
 msgstr ""
 
-#: source/app/service-providers/documents/index.ts:1111
+#: source/app/service-providers/documents/index.ts:1128
 #, javascript-format
 msgid ""
 "%s has changed on disk, but the editor contains unsaved changes. Do you want "
 "to keep the current editor contents or load the file from disk?"
 msgstr ""
 
-#: source/app/service-providers/documents/index.ts:1112
+#: source/app/service-providers/documents/index.ts:1129
 msgid ""
 "Do you want to keep the current editor contents or load the file from disk?"
 msgstr ""
 
-#: source/app/service-providers/documents/index.ts:1115
+#: source/app/service-providers/documents/index.ts:1132
 msgid "Keep editor contents"
 msgstr ""
 
-#: source/app/service-providers/documents/index.ts:1116
+#: source/app/service-providers/documents/index.ts:1133
 msgid "Load changes from disk"
 msgstr ""
 
-#: source/app/service-providers/documents/index.ts:1119
+#: source/app/service-providers/documents/index.ts:1136
 msgid ""
 "Always load changes from disk if there are no unsaved changes in the editor"
 msgstr ""
 
-#: source/app/service-providers/documents/index.ts:1589
+#: source/app/service-providers/documents/index.ts:1606
 msgid "Could not save file"
 msgstr ""
 
-#: source/app/service-providers/documents/index.ts:1589
+#: source/app/service-providers/documents/index.ts:1606
 #, javascript-format
 msgid "Could not save file %s: %s"
 msgstr ""
@@ -1171,10 +1145,26 @@ msgid "Could not start update. Please retry or update manually. Error was: %s"
 msgstr ""
 
 #: source/app/service-providers/windows/dialog/ask-file.ts:54
+#: source/app/util/network.ts:99
 msgid "Open file"
 msgstr "Obre el fitxer"
 
-#: source/app/service-providers/windows/dialog/ask-save-changes.ts:41
+#: source/app/service-providers/windows/dialog/ask-save-changes.ts:42
+#, javascript-format
+msgid "… and %s more"
+msgstr ""
+
+#. If the user cancels, do not omit (the default) but actually cancel
+#: source/app/service-providers/windows/dialog/ask-save-changes.ts:56
+#: source/tmp/win-assets/CustomCSS.vue.ts:36
+#: source/tmp/win-assets/DefaultsTab.vue.ts:113
+#: source/tmp/win-assets/FilterTab.vue.ts:62
+#: source/tmp/win-assets/SnippetsTab.vue.ts:49
+#: source/tmp/win-tag-manager/App.vue.ts:94
+msgid "Unsaved changes"
+msgstr "Canvis no desats"
+
+#: source/app/service-providers/windows/dialog/ask-save-changes.ts:57
 msgid "There are unsaved changes. Do you want to save them first?"
 msgstr "Hi ha canvis no desats. Voleu desar-los primer?"
 
@@ -1233,24 +1223,38 @@ msgstr "Carrega sempre canvis remots al fitxer actual"
 msgid "Open project folder"
 msgstr "Obre la carpeta del projecte"
 
-#: source/app/util/attach-app-navigation-handlers.ts:52
+#: source/app/util/attach-app-navigation-handlers.ts:67
 msgid "Open link?"
 msgstr ""
 
-#: source/app/util/attach-app-navigation-handlers.ts:53
+#: source/app/util/attach-app-navigation-handlers.ts:68
 #, javascript-format
 msgid "This link uses the protocol \"%s\". Do you want to open this link?"
 msgstr ""
 
-#: source/app/util/attach-app-navigation-handlers.ts:57
+#: source/app/util/attach-app-navigation-handlers.ts:73
 #: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:105
 msgid "Open link"
 msgstr ""
 
 #. Allow user to trust the protocol
-#: source/app/util/attach-app-navigation-handlers.ts:62
+#: source/app/util/attach-app-navigation-handlers.ts:78
 #, javascript-format
 msgid "Always open links using \"%s\""
+msgstr ""
+
+#: source/app/util/network.ts:93
+msgid "Open link to remote file?"
+msgstr ""
+
+#: source/app/util/network.ts:94
+msgid ""
+"This link points to a remote file location. Do you want to open this remote "
+"file?"
+msgstr ""
+
+#: source/app/util/network.ts:103
+msgid "Always open links to remote files"
 msgstr ""
 
 #: source/common/modules/markdown-editor/autocomplete/code-blocks.ts:42
@@ -1425,7 +1429,7 @@ msgstr ""
 msgid "To title case"
 msgstr ""
 
-#: source/common/modules/markdown-editor/linters/language-tool.ts:403
+#: source/common/modules/markdown-editor/linters/language-tool.ts:407
 msgid "Disable Rule"
 msgstr ""
 
@@ -1437,7 +1441,7 @@ msgstr "Errada ortogràfica"
 msgid "Go to footnote reference"
 msgstr "Ves a la referència de la nota"
 
-#: source/common/modules/markdown-editor/plugins/project-info-field.ts:76
+#: source/common/modules/markdown-editor/plugins/project-info-field.ts:72
 #: source/common/modules/markdown-editor/statusbar/info-fields.ts:72
 #: source/tmp/win-main/App.vue.ts:288
 #: source/tmp/win-main/PopoverDocInfo.vue.ts:32
@@ -1447,7 +1451,7 @@ msgstr "Ves a la referència de la nota"
 msgid "%s characters"
 msgstr "%s caràcters"
 
-#: source/common/modules/markdown-editor/plugins/project-info-field.ts:77
+#: source/common/modules/markdown-editor/plugins/project-info-field.ts:73
 #: source/common/modules/markdown-editor/statusbar/info-fields.ts:53
 #: source/tmp/win-main/App.vue.ts:289
 #: source/tmp/win-main/PopoverDocInfo.vue.ts:28
@@ -1459,7 +1463,7 @@ msgstr "%s caràcters"
 msgid "%s words"
 msgstr "%s Paraules"
 
-#: source/common/modules/markdown-editor/plugins/project-info-field.ts:82
+#: source/common/modules/markdown-editor/plugins/project-info-field.ts:78
 #, javascript-format
 msgid "This file is part of project \"%s\""
 msgstr ""
@@ -1507,6 +1511,32 @@ msgstr ""
 
 #: source/common/modules/markdown-editor/renderers/render-admonitions.ts:92
 msgid "Caution"
+msgstr ""
+
+#. We need the hostname to be in bold. To keep the string translatable, we use
+#. a fixed string to split the message and turn the hostname bold.
+#: source/common/modules/markdown-editor/renderers/render-iframes.ts:69
+#, javascript-format
+msgid ""
+"iframe elements can contain malicious code. The hostname %s is not yet "
+"trusted. Do you wish to render this iframe?"
+msgstr ""
+
+#: source/common/modules/markdown-editor/renderers/render-iframes.ts:80
+#, javascript-format
+msgid "Always render iframes from %s"
+msgstr ""
+
+#: source/common/modules/markdown-editor/renderers/render-iframes.ts:82
+msgid "Render this time only"
+msgstr ""
+
+#: source/common/modules/markdown-editor/renderers/render-iframes.ts:148
+msgid "Cannot show iframe: Invalid URL"
+msgstr ""
+
+#: source/common/modules/markdown-editor/renderers/render-iframes.ts:155
+msgid "Cannot show iframe: Unsupported protocol"
 msgstr ""
 
 #: source/common/modules/markdown-editor/renderers/render-images.ts:165
@@ -1699,7 +1729,6 @@ msgid "Comment"
 msgstr "Comentari"
 
 #: source/common/modules/markdown-editor/tooltips/formatting-toolbar.ts:84
-#: source/win-preferences/schema/spellchecking.ts:36
 msgid "Code"
 msgstr "Codi"
 
@@ -1864,273 +1893,279 @@ msgid "Finnish"
 msgstr "Finès"
 
 #: source/common/util/map-lang-code.ts:68
+msgid "Filipino"
+msgstr ""
+
+#. Alternative to `tl`
+#: source/common/util/map-lang-code.ts:69
 msgid "Faroese"
 msgstr "Feroès"
 
-#: source/common/util/map-lang-code.ts:69
+#: source/common/util/map-lang-code.ts:70
 msgid "French (Belgium)"
 msgstr "Francès (Bèlgica)"
 
-#: source/common/util/map-lang-code.ts:70
+#: source/common/util/map-lang-code.ts:71
 msgid "French (Switzerland)"
 msgstr "Francès (Suïssa)"
 
-#: source/common/util/map-lang-code.ts:71
+#: source/common/util/map-lang-code.ts:72
 msgid "French (France)"
 msgstr "Francès (França)"
 
-#: source/common/util/map-lang-code.ts:72
+#: source/common/util/map-lang-code.ts:73
 msgid "French (Luxembourg)"
 msgstr "Francès (Luxemburg)"
 
-#: source/common/util/map-lang-code.ts:73
+#: source/common/util/map-lang-code.ts:74
 msgid "French (Principality of Monaco)"
 msgstr "Francès (Principat de Mònaco)"
 
-#: source/common/util/map-lang-code.ts:74
+#: source/common/util/map-lang-code.ts:75
 msgid "French"
 msgstr "Francès"
 
-#: source/common/util/map-lang-code.ts:75
+#: source/common/util/map-lang-code.ts:76
 msgid "Irish"
 msgstr "Irlandès"
 
-#: source/common/util/map-lang-code.ts:76
+#: source/common/util/map-lang-code.ts:77
 msgid "Scottish (Gaelic)"
 msgstr "Escocès (Gaèlic)"
 
-#: source/common/util/map-lang-code.ts:77
+#: source/common/util/map-lang-code.ts:78
 msgid "Galician"
 msgstr "Gallec"
 
-#: source/common/util/map-lang-code.ts:78
+#: source/common/util/map-lang-code.ts:79
 msgid "Hebrew"
 msgstr "Hebreu"
 
-#: source/common/util/map-lang-code.ts:79
+#: source/common/util/map-lang-code.ts:80
 msgid "Hindi"
 msgstr "Hindi"
 
-#: source/common/util/map-lang-code.ts:80
+#: source/common/util/map-lang-code.ts:81
 msgid "Croatian"
 msgstr "Croat"
 
-#: source/common/util/map-lang-code.ts:81
+#: source/common/util/map-lang-code.ts:82
 msgid "Hungarian"
 msgstr "Hongarès"
 
-#: source/common/util/map-lang-code.ts:82
+#: source/common/util/map-lang-code.ts:83
 msgid "Armenian"
 msgstr "Armeni"
 
-#: source/common/util/map-lang-code.ts:83
+#: source/common/util/map-lang-code.ts:84
 msgid "Indonesian"
 msgstr "Indonesi"
 
-#: source/common/util/map-lang-code.ts:84
+#: source/common/util/map-lang-code.ts:85
 msgid "Icelandic"
 msgstr "Islandès"
 
-#: source/common/util/map-lang-code.ts:85
+#: source/common/util/map-lang-code.ts:86
 msgid "Italian (Switzerland)"
 msgstr "Italià (Suïssa)"
 
-#: source/common/util/map-lang-code.ts:86
+#: source/common/util/map-lang-code.ts:87
 msgid "Italian (Italy)"
 msgstr "Italià (Itàlia)"
 
-#: source/common/util/map-lang-code.ts:87
+#: source/common/util/map-lang-code.ts:88
 msgid "Italian"
 msgstr "Italià"
 
-#: source/common/util/map-lang-code.ts:88
+#: source/common/util/map-lang-code.ts:89
 msgid "Japanese"
 msgstr "Japonès"
 
-#: source/common/util/map-lang-code.ts:89
+#: source/common/util/map-lang-code.ts:90
 msgid "Georgian"
 msgstr "Georgià"
 
-#: source/common/util/map-lang-code.ts:90
+#: source/common/util/map-lang-code.ts:91
 msgid "Kazakh"
 msgstr ""
 
-#: source/common/util/map-lang-code.ts:91
+#: source/common/util/map-lang-code.ts:92
 msgid "Khmer (Cambodia)"
 msgstr "Khmer (Cambodja)"
 
-#: source/common/util/map-lang-code.ts:92
+#: source/common/util/map-lang-code.ts:93
 msgid "Korean"
 msgstr "Koreà"
 
-#: source/common/util/map-lang-code.ts:93
+#: source/common/util/map-lang-code.ts:94
 msgid "Latin"
 msgstr "Llatí"
 
-#: source/common/util/map-lang-code.ts:94
+#: source/common/util/map-lang-code.ts:95
 msgid "Luxembourgian"
 msgstr "Luxemburguès"
 
-#: source/common/util/map-lang-code.ts:95
+#: source/common/util/map-lang-code.ts:96
 msgid "Lithuanian"
 msgstr "Lituà"
 
-#: source/common/util/map-lang-code.ts:96
+#: source/common/util/map-lang-code.ts:97
 msgid "Latvian"
 msgstr "Letó"
 
-#: source/common/util/map-lang-code.ts:97
+#: source/common/util/map-lang-code.ts:98
 msgid "Macedonian"
 msgstr "Macedoni"
 
-#: source/common/util/map-lang-code.ts:98
+#: source/common/util/map-lang-code.ts:99
 msgid "Mongolian"
 msgstr "Mongol"
 
-#: source/common/util/map-lang-code.ts:99
+#: source/common/util/map-lang-code.ts:100
 msgid "Malaysian (Brunei Darussalam)"
 msgstr "Malai (Brunei)"
 
-#: source/common/util/map-lang-code.ts:100
+#: source/common/util/map-lang-code.ts:101
 msgid "Malaysian (Malaysia)"
 msgstr "Malai (Malàsia)"
 
-#: source/common/util/map-lang-code.ts:101
+#: source/common/util/map-lang-code.ts:102
 msgid "Malaysian"
 msgstr "Malai"
 
-#: source/common/util/map-lang-code.ts:102
+#: source/common/util/map-lang-code.ts:103
 msgid "Norwegian (Bokmål)"
 msgstr "Norueg (Bokmål)"
 
-#: source/common/util/map-lang-code.ts:103
+#: source/common/util/map-lang-code.ts:104
 msgid "Nepalese"
 msgstr "Nepalès"
 
-#: source/common/util/map-lang-code.ts:104
+#: source/common/util/map-lang-code.ts:105
 msgid "Dutch (Belgium)"
 msgstr "Neerlandès (Bèlgica)"
 
-#: source/common/util/map-lang-code.ts:105
+#: source/common/util/map-lang-code.ts:106
 msgid "Dutch (Netherlands)"
 msgstr "Neerlandès (Països Baixos)"
 
-#: source/common/util/map-lang-code.ts:106
+#: source/common/util/map-lang-code.ts:107
 msgid "Dutch"
 msgstr "Neerlandès"
 
-#: source/common/util/map-lang-code.ts:107
+#: source/common/util/map-lang-code.ts:108
 msgid "Norwegian (Nyorsk)"
 msgstr "Norueg (Nyorsk)"
 
-#: source/common/util/map-lang-code.ts:108
+#: source/common/util/map-lang-code.ts:109
 msgid "Norwegian"
 msgstr "Norueg"
 
-#: source/common/util/map-lang-code.ts:109
+#: source/common/util/map-lang-code.ts:110
 msgid "Polish"
 msgstr "Polonès"
 
-#: source/common/util/map-lang-code.ts:110
+#: source/common/util/map-lang-code.ts:111
 msgid "Portuguese (Angola)"
 msgstr "Portuguès (Angola)"
 
-#: source/common/util/map-lang-code.ts:111
+#: source/common/util/map-lang-code.ts:112
 msgid "Portuguese (Brazil)"
 msgstr "Portuguès (Brasil)"
 
-#: source/common/util/map-lang-code.ts:112
+#: source/common/util/map-lang-code.ts:113
 msgid "Portuguese (Mozambique)"
 msgstr "Portuguès (Moçambic)"
 
-#: source/common/util/map-lang-code.ts:113
+#: source/common/util/map-lang-code.ts:114
 msgid "Portuguese (Portugal)"
 msgstr "Portuguès (Portugal)"
 
-#: source/common/util/map-lang-code.ts:114
+#: source/common/util/map-lang-code.ts:115
 msgid "Portuguese"
 msgstr "Portuguès"
 
-#: source/common/util/map-lang-code.ts:115
+#: source/common/util/map-lang-code.ts:116
 msgid "Romanian"
 msgstr "Romanès"
 
-#: source/common/util/map-lang-code.ts:116
+#: source/common/util/map-lang-code.ts:117
 msgid "Russian"
 msgstr "Rus"
 
-#: source/common/util/map-lang-code.ts:117
+#: source/common/util/map-lang-code.ts:118
 msgid "Rwandan (Kinyarwanda)"
 msgstr "Ruandès (Kinyarwanda)"
 
-#: source/common/util/map-lang-code.ts:118
+#: source/common/util/map-lang-code.ts:119
 msgid "Slovakian"
 msgstr "Eslovac"
 
-#: source/common/util/map-lang-code.ts:119
+#: source/common/util/map-lang-code.ts:120
 msgid "Slovenian"
 msgstr "Eslovè"
 
-#: source/common/util/map-lang-code.ts:120
+#: source/common/util/map-lang-code.ts:121
 msgid "Serbian"
 msgstr "Serbi"
 
-#: source/common/util/map-lang-code.ts:121
+#: source/common/util/map-lang-code.ts:122
 msgid "Albanian"
 msgstr "Albanès"
 
-#: source/common/util/map-lang-code.ts:122
+#: source/common/util/map-lang-code.ts:123
 msgid "Albanian (Albania)"
 msgstr "Albanès (Albània)"
 
-#: source/common/util/map-lang-code.ts:123
+#: source/common/util/map-lang-code.ts:124
 msgid "Swedish"
 msgstr "Suec"
 
-#: source/common/util/map-lang-code.ts:124
+#: source/common/util/map-lang-code.ts:125
 msgid "Tamil (India)"
 msgstr "Tàmil (Índia)"
 
-#: source/common/util/map-lang-code.ts:125
+#: source/common/util/map-lang-code.ts:126
 msgid "Thai"
 msgstr "Tailandès"
 
-#: source/common/util/map-lang-code.ts:126
+#: source/common/util/map-lang-code.ts:127
 msgid "Tagalog (Filipino)"
 msgstr "Tagalog (Filipí)"
 
-#: source/common/util/map-lang-code.ts:127
+#. Considered "legacy" against `fil`
+#: source/common/util/map-lang-code.ts:128
 msgid "Turkish"
 msgstr "Turc"
 
-#: source/common/util/map-lang-code.ts:128
+#: source/common/util/map-lang-code.ts:129
 msgid "Ukrainian"
 msgstr "Ucraïnès"
 
-#: source/common/util/map-lang-code.ts:129
+#: source/common/util/map-lang-code.ts:130
 msgid "Urdu"
 msgstr "Urdú"
 
-#: source/common/util/map-lang-code.ts:130
+#: source/common/util/map-lang-code.ts:131
 msgid "Vietnamese"
 msgstr "Vietnamita"
 
 #. NOTE: According to ISO 639-2, while hsb and dsb denote Higher and Lower
 #. Sorbian, wen denotes the language family as such
-#: source/common/util/map-lang-code.ts:133
+#: source/common/util/map-lang-code.ts:134
 #, fuzzy
 msgid "Sorbian"
 msgstr "Serbi"
 
-#: source/common/util/map-lang-code.ts:134
+#: source/common/util/map-lang-code.ts:135
 msgid "Chinese (China)"
 msgstr "Xinès (Xina)"
 
-#: source/common/util/map-lang-code.ts:135
+#: source/common/util/map-lang-code.ts:136
 msgid "Chinese (Taiwan)"
 msgstr "Xinès (Taiwan)"
 
-#: source/common/util/map-lang-code.ts:136
+#: source/common/util/map-lang-code.ts:137
 msgid "Chinese"
 msgstr "Xinès"
 
@@ -2162,19 +2197,19 @@ msgstr "Obre la carpeta del projecte"
 msgid "Select file…"
 msgstr "Elimina el fitxer"
 
-#: source/tmp/common/vue/form/elements/ListControl.vue.ts:115
+#: source/tmp/common/vue/form/elements/ListControl.vue.ts:116
 msgid "Add"
 msgstr "Afegeix"
 
-#: source/tmp/common/vue/form/elements/ListControl.vue.ts:116
+#: source/tmp/common/vue/form/elements/ListControl.vue.ts:117
 msgid "Actions"
 msgstr "Accions"
 
-#: source/tmp/common/vue/form/elements/ListControl.vue.ts:117
+#: source/tmp/common/vue/form/elements/ListControl.vue.ts:118
 msgid "Delete"
 msgstr "Suprimeix"
 
-#: source/tmp/common/vue/form/elements/ListControl.vue.ts:118
+#: source/tmp/common/vue/form/elements/ListControl.vue.ts:119
 msgid "No records."
 msgstr ""
 
@@ -2286,7 +2321,7 @@ msgid "Lua Filter"
 msgstr ""
 
 #: source/tmp/win-assets/App.vue.ts:44
-#: source/tmp/win-preferences/App.vue.ts:189
+#: source/tmp/win-preferences/App.vue.ts:208
 #: source/win-preferences/schema/snippets.ts:24
 msgid "Snippets"
 msgstr ""
@@ -2535,7 +2570,7 @@ msgid "Choose directory…"
 msgstr ""
 
 #: source/tmp/win-main/GlobalSearch.vue.ts:64
-#: source/tmp/win-preferences/App.vue.ts:60
+#: source/tmp/win-preferences/App.vue.ts:79
 msgid "Search"
 msgstr "Cerca"
 
@@ -2704,7 +2739,7 @@ msgid "Table size: %s × %s"
 msgstr ""
 
 #: source/tmp/win-main/PopoverTags.vue.ts:39
-#: source/win-preferences/schema/spellchecking.ts:227
+#: source/win-preferences/schema/spellchecking.ts:226
 msgid "Name"
 msgstr "Nom"
 
@@ -3263,7 +3298,7 @@ msgid "Support the development of Zettlr"
 msgstr ""
 
 #: source/tmp/win-onboarding/pages/CitingPage.vue.ts:7
-#: source/tmp/win-preferences/App.vue.ts:174
+#: source/tmp/win-preferences/App.vue.ts:193
 #: source/win-preferences/schema/citations.ts:22
 #, fuzzy
 msgid "Citations"
@@ -3436,32 +3471,32 @@ msgid ""
 "later on."
 msgstr ""
 
-#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:8
+#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:9
 msgid "Check your writing"
 msgstr ""
 
-#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:9
+#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:10
 msgid ""
 "Here you can configure how you wish to check for spelling errors. You can "
 "select a built-in dictionary, or set up LanguageTool."
 msgstr ""
 
-#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:11
+#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:12
 #, javascript-format
 msgid "Set %s as a spellchecking dictionary"
 msgstr ""
 
-#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:13
+#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:14
 msgid ""
 "Zettlr integrates with LanguageTool, a free grammar and spellchecker. You "
 "can turn it on with simple defaults."
 msgstr ""
 
-#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:14
+#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:15
 msgid "Activate LanguageTool (uses online service)"
 msgstr ""
 
-#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:15
+#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:16
 msgid ""
 "You can choose a custom server and provide your LanguageTool username later "
 "in the settings."
@@ -3522,62 +3557,62 @@ msgstr ""
 msgid "A unique filename"
 msgstr ""
 
-#: source/tmp/win-preferences/App.vue.ts:59
+#: source/tmp/win-preferences/App.vue.ts:78
 #, javascript-format
 msgid "No results for \"%s\""
 msgstr ""
 
-#: source/tmp/win-preferences/App.vue.ts:144
+#: source/tmp/win-preferences/App.vue.ts:163
 #: source/tmp/win-project-properties/App.vue.ts:62
 msgid "General"
 msgstr ""
 
-#: source/tmp/win-preferences/App.vue.ts:149
+#: source/tmp/win-preferences/App.vue.ts:168
 #: source/win-preferences/schema/advanced.ts:67
 msgid "Appearance"
 msgstr ""
 
-#: source/tmp/win-preferences/App.vue.ts:154
+#: source/tmp/win-preferences/App.vue.ts:173
 msgid "File Manager"
 msgstr ""
 
-#: source/tmp/win-preferences/App.vue.ts:159
+#: source/tmp/win-preferences/App.vue.ts:178
 msgid "Editor"
 msgstr ""
 
-#: source/tmp/win-preferences/App.vue.ts:164
+#: source/tmp/win-preferences/App.vue.ts:183
 #: source/win-preferences/schema/spellchecking.ts:26
 msgid "Spellchecking"
 msgstr ""
 
-#: source/tmp/win-preferences/App.vue.ts:169
+#: source/tmp/win-preferences/App.vue.ts:188
 #: source/win-preferences/schema/autocorrect.ts:22
 #, fuzzy
 msgid "Autocorrect"
 msgstr "Encén l'Autocorrector"
 
-#: source/tmp/win-preferences/App.vue.ts:179
+#: source/tmp/win-preferences/App.vue.ts:198
 msgid "Shortcuts"
 msgstr ""
 
-#: source/tmp/win-preferences/App.vue.ts:184
+#: source/tmp/win-preferences/App.vue.ts:203
 msgid "Zettelkasten"
 msgstr ""
 
-#: source/tmp/win-preferences/App.vue.ts:194
+#: source/tmp/win-preferences/App.vue.ts:213
 msgid "Import and Export"
 msgstr ""
 
-#: source/tmp/win-preferences/App.vue.ts:199
+#: source/tmp/win-preferences/App.vue.ts:218
 msgid "Advanced"
 msgstr ""
 
-#: source/tmp/win-preferences/App.vue.ts:208
+#: source/tmp/win-preferences/App.vue.ts:227
 #, javascript-format
 msgid "Searching: %s"
 msgstr ""
 
-#: source/tmp/win-preferences/App.vue.ts:212
+#: source/tmp/win-preferences/App.vue.ts:231
 msgid "Preferences"
 msgstr ""
 
@@ -4023,8 +4058,8 @@ msgstr "Nom de la màquina"
 #: source/win-preferences/schema/advanced.ts:305
 #: source/win-preferences/schema/advanced.ts:322
 #: source/win-preferences/schema/autocorrect.ts:53
-#: source/win-preferences/schema/spellchecking.ts:42
-#: source/win-preferences/schema/spellchecking.ts:233
+#: source/win-preferences/schema/spellchecking.ts:41
+#: source/win-preferences/schema/spellchecking.ts:232
 #, fuzzy
 msgid "Filter"
 msgstr "Filtre…"
@@ -4045,41 +4080,57 @@ msgid "Protocol"
 msgstr ""
 
 #: source/win-preferences/schema/advanced.ts:327
+msgid "Miscellaneous security-related options"
+msgstr ""
+
+#: source/win-preferences/schema/advanced.ts:334
+msgid "Always connect to remote files"
+msgstr ""
+
+#: source/win-preferences/schema/advanced.ts:335
+msgid ""
+"On Windows, local file paths and network resources look very similar. Zettlr "
+"tries to determine whether a path on Windows actually points to a remote "
+"file, and asks you for confirmation before connecting. Check this checkbox "
+"to automatically connect to remote resources."
+msgstr ""
+
+#: source/win-preferences/schema/advanced.ts:341
 #, fuzzy
 msgid "Watchdog polling"
 msgstr "Activeu la connexió Watchdog"
 
-#: source/win-preferences/schema/advanced.ts:328
+#: source/win-preferences/schema/advanced.ts:342
 msgid ""
 "In rare instances, Zettlr may be unable to check for changes to your files. "
 "In that case, you can try activating watchdog polling. Do not use this "
 "option unless necessary: Polling is very slow and resource-heavy."
 msgstr ""
 
-#: source/win-preferences/schema/advanced.ts:334
+#: source/win-preferences/schema/advanced.ts:348
 msgid "Activate watchdog polling"
 msgstr ""
 
-#: source/win-preferences/schema/advanced.ts:339
+#: source/win-preferences/schema/advanced.ts:353
 msgid "Time to wait before writing a file is considered done (in ms)"
 msgstr ""
 "Temps que cal esperar per considerar que un fitxer escrit està acabat (en ms)"
 
-#: source/win-preferences/schema/advanced.ts:346
+#: source/win-preferences/schema/advanced.ts:360
 #, fuzzy
 msgid "Deleting items"
 msgstr "Elimina el fitxer"
 
-#: source/win-preferences/schema/advanced.ts:352
+#: source/win-preferences/schema/advanced.ts:366
 msgid "Delete items irreversibly if moving them to trash fails"
 msgstr ""
 
-#: source/win-preferences/schema/advanced.ts:358
+#: source/win-preferences/schema/advanced.ts:372
 #, fuzzy
 msgid "Debug mode"
 msgstr "Habilita el mode de depuració"
 
-#: source/win-preferences/schema/advanced.ts:364
+#: source/win-preferences/schema/advanced.ts:378
 msgid "Enable debug mode"
 msgstr "Habilita el mode de depuració"
 
@@ -4984,165 +5035,173 @@ msgid ""
 "compatible dictionaries."
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:36
+#: source/win-preferences/schema/spellchecking.ts:35
 msgid "Active"
 msgstr "Actiu"
 
-#: source/win-preferences/schema/spellchecking.ts:36
+#: source/win-preferences/schema/spellchecking.ts:35
 #, fuzzy
 msgid "Language"
 msgstr "Codi de la llengua"
 
-#: source/win-preferences/schema/spellchecking.ts:37
+#: source/win-preferences/schema/spellchecking.ts:35
+msgid "Foldername"
+msgstr ""
+
+#: source/win-preferences/schema/spellchecking.ts:35
+msgid "Location"
+msgstr ""
+
+#: source/win-preferences/schema/spellchecking.ts:36
 msgid ""
 "Select the languages for which you want to enable automatic spell checking."
 msgstr "Seleccioneu les llengües de la verificació ortogràfica automàtica"
 
-#: source/win-preferences/schema/spellchecking.ts:48
+#: source/win-preferences/schema/spellchecking.ts:47
 msgid "Install Dictionaries"
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:49
+#: source/win-preferences/schema/spellchecking.ts:48
 msgid ""
 "You can install new Hunspell-compatible dictionaries by placing them in the "
 "dictionary folder. Click the button below to open the dictionary folder. For "
 "more information, please see the manual."
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:54
+#: source/win-preferences/schema/spellchecking.ts:53
 msgid "Open dictionary folder"
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:64
+#: source/win-preferences/schema/spellchecking.ts:63
 msgid "User Dictionary"
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:65
+#: source/win-preferences/schema/spellchecking.ts:64
 msgid "Manage your user dictionary here."
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:72
+#: source/win-preferences/schema/spellchecking.ts:71
 msgid "Dictionary entry"
 msgstr "Entrada de diccionari"
 
-#: source/win-preferences/schema/spellchecking.ts:75
+#: source/win-preferences/schema/spellchecking.ts:74
 msgid "Search for entries …"
 msgstr "Cerca les entrades…"
 
-#: source/win-preferences/schema/spellchecking.ts:81
+#: source/win-preferences/schema/spellchecking.ts:80
 #, fuzzy
 msgid "LanguageTool"
 msgstr "Fes servir LanguageTool"
 
-#: source/win-preferences/schema/spellchecking.ts:82
+#: source/win-preferences/schema/spellchecking.ts:81
 msgid ""
 "LanguageTool can check your texts for typos, grammatical, and stylistic "
 "issues. By default, LanguageTool sends your texts to the official servers. "
 "You can also self-host the software."
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:93
+#: source/win-preferences/schema/spellchecking.ts:92
 msgid "Strictness"
 msgstr "Rigor"
 
-#: source/win-preferences/schema/spellchecking.ts:96
+#: source/win-preferences/schema/spellchecking.ts:95
 msgid "Standard"
 msgstr "Estàndard"
 
-#: source/win-preferences/schema/spellchecking.ts:97
+#: source/win-preferences/schema/spellchecking.ts:96
 msgid "Picky"
 msgstr "Minuciós"
 
-#: source/win-preferences/schema/spellchecking.ts:106
+#: source/win-preferences/schema/spellchecking.ts:105
 msgid "Select your native language"
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:112
+#: source/win-preferences/schema/spellchecking.ts:111
 msgid "Not set"
 msgstr "No definida"
 
-#: source/win-preferences/schema/spellchecking.ts:121
+#: source/win-preferences/schema/spellchecking.ts:120
 msgid "Preferred Language Variants"
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:126
+#: source/win-preferences/schema/spellchecking.ts:125
 msgid ""
 "LanguageTool cannot distinguish certain language's variants. These settings "
 "will nudge LanguageTool to auto-detect your preferred variant of these "
 "languages."
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:131
+#: source/win-preferences/schema/spellchecking.ts:130
 msgid "Interpret English as"
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:144
+#: source/win-preferences/schema/spellchecking.ts:143
 msgid "Interpret German as"
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:154
+#: source/win-preferences/schema/spellchecking.ts:153
 msgid "Interpret Portuguese as"
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:165
+#: source/win-preferences/schema/spellchecking.ts:164
 msgid "Interpret Catalan as"
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:174
+#: source/win-preferences/schema/spellchecking.ts:173
 msgid "LanguageTool Provider"
 msgstr "Proveïdor de LanguageTool"
 
-#: source/win-preferences/schema/spellchecking.ts:178
+#: source/win-preferences/schema/spellchecking.ts:177
 msgid "Custom server"
 msgstr "Servidor personalitzat"
 
-#: source/win-preferences/schema/spellchecking.ts:185
+#: source/win-preferences/schema/spellchecking.ts:184
 #, fuzzy
 msgid "Custom server address"
 msgstr "Servidor personalitzat"
 
-#: source/win-preferences/schema/spellchecking.ts:194
+#: source/win-preferences/schema/spellchecking.ts:193
 #, fuzzy
 msgid "LanguageTool Premium"
 msgstr "Proveïdor de LanguageTool"
 
-#: source/win-preferences/schema/spellchecking.ts:199
+#: source/win-preferences/schema/spellchecking.ts:198
 msgid ""
 "Zettlr will ignore the \"LanguageTool provider\" settings if you enter any "
 "credentials here."
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:203
+#: source/win-preferences/schema/spellchecking.ts:202
 msgid "LanguageTool Username"
 msgstr "Nom d'usuari de LanguageTool"
 
-#: source/win-preferences/schema/spellchecking.ts:210
+#: source/win-preferences/schema/spellchecking.ts:209
 msgid "LanguageTool API key"
 msgstr "Clau d'API de LanguageTool"
 
-#: source/win-preferences/schema/spellchecking.ts:218
+#: source/win-preferences/schema/spellchecking.ts:217
 msgid "LanguageTool: Disabled rules"
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:219
+#: source/win-preferences/schema/spellchecking.ts:218
 msgid ""
 "These are LanguageTool rules that you have disabled. You can re-enable them "
 "here."
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:227
+#: source/win-preferences/schema/spellchecking.ts:226
 msgid "Rule ID"
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:227
+#: source/win-preferences/schema/spellchecking.ts:226
 msgid "Category"
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:230
+#: source/win-preferences/schema/spellchecking.ts:229
 msgid "Re-enable"
 msgstr ""
 
-#: source/win-preferences/schema/spellchecking.ts:235
+#: source/win-preferences/schema/spellchecking.ts:234
 msgid "No ignored rules."
 msgstr ""
 
@@ -5224,6 +5283,18 @@ msgstr ""
 #: source/win-preferences/schema/zettelkasten.ts:98
 msgid "Path to folder"
 msgstr ""
+
+#, fuzzy
+#~ msgid "Save changes"
+#~ msgstr "Desa els canvis"
+
+#, fuzzy
+#~ msgid "Discard changes"
+#~ msgstr "No desis els canvis"
+
+#, fuzzy
+#~ msgid "There are unsaved changes. Do you want to save or discard them?"
+#~ msgstr "Hi ha canvis no desats. Voleu desar-los primer?"
 
 #, javascript-format
 #~ msgid "An update to version %s is available!"

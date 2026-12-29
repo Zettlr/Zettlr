@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zettlr 2.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Zettlr/Zettlr/issues\n"
-"POT-Creation-Date: 2026-12-09 22:44+0100\n"
+"POT-Creation-Date: 2026-12-29 02:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -68,15 +68,14 @@ msgstr "확인"
 #: source/app/service-providers/commands/dir-delete.ts:37
 #: source/app/service-providers/commands/file-delete.ts:38
 #: source/app/service-providers/commands/rename-tag.ts:48
-#: source/app/service-providers/documents/index.ts:396
 #: source/app/service-providers/menu/menu.darwin.ts:714
 #: source/app/service-providers/menu/menu.win32.ts:690
-#: source/app/service-providers/windows/dialog/ask-save-changes.ts:36
+#: source/app/service-providers/windows/dialog/ask-save-changes.ts:52
 #: source/app/service-providers/windows/dialog/should-close-all.ts:36
 #: source/app/service-providers/windows/dialog/should-overwrite-file.ts:32
 #: source/app/service-providers/windows/dialog/should-replace-file.ts:36
-#: source/app/util/attach-app-navigation-handlers.ts:56
-#: source/tmp/win-main/GlobalSearch.vue.ts:65
+#: source/app/util/attach-app-navigation-handlers.ts:72
+#: source/app/util/network.ts:98 source/tmp/win-main/GlobalSearch.vue.ts:65
 #: source/tmp/win-paste-image/App.vue.ts:67
 msgid "Cancel"
 msgstr "취소"
@@ -306,7 +305,7 @@ msgstr "%s 유지"
 
 #: source/app/service-providers/commands/file-rename.ts:159
 #: source/app/service-providers/commands/rename-tag.ts:44
-#: source/app/service-providers/config/index.ts:612
+#: source/app/service-providers/config/index.ts:600
 msgid "Confirm"
 msgstr "확인"
 
@@ -317,13 +316,13 @@ msgstr "파일 %s을(를) 가리키는 %s개의 내부 링크를 업데이트하
 
 #: source/app/service-providers/commands/file-rename.ts:162
 #: source/app/service-providers/commands/rename-tag.ts:47
-#: source/app/service-providers/windows/dialog/ask-save-changes.ts:34
+#: source/app/service-providers/windows/dialog/ask-save-changes.ts:50
 msgid "Yes"
 msgstr "예"
 
 #. 0: Save all changes
 #: source/app/service-providers/commands/file-rename.ts:163
-#: source/app/service-providers/windows/dialog/ask-save-changes.ts:35
+#: source/app/service-providers/windows/dialog/ask-save-changes.ts:51
 msgid "No"
 msgstr "아니요"
 
@@ -544,58 +543,36 @@ msgstr "%s 옵션은 %s (문자 길이) 이상이어야 합니다."
 msgid "Option %s is required."
 msgstr "%s 옵션이 필요합니다."
 
-#: source/app/service-providers/config/index.ts:604
+#: source/app/service-providers/config/index.ts:592
 msgid "Changing this option requires a restart to take effect."
 msgstr "이 옵션을 적용하려면 다시 시작해야 합니다."
 
-#: source/app/service-providers/config/index.ts:607
+#: source/app/service-providers/config/index.ts:595
 #: source/app/service-providers/menu/menu.darwin.ts:713
 #: source/app/service-providers/menu/menu.win32.ts:689
 msgid "Restart now"
 msgstr "지금 다시 시작"
 
-#: source/app/service-providers/config/index.ts:608
+#: source/app/service-providers/config/index.ts:596
 msgid "Restart later"
 msgstr "나중에 다시 시작"
 
-#: source/app/service-providers/documents/index.ts:394
-msgid "Save changes"
-msgstr "변경 사항 저장"
-
-#: source/app/service-providers/documents/index.ts:395
-msgid "Discard changes"
-msgstr "변경 사항 버리기"
-
-#. If the user cancels, do not omit (the default) but actually cancel
-#: source/app/service-providers/documents/index.ts:400
-#: source/app/service-providers/windows/dialog/ask-save-changes.ts:40
-#: source/tmp/win-assets/CustomCSS.vue.ts:36
-#: source/tmp/win-assets/DefaultsTab.vue.ts:113
-#: source/tmp/win-assets/FilterTab.vue.ts:62
-#: source/tmp/win-assets/SnippetsTab.vue.ts:49
-#: source/tmp/win-tag-manager/App.vue.ts:94
-msgid "Unsaved changes"
-msgstr "저장하지 않은 변경 사항"
-
-#: source/app/service-providers/documents/index.ts:401
-msgid "There are unsaved changes. Do you want to save or discard them?"
-msgstr "저장하지 않은 변경 사항이 있습니다. 저장하거나 버리시겠습니까?"
-
-#: source/app/service-providers/documents/index.ts:945
+#: source/app/service-providers/documents/index.ts:408
+#: source/app/service-providers/documents/index.ts:962
 #, javascript-format
 msgid "File: %s"
 msgstr "파일: %s"
 
-#: source/app/service-providers/documents/index.ts:1108
+#: source/app/service-providers/documents/index.ts:1125
 msgid "File changed on disk"
 msgstr "디스크에서 파일이 변경됨"
 
-#: source/app/service-providers/documents/index.ts:1109
+#: source/app/service-providers/documents/index.ts:1126
 #, javascript-format
 msgid "%s changed on disk"
 msgstr "%s이(가) 디스크에서 변경됨"
 
-#: source/app/service-providers/documents/index.ts:1111
+#: source/app/service-providers/documents/index.ts:1128
 #, javascript-format
 msgid ""
 "%s has changed on disk, but the editor contains unsaved changes. Do you want "
@@ -605,31 +582,31 @@ msgstr ""
 "다. 현재 편집기 내용을 유지하시겠습니까, 아니면 디스크의 파일을 불러오시겠습"
 "니까?"
 
-#: source/app/service-providers/documents/index.ts:1112
+#: source/app/service-providers/documents/index.ts:1129
 msgid ""
 "Do you want to keep the current editor contents or load the file from disk?"
 msgstr ""
 "현재 편집기 내용을 유지하시겠습니까, 아니면 디스크의 파일을 불러오시겠습니까?"
 
-#: source/app/service-providers/documents/index.ts:1115
+#: source/app/service-providers/documents/index.ts:1132
 msgid "Keep editor contents"
 msgstr "편집기 내용 유지"
 
-#: source/app/service-providers/documents/index.ts:1116
+#: source/app/service-providers/documents/index.ts:1133
 msgid "Load changes from disk"
 msgstr "디스크의 변경 사항 불러오기"
 
-#: source/app/service-providers/documents/index.ts:1119
+#: source/app/service-providers/documents/index.ts:1136
 msgid ""
 "Always load changes from disk if there are no unsaved changes in the editor"
 msgstr ""
 "편집기에 저장하지 않은 변경 사항이 없으면 항상 디스크의 변경 사항 불러오기"
 
-#: source/app/service-providers/documents/index.ts:1589
+#: source/app/service-providers/documents/index.ts:1606
 msgid "Could not save file"
 msgstr "파일을 저장할 수 없음"
 
-#: source/app/service-providers/documents/index.ts:1589
+#: source/app/service-providers/documents/index.ts:1606
 #, javascript-format
 msgid "Could not save file %s: %s"
 msgstr "파일 %s을(를) 저장할 수 없습니다: %s"
@@ -1178,10 +1155,26 @@ msgstr ""
 "류: %s"
 
 #: source/app/service-providers/windows/dialog/ask-file.ts:54
+#: source/app/util/network.ts:99
 msgid "Open file"
 msgstr "파일 열기"
 
-#: source/app/service-providers/windows/dialog/ask-save-changes.ts:41
+#: source/app/service-providers/windows/dialog/ask-save-changes.ts:42
+#, javascript-format
+msgid "… and %s more"
+msgstr ""
+
+#. If the user cancels, do not omit (the default) but actually cancel
+#: source/app/service-providers/windows/dialog/ask-save-changes.ts:56
+#: source/tmp/win-assets/CustomCSS.vue.ts:36
+#: source/tmp/win-assets/DefaultsTab.vue.ts:113
+#: source/tmp/win-assets/FilterTab.vue.ts:62
+#: source/tmp/win-assets/SnippetsTab.vue.ts:49
+#: source/tmp/win-tag-manager/App.vue.ts:94
+msgid "Unsaved changes"
+msgstr "저장하지 않은 변경 사항"
+
+#: source/app/service-providers/windows/dialog/ask-save-changes.ts:57
 msgid "There are unsaved changes. Do you want to save them first?"
 msgstr "저장하지 않은 변경 사항이 있습니다. 먼저 저장하시겠습니까?"
 
@@ -1242,24 +1235,38 @@ msgstr "현재 파일의 외부 수정을 항상 반영"
 msgid "Open project folder"
 msgstr "프로젝트 폴더 열기"
 
-#: source/app/util/attach-app-navigation-handlers.ts:52
+#: source/app/util/attach-app-navigation-handlers.ts:67
 msgid "Open link?"
 msgstr ""
 
-#: source/app/util/attach-app-navigation-handlers.ts:53
+#: source/app/util/attach-app-navigation-handlers.ts:68
 #, javascript-format
 msgid "This link uses the protocol \"%s\". Do you want to open this link?"
 msgstr ""
 
-#: source/app/util/attach-app-navigation-handlers.ts:57
+#: source/app/util/attach-app-navigation-handlers.ts:73
 #: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:105
 msgid "Open link"
 msgstr "링크 열기"
 
 #. Allow user to trust the protocol
-#: source/app/util/attach-app-navigation-handlers.ts:62
+#: source/app/util/attach-app-navigation-handlers.ts:78
 #, javascript-format
 msgid "Always open links using \"%s\""
+msgstr ""
+
+#: source/app/util/network.ts:93
+msgid "Open link to remote file?"
+msgstr ""
+
+#: source/app/util/network.ts:94
+msgid ""
+"This link points to a remote file location. Do you want to open this remote "
+"file?"
+msgstr ""
+
+#: source/app/util/network.ts:103
+msgid "Always open links to remote files"
 msgstr ""
 
 #: source/common/modules/markdown-editor/autocomplete/code-blocks.ts:42
@@ -1432,7 +1439,7 @@ msgstr "문장 첫 글자 대문자"
 msgid "To title case"
 msgstr "제목 형식으로"
 
-#: source/common/modules/markdown-editor/linters/language-tool.ts:403
+#: source/common/modules/markdown-editor/linters/language-tool.ts:407
 msgid "Disable Rule"
 msgstr "규칙 비활성화"
 
@@ -1444,7 +1451,7 @@ msgstr "맞춤법 오류"
 msgid "Go to footnote reference"
 msgstr "각주 참조로 이동"
 
-#: source/common/modules/markdown-editor/plugins/project-info-field.ts:76
+#: source/common/modules/markdown-editor/plugins/project-info-field.ts:72
 #: source/common/modules/markdown-editor/statusbar/info-fields.ts:72
 #: source/tmp/win-main/App.vue.ts:288
 #: source/tmp/win-main/PopoverDocInfo.vue.ts:32
@@ -1454,7 +1461,7 @@ msgstr "각주 참조로 이동"
 msgid "%s characters"
 msgstr "%s 글자"
 
-#: source/common/modules/markdown-editor/plugins/project-info-field.ts:77
+#: source/common/modules/markdown-editor/plugins/project-info-field.ts:73
 #: source/common/modules/markdown-editor/statusbar/info-fields.ts:53
 #: source/tmp/win-main/App.vue.ts:289
 #: source/tmp/win-main/PopoverDocInfo.vue.ts:28
@@ -1466,7 +1473,7 @@ msgstr "%s 글자"
 msgid "%s words"
 msgstr "%s 단어"
 
-#: source/common/modules/markdown-editor/plugins/project-info-field.ts:82
+#: source/common/modules/markdown-editor/plugins/project-info-field.ts:78
 #, javascript-format
 msgid "This file is part of project \"%s\""
 msgstr "이 파일은 프로젝트 \"%s\"의 일부입니다"
@@ -1514,6 +1521,32 @@ msgstr "경고"
 
 #: source/common/modules/markdown-editor/renderers/render-admonitions.ts:92
 msgid "Caution"
+msgstr ""
+
+#. We need the hostname to be in bold. To keep the string translatable, we use
+#. a fixed string to split the message and turn the hostname bold.
+#: source/common/modules/markdown-editor/renderers/render-iframes.ts:69
+#, javascript-format
+msgid ""
+"iframe elements can contain malicious code. The hostname %s is not yet "
+"trusted. Do you wish to render this iframe?"
+msgstr ""
+
+#: source/common/modules/markdown-editor/renderers/render-iframes.ts:80
+#, javascript-format
+msgid "Always render iframes from %s"
+msgstr ""
+
+#: source/common/modules/markdown-editor/renderers/render-iframes.ts:82
+msgid "Render this time only"
+msgstr ""
+
+#: source/common/modules/markdown-editor/renderers/render-iframes.ts:148
+msgid "Cannot show iframe: Invalid URL"
+msgstr ""
+
+#: source/common/modules/markdown-editor/renderers/render-iframes.ts:155
+msgid "Cannot show iframe: Unsupported protocol"
 msgstr ""
 
 #: source/common/modules/markdown-editor/renderers/render-images.ts:165
@@ -1704,7 +1737,6 @@ msgid "Comment"
 msgstr "주석"
 
 #: source/common/modules/markdown-editor/tooltips/formatting-toolbar.ts:84
-#: source/win-preferences/schema/spellchecking.ts:36
 msgid "Code"
 msgstr "코드"
 
@@ -1869,272 +1901,278 @@ msgid "Finnish"
 msgstr "핀란드어"
 
 #: source/common/util/map-lang-code.ts:68
+msgid "Filipino"
+msgstr ""
+
+#. Alternative to `tl`
+#: source/common/util/map-lang-code.ts:69
 msgid "Faroese"
 msgstr "페로어"
 
-#: source/common/util/map-lang-code.ts:69
+#: source/common/util/map-lang-code.ts:70
 msgid "French (Belgium)"
 msgstr "프랑스어(벨기에)"
 
-#: source/common/util/map-lang-code.ts:70
+#: source/common/util/map-lang-code.ts:71
 msgid "French (Switzerland)"
 msgstr "프랑스어(스위스)"
 
-#: source/common/util/map-lang-code.ts:71
+#: source/common/util/map-lang-code.ts:72
 msgid "French (France)"
 msgstr "프랑스어(프랑스)"
 
-#: source/common/util/map-lang-code.ts:72
+#: source/common/util/map-lang-code.ts:73
 msgid "French (Luxembourg)"
 msgstr "프랑스어(룩셈부르크)"
 
-#: source/common/util/map-lang-code.ts:73
+#: source/common/util/map-lang-code.ts:74
 msgid "French (Principality of Monaco)"
 msgstr "프랑스어(모나코 공국)"
 
-#: source/common/util/map-lang-code.ts:74
+#: source/common/util/map-lang-code.ts:75
 msgid "French"
 msgstr "프랑스어"
 
-#: source/common/util/map-lang-code.ts:75
+#: source/common/util/map-lang-code.ts:76
 msgid "Irish"
 msgstr "아일랜드어"
 
-#: source/common/util/map-lang-code.ts:76
+#: source/common/util/map-lang-code.ts:77
 msgid "Scottish (Gaelic)"
 msgstr "스코틀랜드 게일어"
 
-#: source/common/util/map-lang-code.ts:77
+#: source/common/util/map-lang-code.ts:78
 msgid "Galician"
 msgstr "갈리시아어"
 
-#: source/common/util/map-lang-code.ts:78
+#: source/common/util/map-lang-code.ts:79
 msgid "Hebrew"
 msgstr "히브리어"
 
-#: source/common/util/map-lang-code.ts:79
+#: source/common/util/map-lang-code.ts:80
 msgid "Hindi"
 msgstr "힌디어"
 
-#: source/common/util/map-lang-code.ts:80
+#: source/common/util/map-lang-code.ts:81
 msgid "Croatian"
 msgstr "크로아티아어"
 
-#: source/common/util/map-lang-code.ts:81
+#: source/common/util/map-lang-code.ts:82
 msgid "Hungarian"
 msgstr "헝가리어"
 
-#: source/common/util/map-lang-code.ts:82
+#: source/common/util/map-lang-code.ts:83
 msgid "Armenian"
 msgstr "아르메니아어"
 
-#: source/common/util/map-lang-code.ts:83
+#: source/common/util/map-lang-code.ts:84
 msgid "Indonesian"
 msgstr "인도네시아어"
 
-#: source/common/util/map-lang-code.ts:84
+#: source/common/util/map-lang-code.ts:85
 msgid "Icelandic"
 msgstr "아이슬란드어"
 
-#: source/common/util/map-lang-code.ts:85
+#: source/common/util/map-lang-code.ts:86
 msgid "Italian (Switzerland)"
 msgstr "이탈리아어(스위스)"
 
-#: source/common/util/map-lang-code.ts:86
+#: source/common/util/map-lang-code.ts:87
 msgid "Italian (Italy)"
 msgstr "이탈리아어(이탈리아)"
 
-#: source/common/util/map-lang-code.ts:87
+#: source/common/util/map-lang-code.ts:88
 msgid "Italian"
 msgstr "이탈리아어"
 
-#: source/common/util/map-lang-code.ts:88
+#: source/common/util/map-lang-code.ts:89
 msgid "Japanese"
 msgstr "일본어"
 
-#: source/common/util/map-lang-code.ts:89
+#: source/common/util/map-lang-code.ts:90
 msgid "Georgian"
 msgstr "조지아어"
 
-#: source/common/util/map-lang-code.ts:90
+#: source/common/util/map-lang-code.ts:91
 msgid "Kazakh"
 msgstr "카자흐어"
 
-#: source/common/util/map-lang-code.ts:91
+#: source/common/util/map-lang-code.ts:92
 msgid "Khmer (Cambodia)"
 msgstr "크메르어(캄보디아)"
 
-#: source/common/util/map-lang-code.ts:92
+#: source/common/util/map-lang-code.ts:93
 msgid "Korean"
 msgstr "한국어"
 
-#: source/common/util/map-lang-code.ts:93
+#: source/common/util/map-lang-code.ts:94
 msgid "Latin"
 msgstr "라틴어"
 
-#: source/common/util/map-lang-code.ts:94
+#: source/common/util/map-lang-code.ts:95
 msgid "Luxembourgian"
 msgstr "룩셈부르크어"
 
-#: source/common/util/map-lang-code.ts:95
+#: source/common/util/map-lang-code.ts:96
 msgid "Lithuanian"
 msgstr "리투아니아어"
 
-#: source/common/util/map-lang-code.ts:96
+#: source/common/util/map-lang-code.ts:97
 msgid "Latvian"
 msgstr "라트비아어"
 
-#: source/common/util/map-lang-code.ts:97
+#: source/common/util/map-lang-code.ts:98
 msgid "Macedonian"
 msgstr "마케도니아어"
 
-#: source/common/util/map-lang-code.ts:98
+#: source/common/util/map-lang-code.ts:99
 msgid "Mongolian"
 msgstr "몽골어"
 
-#: source/common/util/map-lang-code.ts:99
+#: source/common/util/map-lang-code.ts:100
 msgid "Malaysian (Brunei Darussalam)"
 msgstr "말레이어(브루나이 다루살람)"
 
-#: source/common/util/map-lang-code.ts:100
+#: source/common/util/map-lang-code.ts:101
 msgid "Malaysian (Malaysia)"
 msgstr "말레이어(말레이시아)"
 
-#: source/common/util/map-lang-code.ts:101
+#: source/common/util/map-lang-code.ts:102
 msgid "Malaysian"
 msgstr "말레이어"
 
-#: source/common/util/map-lang-code.ts:102
+#: source/common/util/map-lang-code.ts:103
 msgid "Norwegian (Bokmål)"
 msgstr "노르웨이어(보크몰)"
 
-#: source/common/util/map-lang-code.ts:103
+#: source/common/util/map-lang-code.ts:104
 msgid "Nepalese"
 msgstr "네팔어"
 
-#: source/common/util/map-lang-code.ts:104
+#: source/common/util/map-lang-code.ts:105
 msgid "Dutch (Belgium)"
 msgstr "네덜란드어(벨기에)"
 
-#: source/common/util/map-lang-code.ts:105
+#: source/common/util/map-lang-code.ts:106
 msgid "Dutch (Netherlands)"
 msgstr "네덜란드어(네덜란드)"
 
-#: source/common/util/map-lang-code.ts:106
+#: source/common/util/map-lang-code.ts:107
 msgid "Dutch"
 msgstr "네덜란드어"
 
-#: source/common/util/map-lang-code.ts:107
+#: source/common/util/map-lang-code.ts:108
 msgid "Norwegian (Nyorsk)"
 msgstr "노르웨이어(뉘노르스크)"
 
-#: source/common/util/map-lang-code.ts:108
+#: source/common/util/map-lang-code.ts:109
 msgid "Norwegian"
 msgstr "노르웨이어"
 
-#: source/common/util/map-lang-code.ts:109
+#: source/common/util/map-lang-code.ts:110
 msgid "Polish"
 msgstr "폴란드어"
 
-#: source/common/util/map-lang-code.ts:110
+#: source/common/util/map-lang-code.ts:111
 msgid "Portuguese (Angola)"
 msgstr "포르투갈어(앙골라)"
 
-#: source/common/util/map-lang-code.ts:111
+#: source/common/util/map-lang-code.ts:112
 msgid "Portuguese (Brazil)"
 msgstr "포르투갈어(브라질)"
 
-#: source/common/util/map-lang-code.ts:112
+#: source/common/util/map-lang-code.ts:113
 msgid "Portuguese (Mozambique)"
 msgstr "포르투갈어(모잠비크)"
 
-#: source/common/util/map-lang-code.ts:113
+#: source/common/util/map-lang-code.ts:114
 msgid "Portuguese (Portugal)"
 msgstr "포르투갈어(포르투갈)"
 
-#: source/common/util/map-lang-code.ts:114
+#: source/common/util/map-lang-code.ts:115
 msgid "Portuguese"
 msgstr "포르투갈어"
 
-#: source/common/util/map-lang-code.ts:115
+#: source/common/util/map-lang-code.ts:116
 msgid "Romanian"
 msgstr "루마니아어"
 
-#: source/common/util/map-lang-code.ts:116
+#: source/common/util/map-lang-code.ts:117
 msgid "Russian"
 msgstr "러시아어"
 
-#: source/common/util/map-lang-code.ts:117
+#: source/common/util/map-lang-code.ts:118
 msgid "Rwandan (Kinyarwanda)"
 msgstr "르완다어(키냐르완다어)"
 
-#: source/common/util/map-lang-code.ts:118
+#: source/common/util/map-lang-code.ts:119
 msgid "Slovakian"
 msgstr "슬로바키아어"
 
-#: source/common/util/map-lang-code.ts:119
+#: source/common/util/map-lang-code.ts:120
 msgid "Slovenian"
 msgstr "슬로베니아어"
 
-#: source/common/util/map-lang-code.ts:120
+#: source/common/util/map-lang-code.ts:121
 msgid "Serbian"
 msgstr "세르비아어"
 
-#: source/common/util/map-lang-code.ts:121
+#: source/common/util/map-lang-code.ts:122
 msgid "Albanian"
 msgstr "알바니아어"
 
-#: source/common/util/map-lang-code.ts:122
+#: source/common/util/map-lang-code.ts:123
 msgid "Albanian (Albania)"
 msgstr "알바니아어(알바니아)"
 
-#: source/common/util/map-lang-code.ts:123
+#: source/common/util/map-lang-code.ts:124
 msgid "Swedish"
 msgstr "스웨덴어"
 
-#: source/common/util/map-lang-code.ts:124
+#: source/common/util/map-lang-code.ts:125
 msgid "Tamil (India)"
 msgstr "타밀어(인도)"
 
-#: source/common/util/map-lang-code.ts:125
+#: source/common/util/map-lang-code.ts:126
 msgid "Thai"
 msgstr "태국어"
 
-#: source/common/util/map-lang-code.ts:126
+#: source/common/util/map-lang-code.ts:127
 msgid "Tagalog (Filipino)"
 msgstr "타갈로그어(필리핀어)"
 
-#: source/common/util/map-lang-code.ts:127
+#. Considered "legacy" against `fil`
+#: source/common/util/map-lang-code.ts:128
 msgid "Turkish"
 msgstr "튀르키예어"
 
-#: source/common/util/map-lang-code.ts:128
+#: source/common/util/map-lang-code.ts:129
 msgid "Ukrainian"
 msgstr "우크라이나어"
 
-#: source/common/util/map-lang-code.ts:129
+#: source/common/util/map-lang-code.ts:130
 msgid "Urdu"
 msgstr "우르두어"
 
-#: source/common/util/map-lang-code.ts:130
+#: source/common/util/map-lang-code.ts:131
 msgid "Vietnamese"
 msgstr "베트남어"
 
 #. NOTE: According to ISO 639-2, while hsb and dsb denote Higher and Lower
 #. Sorbian, wen denotes the language family as such
-#: source/common/util/map-lang-code.ts:133
+#: source/common/util/map-lang-code.ts:134
 msgid "Sorbian"
 msgstr "소르브어"
 
-#: source/common/util/map-lang-code.ts:134
+#: source/common/util/map-lang-code.ts:135
 msgid "Chinese (China)"
 msgstr "중국어(중국)"
 
-#: source/common/util/map-lang-code.ts:135
+#: source/common/util/map-lang-code.ts:136
 msgid "Chinese (Taiwan)"
 msgstr "중국어(대만)"
 
-#: source/common/util/map-lang-code.ts:136
+#: source/common/util/map-lang-code.ts:137
 msgid "Chinese"
 msgstr "중국어"
 
@@ -2164,19 +2202,19 @@ msgstr "폴더 선택…"
 msgid "Select file…"
 msgstr "파일 선택…"
 
-#: source/tmp/common/vue/form/elements/ListControl.vue.ts:115
+#: source/tmp/common/vue/form/elements/ListControl.vue.ts:116
 msgid "Add"
 msgstr "추가"
 
-#: source/tmp/common/vue/form/elements/ListControl.vue.ts:116
+#: source/tmp/common/vue/form/elements/ListControl.vue.ts:117
 msgid "Actions"
 msgstr "작업"
 
-#: source/tmp/common/vue/form/elements/ListControl.vue.ts:117
+#: source/tmp/common/vue/form/elements/ListControl.vue.ts:118
 msgid "Delete"
 msgstr "삭제"
 
-#: source/tmp/common/vue/form/elements/ListControl.vue.ts:118
+#: source/tmp/common/vue/form/elements/ListControl.vue.ts:119
 msgid "No records."
 msgstr "기록이 없습니다."
 
@@ -2285,7 +2323,7 @@ msgid "Lua Filter"
 msgstr "Lua 필터"
 
 #: source/tmp/win-assets/App.vue.ts:44
-#: source/tmp/win-preferences/App.vue.ts:189
+#: source/tmp/win-preferences/App.vue.ts:208
 #: source/win-preferences/schema/snippets.ts:24
 msgid "Snippets"
 msgstr "스니펫"
@@ -2542,7 +2580,7 @@ msgid "Choose directory…"
 msgstr "디렉터리 선택…"
 
 #: source/tmp/win-main/GlobalSearch.vue.ts:64
-#: source/tmp/win-preferences/App.vue.ts:60
+#: source/tmp/win-preferences/App.vue.ts:79
 msgid "Search"
 msgstr "검색"
 
@@ -2711,7 +2749,7 @@ msgid "Table size: %s × %s"
 msgstr ""
 
 #: source/tmp/win-main/PopoverTags.vue.ts:39
-#: source/win-preferences/schema/spellchecking.ts:227
+#: source/win-preferences/schema/spellchecking.ts:226
 msgid "Name"
 msgstr "이름"
 
@@ -3270,7 +3308,7 @@ msgid "Support the development of Zettlr"
 msgstr "Zettlr 개발 후원"
 
 #: source/tmp/win-onboarding/pages/CitingPage.vue.ts:7
-#: source/tmp/win-preferences/App.vue.ts:174
+#: source/tmp/win-preferences/App.vue.ts:193
 #: source/win-preferences/schema/citations.ts:22
 msgid "Citations"
 msgstr "인용"
@@ -3467,11 +3505,11 @@ msgstr ""
 "적절한 기본값이 적용되어 있으므로 언제든 이 마법사를 건너뛰고 나중에 설정을 "
 "조정할 수 있습니다."
 
-#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:8
+#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:9
 msgid "Check your writing"
 msgstr "글 검사"
 
-#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:9
+#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:10
 msgid ""
 "Here you can configure how you wish to check for spelling errors. You can "
 "select a built-in dictionary, or set up LanguageTool."
@@ -3479,12 +3517,12 @@ msgstr ""
 "여기에서 철자 오류를 검사할 방식을 설정할 수 있습니다. 내장 사전을 선택하거"
 "나 LanguageTool을 설정할 수 있습니다."
 
-#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:11
+#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:12
 #, javascript-format
 msgid "Set %s as a spellchecking dictionary"
 msgstr "%s을(를) 맞춤법 검사 사전으로 설정"
 
-#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:13
+#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:14
 msgid ""
 "Zettlr integrates with LanguageTool, a free grammar and spellchecker. You "
 "can turn it on with simple defaults."
@@ -3492,11 +3530,11 @@ msgstr ""
 "Zettlr는 무료 문법 및 맞춤법 검사기인 LanguageTool과 연동됩니다. 간단한 기본 "
 "설정으로 활성화할 수 있습니다."
 
-#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:14
+#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:15
 msgid "Activate LanguageTool (uses online service)"
 msgstr "LanguageTool 활성화(온라인 서비스 사용)"
 
-#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:15
+#: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:16
 msgid ""
 "You can choose a custom server and provide your LanguageTool username later "
 "in the settings."
@@ -3562,61 +3600,61 @@ msgstr "파일 이름"
 msgid "A unique filename"
 msgstr "고유한 파일 이름"
 
-#: source/tmp/win-preferences/App.vue.ts:59
+#: source/tmp/win-preferences/App.vue.ts:78
 #, javascript-format
 msgid "No results for \"%s\""
 msgstr "\"%s\"에 대한 결과 없음"
 
-#: source/tmp/win-preferences/App.vue.ts:144
+#: source/tmp/win-preferences/App.vue.ts:163
 #: source/tmp/win-project-properties/App.vue.ts:62
 msgid "General"
 msgstr "일반"
 
-#: source/tmp/win-preferences/App.vue.ts:149
+#: source/tmp/win-preferences/App.vue.ts:168
 #: source/win-preferences/schema/advanced.ts:67
 msgid "Appearance"
 msgstr "모양"
 
-#: source/tmp/win-preferences/App.vue.ts:154
+#: source/tmp/win-preferences/App.vue.ts:173
 msgid "File Manager"
 msgstr "파일 관리자"
 
-#: source/tmp/win-preferences/App.vue.ts:159
+#: source/tmp/win-preferences/App.vue.ts:178
 msgid "Editor"
 msgstr "편집기"
 
-#: source/tmp/win-preferences/App.vue.ts:164
+#: source/tmp/win-preferences/App.vue.ts:183
 #: source/win-preferences/schema/spellchecking.ts:26
 msgid "Spellchecking"
 msgstr "맞춤법 검사"
 
-#: source/tmp/win-preferences/App.vue.ts:169
+#: source/tmp/win-preferences/App.vue.ts:188
 #: source/win-preferences/schema/autocorrect.ts:22
 msgid "Autocorrect"
 msgstr "자동 고침"
 
-#: source/tmp/win-preferences/App.vue.ts:179
+#: source/tmp/win-preferences/App.vue.ts:198
 msgid "Shortcuts"
 msgstr ""
 
-#: source/tmp/win-preferences/App.vue.ts:184
+#: source/tmp/win-preferences/App.vue.ts:203
 msgid "Zettelkasten"
 msgstr "제텔카스텐"
 
-#: source/tmp/win-preferences/App.vue.ts:194
+#: source/tmp/win-preferences/App.vue.ts:213
 msgid "Import and Export"
 msgstr "가져오기 및 내보내기"
 
-#: source/tmp/win-preferences/App.vue.ts:199
+#: source/tmp/win-preferences/App.vue.ts:218
 msgid "Advanced"
 msgstr "고급"
 
-#: source/tmp/win-preferences/App.vue.ts:208
+#: source/tmp/win-preferences/App.vue.ts:227
 #, javascript-format
 msgid "Searching: %s"
 msgstr "검색 중: %s"
 
-#: source/tmp/win-preferences/App.vue.ts:212
+#: source/tmp/win-preferences/App.vue.ts:231
 msgid "Preferences"
 msgstr "환경 설정"
 
@@ -4065,8 +4103,8 @@ msgstr "호스트 이름"
 #: source/win-preferences/schema/advanced.ts:305
 #: source/win-preferences/schema/advanced.ts:322
 #: source/win-preferences/schema/autocorrect.ts:53
-#: source/win-preferences/schema/spellchecking.ts:42
-#: source/win-preferences/schema/spellchecking.ts:233
+#: source/win-preferences/schema/spellchecking.ts:41
+#: source/win-preferences/schema/spellchecking.ts:232
 msgid "Filter"
 msgstr "필터"
 
@@ -4086,10 +4124,26 @@ msgid "Protocol"
 msgstr ""
 
 #: source/win-preferences/schema/advanced.ts:327
+msgid "Miscellaneous security-related options"
+msgstr ""
+
+#: source/win-preferences/schema/advanced.ts:334
+msgid "Always connect to remote files"
+msgstr ""
+
+#: source/win-preferences/schema/advanced.ts:335
+msgid ""
+"On Windows, local file paths and network resources look very similar. Zettlr "
+"tries to determine whether a path on Windows actually points to a remote "
+"file, and asks you for confirmation before connecting. Check this checkbox "
+"to automatically connect to remote resources."
+msgstr ""
+
+#: source/win-preferences/schema/advanced.ts:341
 msgid "Watchdog polling"
 msgstr "Watchdog 폴링"
 
-#: source/win-preferences/schema/advanced.ts:328
+#: source/win-preferences/schema/advanced.ts:342
 msgid ""
 "In rare instances, Zettlr may be unable to check for changes to your files. "
 "In that case, you can try activating watchdog polling. Do not use this "
@@ -4099,27 +4153,27 @@ msgstr ""
 "폴링을 활성화해 보세요. 꼭 필요한 경우가 아니면 이 옵션을 사용하지 마세요. 폴"
 "링은 매우 느리고 리소스를 많이 사용합니다."
 
-#: source/win-preferences/schema/advanced.ts:334
+#: source/win-preferences/schema/advanced.ts:348
 msgid "Activate watchdog polling"
 msgstr "watchdog 폴링 활성화"
 
-#: source/win-preferences/schema/advanced.ts:339
+#: source/win-preferences/schema/advanced.ts:353
 msgid "Time to wait before writing a file is considered done (in ms)"
 msgstr "파일 쓰기가 완료된 것으로 간주하기 전에 대기할 시간 (밀리초)"
 
-#: source/win-preferences/schema/advanced.ts:346
+#: source/win-preferences/schema/advanced.ts:360
 msgid "Deleting items"
 msgstr "항목 삭제"
 
-#: source/win-preferences/schema/advanced.ts:352
+#: source/win-preferences/schema/advanced.ts:366
 msgid "Delete items irreversibly if moving them to trash fails"
 msgstr "휴지통으로 이동하지 못하면 항목을 영구 삭제"
 
-#: source/win-preferences/schema/advanced.ts:358
+#: source/win-preferences/schema/advanced.ts:372
 msgid "Debug mode"
 msgstr "디버그 모드"
 
-#: source/win-preferences/schema/advanced.ts:364
+#: source/win-preferences/schema/advanced.ts:378
 msgid "Enable debug mode"
 msgstr "디버그 모드 활성화"
 
@@ -5042,24 +5096,32 @@ msgstr ""
 "맞춤법 검사기는 단어의 철자 오류를 확인합니다. Hunspell 호환 사전을 사용합니"
 "다."
 
-#: source/win-preferences/schema/spellchecking.ts:36
+#: source/win-preferences/schema/spellchecking.ts:35
 msgid "Active"
 msgstr "활성"
 
-#: source/win-preferences/schema/spellchecking.ts:36
+#: source/win-preferences/schema/spellchecking.ts:35
 msgid "Language"
 msgstr "언어"
 
-#: source/win-preferences/schema/spellchecking.ts:37
+#: source/win-preferences/schema/spellchecking.ts:35
+msgid "Foldername"
+msgstr ""
+
+#: source/win-preferences/schema/spellchecking.ts:35
+msgid "Location"
+msgstr ""
+
+#: source/win-preferences/schema/spellchecking.ts:36
 msgid ""
 "Select the languages for which you want to enable automatic spell checking."
 msgstr "자동 맞춤법 ​​검사를 활성화할 언어를 선택하십시오."
 
-#: source/win-preferences/schema/spellchecking.ts:48
+#: source/win-preferences/schema/spellchecking.ts:47
 msgid "Install Dictionaries"
 msgstr "사전 설치"
 
-#: source/win-preferences/schema/spellchecking.ts:49
+#: source/win-preferences/schema/spellchecking.ts:48
 msgid ""
 "You can install new Hunspell-compatible dictionaries by placing them in the "
 "dictionary folder. Click the button below to open the dictionary folder. For "
@@ -5068,31 +5130,31 @@ msgstr ""
 "새 Hunspell 호환 사전을 사전 폴더에 넣어 설치할 수 있습니다. 아래 버튼을 클릭"
 "해 사전 폴더를 여세요. 자세한 내용은 설명서를 참조하세요."
 
-#: source/win-preferences/schema/spellchecking.ts:54
+#: source/win-preferences/schema/spellchecking.ts:53
 msgid "Open dictionary folder"
 msgstr "사전 폴더 열기"
 
-#: source/win-preferences/schema/spellchecking.ts:64
+#: source/win-preferences/schema/spellchecking.ts:63
 msgid "User Dictionary"
 msgstr "사용자 사전"
 
-#: source/win-preferences/schema/spellchecking.ts:65
+#: source/win-preferences/schema/spellchecking.ts:64
 msgid "Manage your user dictionary here."
 msgstr "여기에서 사용자 사전을 관리합니다."
 
-#: source/win-preferences/schema/spellchecking.ts:72
+#: source/win-preferences/schema/spellchecking.ts:71
 msgid "Dictionary entry"
 msgstr "사전 항목"
 
-#: source/win-preferences/schema/spellchecking.ts:75
+#: source/win-preferences/schema/spellchecking.ts:74
 msgid "Search for entries …"
 msgstr "항목 검색…"
 
-#: source/win-preferences/schema/spellchecking.ts:81
+#: source/win-preferences/schema/spellchecking.ts:80
 msgid "LanguageTool"
 msgstr "LanguageTool"
 
-#: source/win-preferences/schema/spellchecking.ts:82
+#: source/win-preferences/schema/spellchecking.ts:81
 msgid ""
 "LanguageTool can check your texts for typos, grammatical, and stylistic "
 "issues. By default, LanguageTool sends your texts to the official servers. "
@@ -5101,31 +5163,31 @@ msgstr ""
 "LanguageTool은 텍스트의 오타, 문법 및 문체 문제를 검사할 수 있습니다. 기본적"
 "으로 텍스트를 공식 서버로 전송하며, 직접 서버를 운영할 수도 있습니다."
 
-#: source/win-preferences/schema/spellchecking.ts:93
+#: source/win-preferences/schema/spellchecking.ts:92
 msgid "Strictness"
 msgstr "엄격도"
 
-#: source/win-preferences/schema/spellchecking.ts:96
+#: source/win-preferences/schema/spellchecking.ts:95
 msgid "Standard"
 msgstr "표준"
 
-#: source/win-preferences/schema/spellchecking.ts:97
+#: source/win-preferences/schema/spellchecking.ts:96
 msgid "Picky"
 msgstr "엄격"
 
-#: source/win-preferences/schema/spellchecking.ts:106
+#: source/win-preferences/schema/spellchecking.ts:105
 msgid "Select your native language"
 msgstr "모국어 선택"
 
-#: source/win-preferences/schema/spellchecking.ts:112
+#: source/win-preferences/schema/spellchecking.ts:111
 msgid "Not set"
 msgstr "설정되지 않음"
 
-#: source/win-preferences/schema/spellchecking.ts:121
+#: source/win-preferences/schema/spellchecking.ts:120
 msgid "Preferred Language Variants"
 msgstr "선호 언어 변형"
 
-#: source/win-preferences/schema/spellchecking.ts:126
+#: source/win-preferences/schema/spellchecking.ts:125
 msgid ""
 "LanguageTool cannot distinguish certain language's variants. These settings "
 "will nudge LanguageTool to auto-detect your preferred variant of these "
@@ -5134,39 +5196,39 @@ msgstr ""
 "LanguageTool은 일부 언어의 변형을 구분하지 못합니다. 이 설정을 사용하면 선호"
 "하는 언어 변형을 자동 감지하도록 유도할 수 있습니다."
 
-#: source/win-preferences/schema/spellchecking.ts:131
+#: source/win-preferences/schema/spellchecking.ts:130
 msgid "Interpret English as"
 msgstr "영어 해석 기준"
 
-#: source/win-preferences/schema/spellchecking.ts:144
+#: source/win-preferences/schema/spellchecking.ts:143
 msgid "Interpret German as"
 msgstr "독일어 해석 기준"
 
-#: source/win-preferences/schema/spellchecking.ts:154
+#: source/win-preferences/schema/spellchecking.ts:153
 msgid "Interpret Portuguese as"
 msgstr "포르투갈어 해석 기준"
 
-#: source/win-preferences/schema/spellchecking.ts:165
+#: source/win-preferences/schema/spellchecking.ts:164
 msgid "Interpret Catalan as"
 msgstr "카탈루냐어 해석 기준"
 
-#: source/win-preferences/schema/spellchecking.ts:174
+#: source/win-preferences/schema/spellchecking.ts:173
 msgid "LanguageTool Provider"
 msgstr "LanguageTool 제공자"
 
-#: source/win-preferences/schema/spellchecking.ts:178
+#: source/win-preferences/schema/spellchecking.ts:177
 msgid "Custom server"
 msgstr "사용자 지정 서버"
 
-#: source/win-preferences/schema/spellchecking.ts:185
+#: source/win-preferences/schema/spellchecking.ts:184
 msgid "Custom server address"
 msgstr "사용자 지정 서버 주소"
 
-#: source/win-preferences/schema/spellchecking.ts:194
+#: source/win-preferences/schema/spellchecking.ts:193
 msgid "LanguageTool Premium"
 msgstr "LanguageTool Premium"
 
-#: source/win-preferences/schema/spellchecking.ts:199
+#: source/win-preferences/schema/spellchecking.ts:198
 msgid ""
 "Zettlr will ignore the \"LanguageTool provider\" settings if you enter any "
 "credentials here."
@@ -5174,38 +5236,38 @@ msgstr ""
 "여기에 자격 증명을 입력하면 Zettlr는 \"LanguageTool 제공자\" 설정을 무시합니"
 "다."
 
-#: source/win-preferences/schema/spellchecking.ts:203
+#: source/win-preferences/schema/spellchecking.ts:202
 msgid "LanguageTool Username"
 msgstr "LanguageTool 사용자 이름"
 
-#: source/win-preferences/schema/spellchecking.ts:210
+#: source/win-preferences/schema/spellchecking.ts:209
 msgid "LanguageTool API key"
 msgstr "LanguageTool API 키"
 
-#: source/win-preferences/schema/spellchecking.ts:218
+#: source/win-preferences/schema/spellchecking.ts:217
 msgid "LanguageTool: Disabled rules"
 msgstr "LanguageTool: 비활성화된 규칙"
 
-#: source/win-preferences/schema/spellchecking.ts:219
+#: source/win-preferences/schema/spellchecking.ts:218
 msgid ""
 "These are LanguageTool rules that you have disabled. You can re-enable them "
 "here."
 msgstr ""
 "비활성화한 LanguageTool 규칙입니다. 여기에서 다시 활성화할 수 있습니다."
 
-#: source/win-preferences/schema/spellchecking.ts:227
+#: source/win-preferences/schema/spellchecking.ts:226
 msgid "Rule ID"
 msgstr "규칙 ID"
 
-#: source/win-preferences/schema/spellchecking.ts:227
+#: source/win-preferences/schema/spellchecking.ts:226
 msgid "Category"
 msgstr "범주"
 
-#: source/win-preferences/schema/spellchecking.ts:230
+#: source/win-preferences/schema/spellchecking.ts:229
 msgid "Re-enable"
 msgstr "다시 활성화"
 
-#: source/win-preferences/schema/spellchecking.ts:235
+#: source/win-preferences/schema/spellchecking.ts:234
 msgid "No ignored rules."
 msgstr "무시된 규칙이 없습니다."
 
@@ -5291,6 +5353,15 @@ msgstr ""
 #: source/win-preferences/schema/zettelkasten.ts:98
 msgid "Path to folder"
 msgstr "폴더 경로"
+
+#~ msgid "Save changes"
+#~ msgstr "변경 사항 저장"
+
+#~ msgid "Discard changes"
+#~ msgstr "변경 사항 버리기"
+
+#~ msgid "There are unsaved changes. Do you want to save or discard them?"
+#~ msgstr "저장하지 않은 변경 사항이 있습니다. 저장하거나 버리시겠습니까?"
 
 #, javascript-format
 #~ msgid "An update to version %s is available!"
