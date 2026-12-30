@@ -21,12 +21,12 @@ msgstr ""
 #: source/app/app-service-container.ts:180
 #, javascript-format
 msgid "Indexing %s…"
-msgstr ""
+msgstr "正在索引 %s…"
 
 #: source/app/app-service-container.ts:302
 #, javascript-format
 msgid "Booting %s…"
-msgstr ""
+msgstr "正在启动 %s…"
 
 #: source/app/service-providers/citeproc/index.ts:284
 #: source/app/service-providers/citeproc/index.ts:462
@@ -35,21 +35,21 @@ msgstr "无法加载引文数据库"
 
 #: source/app/service-providers/citeproc/index.ts:359
 msgid "Loading database"
-msgstr ""
+msgstr "正在加载数据库"
 
 #: source/app/service-providers/citeproc/index.ts:360
 #, javascript-format
 msgid "Loading database %s"
-msgstr ""
+msgstr "正在加载数据库 %s"
 
 #: source/app/service-providers/citeproc/index.ts:364
 msgid "Database loaded"
-msgstr ""
+msgstr "数据库已加载"
 
 #: source/app/service-providers/citeproc/index.ts:365
 #, javascript-format
 msgid "Database %s has been loaded. It contains %s items."
-msgstr ""
+msgstr "数据库 %s 已加载，共包含 %s 个条目。"
 
 #: source/app/service-providers/citeproc/index.ts:449
 msgid "Changes to the library file detected. Reloading …"
@@ -142,53 +142,53 @@ msgstr "导出项目"
 #: source/app/service-providers/commands/dir-project-export.ts:200
 #, javascript-format
 msgid "Exporting project \"%s\""
-msgstr ""
+msgstr "正在导出项目“%s”"
 
 #: source/app/service-providers/commands/dir-project-export.ts:162
 #: source/app/service-providers/commands/dir-project-export.ts:201
 #: source/app/service-providers/commands/export.ts:67
 #, javascript-format
 msgid "Exporting using custom command %s"
-msgstr ""
+msgstr "正在使用自定义命令 %s 导出"
 
 #: source/app/service-providers/commands/dir-project-export.ts:169
 #, javascript-format
 msgid "Project export failed: %s"
-msgstr ""
+msgstr "项目导出失败：%s"
 
 #: source/app/service-providers/commands/dir-project-export.ts:179
 #: source/app/service-providers/commands/dir-project-export.ts:249
 #: source/app/service-providers/commands/dir-project-export.ts:272
 #, javascript-format
 msgid "Could not export project \"%s\"."
-msgstr ""
+msgstr "无法导出项目“%s”。"
 
 #: source/app/service-providers/commands/dir-project-export.ts:180
 #, javascript-format
 msgid "Export with command %s was unsuccessful: %s."
-msgstr ""
+msgstr "使用命令 %s 导出失败：%s。"
 
 #. Error
 #: source/app/service-providers/commands/dir-project-export.ts:247
 #, javascript-format
 msgid "Export failed: %s"
-msgstr ""
+msgstr "导出失败：%s"
 
 #: source/app/service-providers/commands/dir-project-export.ts:250
 #: source/app/service-providers/commands/dir-project-export.ts:273
 #, javascript-format
 msgid "Export with profile %s was unsuccessful: %s."
-msgstr ""
+msgstr "使用配置文件 %s 导出失败：%s。"
 
 #: source/app/service-providers/commands/dir-project-export.ts:257
 #, javascript-format
 msgid "Project \"%s\" has been exported."
-msgstr ""
+msgstr "项目“%s”已导出。"
 
 #: source/app/service-providers/commands/dir-project-export.ts:258
 #, javascript-format
 msgid "Project has been exported to %s."
-msgstr ""
+msgstr "项目已导出至 %s。"
 
 #: source/app/service-providers/commands/dir-rename.ts:73
 msgid "Could not rename file"
@@ -201,7 +201,7 @@ msgstr "重命名文件时发生了错误。"
 #: source/app/service-providers/commands/export.ts:67
 #, javascript-format
 msgid "Exporting file \"%s\""
-msgstr ""
+msgstr "正在导出文件“%s”"
 
 #: source/app/service-providers/commands/export.ts:75
 #: source/app/service-providers/commands/export.ts:206
@@ -215,7 +215,7 @@ msgstr "导出时发生错误: %s"
 
 #: source/app/service-providers/commands/export.ts:81
 msgid "Exported file successfully."
-msgstr ""
+msgstr "文件导出成功。"
 
 #: source/app/service-providers/commands/export.ts:149
 msgid "Choose export destination"
@@ -237,27 +237,27 @@ msgstr "保存"
 #: source/app/service-providers/commands/export.ts:173
 #, javascript-format
 msgid "Exporting file %s"
-msgstr ""
+msgstr "正在导出文件 %s"
 
 #: source/app/service-providers/commands/export.ts:173
 #, javascript-format
 msgid "Exporting using profile %s"
-msgstr ""
+msgstr "正在使用配置文件 %s 导出"
 
 #: source/app/service-providers/commands/export.ts:182
 #, javascript-format
 msgid "Exported to %s"
-msgstr ""
+msgstr "已导出至 %s"
 
 #: source/app/service-providers/commands/export.ts:184
 #, javascript-format
 msgid "File %s has been exported"
-msgstr ""
+msgstr "文件 %s 已导出"
 
 #: source/app/service-providers/commands/export.ts:185
 #, javascript-format
 msgid "File has been exported to %s"
-msgstr ""
+msgstr "文件已导出至 %s"
 
 #: source/app/service-providers/commands/export.ts:207
 #, javascript-format
@@ -423,7 +423,7 @@ msgstr "有多个配置可用于导入 %s. 请选择其中之一."
 
 #: source/app/service-providers/commands/language-tool.ts:332
 msgid "Forbidden (are your credentials correct?)"
-msgstr ""
+msgstr "禁止访问（凭据是否正确？）"
 
 #: source/app/service-providers/commands/language-tool.ts:334
 msgid "Document too long"
@@ -431,11 +431,11 @@ msgstr "文档太长了"
 
 #: source/app/service-providers/commands/language-tool.ts:337
 msgid "Server error"
-msgstr ""
+msgstr "服务器错误"
 
 #: source/app/service-providers/commands/language-tool.ts:339
 msgid "Client error"
-msgstr ""
+msgstr "客户端错误"
 
 #: source/app/service-providers/commands/language-tool.ts:344
 msgid "offline"
@@ -633,20 +633,20 @@ msgstr "无法保存文件 %s：%s"
 #. cache is cleared on startup.
 #: source/app/service-providers/fsal/index.ts:295
 msgid "Indexing files"
-msgstr ""
+msgstr "正在索引文件"
 
 #: source/app/service-providers/fsal/index.ts:295
 msgid "Discovering paths to index…"
-msgstr ""
+msgstr "正在查找要索引的路径…"
 
 #: source/app/service-providers/fsal/index.ts:330
 #, javascript-format
 msgid "Indexing %s paths…"
-msgstr ""
+msgstr "正在索引 %s 个路径…"
 
 #: source/app/service-providers/fsal/index.ts:349
 msgid "Indexing complete."
-msgstr ""
+msgstr "索引完成。"
 
 #: source/app/service-providers/menu/menu.darwin.ts:43
 #: source/app/service-providers/menu/menu.win32.ts:44
@@ -1085,18 +1085,18 @@ msgstr "检查更新时发生了错误。%s: %s"
 
 #: source/app/service-providers/updates/index.ts:399
 msgid "Zettlr: Update available"
-msgstr ""
+msgstr "Zettlr：有可用更新"
 
 #: source/app/service-providers/updates/index.ts:400
 #, javascript-format
 msgid "An update to Zettlr version %s is available."
-msgstr ""
+msgstr "Zettlr 新版本 %s 已可用。"
 
 #: source/app/service-providers/updates/index.ts:401
 msgid ""
 "Please update Zettlr at your earliest convenience. You can open the updater "
 "now, or update later."
-msgstr ""
+msgstr "请尽早更新 Zettlr。您可以现在打开更新程序，也可以稍后更新。"
 
 #: source/app/service-providers/updates/index.ts:403
 msgid "Open updater"
@@ -1131,11 +1131,11 @@ msgstr "无法检查最新版本 %s: %s"
 #: source/app/service-providers/updates/index.ts:450
 #, javascript-format
 msgid "Could not check for updates: %s"
-msgstr ""
+msgstr "无法检查更新：%s"
 
 #: source/app/service-providers/updates/index.ts:465
 msgid "Could not check for updates: Server has sent invalid data"
-msgstr ""
+msgstr "无法检查更新：服务器发送了无效数据"
 
 #: source/app/service-providers/updates/index.ts:543
 msgid "The SHA256 checksums file seems to be missing for this release."
@@ -1228,12 +1228,12 @@ msgstr "打开项目文件夹"
 
 #: source/app/util/attach-app-navigation-handlers.ts:52
 msgid "Open link?"
-msgstr ""
+msgstr "打开链接？"
 
 #: source/app/util/attach-app-navigation-handlers.ts:53
 #, javascript-format
 msgid "This link uses the protocol \"%s\". Do you want to open this link?"
-msgstr ""
+msgstr "此链接使用“%s”协议。要打开此链接吗？"
 
 #: source/app/util/attach-app-navigation-handlers.ts:57
 #: source/common/modules/markdown-editor/context-menu/link-image-menu.ts:105
@@ -1244,7 +1244,7 @@ msgstr "打开链接"
 #: source/app/util/attach-app-navigation-handlers.ts:62
 #, javascript-format
 msgid "Always open links using \"%s\""
-msgstr ""
+msgstr "始终使用“%s”打开链接"
 
 #: source/common/modules/markdown-editor/autocomplete/code-blocks.ts:42
 msgid "No highlighting"
@@ -1282,7 +1282,7 @@ msgstr "斜体"
 
 #: source/common/modules/markdown-editor/context-menu/insert-items.ts:22
 msgid "Insert"
-msgstr ""
+msgstr "插入"
 
 #: source/common/modules/markdown-editor/context-menu/insert-items.ts:27
 #: source/common/modules/markdown-editor/table-editor/context-menu.ts:40
@@ -1349,7 +1349,7 @@ msgstr "变换"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:50
 msgid "Zap gremlins"
-msgstr ""
+msgstr "清除异常字符"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:56
 #: source/win-preferences/schema/shortcuts.ts:201
@@ -1369,7 +1369,7 @@ msgstr "将引号转换成斜体"
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:74
 #: source/win-preferences/schema/shortcuts.ts:222
 msgid "Remove excess line breaks"
-msgstr ""
+msgstr "删除多余换行"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:83
 #: source/win-preferences/schema/shortcuts.ts:229
@@ -1379,7 +1379,7 @@ msgstr "使用直引号"
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:89
 #: source/win-preferences/schema/shortcuts.ts:236
 msgid "Convert quotes to Magic Quotes"
-msgstr ""
+msgstr "将引号转换为 Magic Quotes"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:95
 #: source/win-preferences/schema/shortcuts.ts:243
@@ -1399,12 +1399,12 @@ msgstr "将单引号转换成双引号"
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:116
 #: source/win-preferences/schema/shortcuts.ts:264
 msgid "Emdash — Add spaces around"
-msgstr ""
+msgstr "破折号 — 在两侧添加空格"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:122
 #: source/win-preferences/schema/shortcuts.ts:271
 msgid "Emdash — Remove spaces around"
-msgstr ""
+msgstr "破折号 — 删除两侧空格"
 
 #: source/common/modules/markdown-editor/context-menu/transform-items.ts:131
 #: source/win-preferences/schema/shortcuts.ts:278
@@ -1418,7 +1418,7 @@ msgstr "转换成标题大小写格式"
 
 #: source/common/modules/markdown-editor/linters/language-tool.ts:403
 msgid "Disable Rule"
-msgstr ""
+msgstr "禁用规则"
 
 #: source/common/modules/markdown-editor/linters/spellcheck.ts:149
 msgid "Spelling mistake"
@@ -1481,15 +1481,15 @@ msgstr "阅读模式 (%s)"
 #: source/common/modules/markdown-editor/renderers/render-admonitions.ts:93
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:95
 msgid "Note"
-msgstr ""
+msgstr "注意"
 
 #: source/common/modules/markdown-editor/renderers/render-admonitions.ts:89
 msgid "Tip"
-msgstr ""
+msgstr "提示"
 
 #: source/common/modules/markdown-editor/renderers/render-admonitions.ts:90
 msgid "Important"
-msgstr ""
+msgstr "重要"
 
 #: source/common/modules/markdown-editor/renderers/render-admonitions.ts:91
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:69
@@ -1498,7 +1498,7 @@ msgstr "警告"
 
 #: source/common/modules/markdown-editor/renderers/render-admonitions.ts:92
 msgid "Caution"
-msgstr ""
+msgstr "谨慎"
 
 #: source/common/modules/markdown-editor/renderers/render-images.ts:165
 #, javascript-format
@@ -1520,7 +1520,7 @@ msgstr "渲染 mermaid 图 ..."
 
 #: source/common/modules/markdown-editor/statusbar/diagnostics.ts:46
 msgid "Toggle diagnostics panel"
-msgstr ""
+msgstr "显示/隐藏诊断面板"
 
 #: source/common/modules/markdown-editor/statusbar/language-tool.ts:144
 msgid "Detect automatically"
@@ -1726,7 +1726,7 @@ msgstr "阿斯图里亚斯"
 
 #: source/common/util/map-lang-code.ts:36
 msgid "Azerbaijani"
-msgstr ""
+msgstr "阿塞拜疆语"
 
 #: source/common/util/map-lang-code.ts:37
 msgid "Belarus"
@@ -2129,7 +2129,7 @@ msgstr "当前文件夹"
 #: source/tmp/common/vue/IrisIndicator.vue.ts:40
 #: source/tmp/win-main/App.vue.ts:461
 msgid "Show tasks"
-msgstr ""
+msgstr "显示任务"
 
 #: source/tmp/common/vue/form/elements/ColorControl.vue.ts:35
 #: source/tmp/common/vue/form/elements/NumberControl.vue.ts:40
@@ -2162,33 +2162,33 @@ msgstr "删除"
 
 #: source/tmp/common/vue/form/elements/ListControl.vue.ts:118
 msgid "No records."
-msgstr ""
+msgstr "无记录。"
 
 #: source/tmp/common/vue/form/elements/SelectableList.vue.ts:50
 msgid "New item"
-msgstr ""
+msgstr "新建条目"
 
 #: source/tmp/common/vue/form/elements/SelectableList.vue.ts:53
 msgid "No items"
-msgstr ""
+msgstr "无条目"
 
 #: source/tmp/common/vue/form/elements/ShortcutCaptureControl.vue.ts:44
 msgid "unassigned"
-msgstr ""
+msgstr "未分配"
 
 #: source/tmp/common/vue/form/elements/ShortcutCaptureControl.vue.ts:45
 #, javascript-format
 msgid "Default: %s"
-msgstr ""
+msgstr "默认：%s"
 
 #: source/tmp/common/vue/form/elements/ShortcutCaptureControl.vue.ts:49
 msgid "Recording…"
-msgstr ""
+msgstr "正在录制…"
 
 #: source/tmp/common/vue/form/elements/ShortcutCaptureControl.vue.ts:54
 #, javascript-format
 msgid "This shortcut conflicts with: %s"
-msgstr ""
+msgstr "此快捷键与以下冲突：%s"
 
 #: source/tmp/win-about/App.vue.ts:41
 msgid "Other projects"
@@ -2247,7 +2247,7 @@ msgstr ""
 
 #: source/tmp/win-about/General-Tab.vue.ts:25
 msgid "View the Privacy Policy by LanguageTooler GmbH"
-msgstr ""
+msgstr "查看 LanguageTooler GmbH 的隐私政策"
 
 #: source/tmp/win-about/Projects-Tab.vue.ts:19
 msgid "Zettlr also makes use of these projects:"
@@ -2279,7 +2279,7 @@ msgstr "自定义CSS"
 #: source/tmp/win-assets/CustomCSS.vue.ts:24
 msgid ""
 "Here you can override the styles of Zettlr to customise it even further."
-msgstr ""
+msgstr "在这里，您可以覆盖 Zettlr 的样式，进一步自定义它。"
 
 #: source/tmp/win-assets/CustomCSS.vue.ts:25
 msgid ""
@@ -2324,7 +2324,7 @@ msgstr "此配置无效. 其中可能包含错误, 或者缺少 writer/reader �
 
 #: source/tmp/win-assets/DefaultsTab.vue.ts:59
 msgid "Open defaults folder"
-msgstr ""
+msgstr "打开默认配置文件夹"
 
 #: source/tmp/win-assets/DefaultsTab.vue.ts:60
 msgid "Edit the default settings for imports or exports here."
@@ -2332,7 +2332,7 @@ msgstr "编辑导入或导出的默认设置"
 
 #: source/tmp/win-assets/FilterTab.vue.ts:28
 msgid "No filter selected."
-msgstr ""
+msgstr "未选择筛选器。"
 
 #: source/tmp/win-assets/FilterTab.vue.ts:29
 msgid ""
@@ -2342,7 +2342,7 @@ msgstr "这个过滤器是受保护的。其被移除或重命名后，将会恢
 
 #: source/tmp/win-assets/FilterTab.vue.ts:31
 msgid "Rename filter"
-msgstr ""
+msgstr "重命名筛选器"
 
 #: source/tmp/win-assets/FilterTab.vue.ts:32
 msgid "Lua filters allow customization of your Pandoc exports."
@@ -2507,7 +2507,7 @@ msgstr "只以下搜索目录"
 
 #: source/tmp/win-main/GlobalSearch.vue.ts:62
 msgid "Case insensitive"
-msgstr ""
+msgstr "不区分大小写"
 
 #: source/tmp/win-main/GlobalSearch.vue.ts:63
 msgid "Choose directory…"
@@ -2528,7 +2528,7 @@ msgstr "切换搜索结果"
 
 #: source/tmp/win-main/GlobalSearch.vue.ts:68
 msgid "No results for your search."
-msgstr ""
+msgstr "未找到搜索结果。"
 
 #: source/tmp/win-main/GlobalSearch.vue.ts:78
 #: source/win-main/file-manager/util/file-item-context.ts:30
@@ -2542,11 +2542,11 @@ msgstr "%s 个匹配项在 %s 个文件中被发现"
 
 #: source/tmp/win-main/PopoverDocInfo.vue.ts:21
 msgid "Document"
-msgstr ""
+msgstr "文档"
 
 #: source/tmp/win-main/PopoverDocInfo.vue.ts:22
 msgid "Selections"
-msgstr ""
+msgstr "选区"
 
 #: source/tmp/win-main/PopoverDocInfo.vue.ts:23
 msgid "words"
@@ -2595,31 +2595,31 @@ msgstr "命令"
 
 #: source/tmp/win-main/PopoverLRT.vue.ts:18
 msgid "Clear finished tasks"
-msgstr ""
+msgstr "清除已完成的任务"
 
 #: source/tmp/win-main/PopoverPandoc.vue.ts:35
 msgid "#identifier"
-msgstr ""
+msgstr "#identifier"
 
 #: source/tmp/win-main/PopoverPandoc.vue.ts:38
 msgid ".classes"
-msgstr ""
+msgstr ".classes"
 
 #: source/tmp/win-main/PopoverPandoc.vue.ts:41
 msgid "key=value"
-msgstr ""
+msgstr "key=value"
 
 #: source/tmp/win-main/PopoverPandoc.vue.ts:43
 msgid "div"
-msgstr ""
+msgstr "div"
 
 #: source/tmp/win-main/PopoverPandoc.vue.ts:46
 msgid "Div"
-msgstr ""
+msgstr "Div"
 
 #: source/tmp/win-main/PopoverPandoc.vue.ts:47
 msgid "Span"
-msgstr ""
+msgstr "Span"
 
 #: source/tmp/win-main/PopoverPomodoro.vue.ts:24
 msgid "Start"
@@ -2680,7 +2680,7 @@ msgstr "更多数据"
 #: source/tmp/win-main/PopoverTable.vue.ts:30
 #, javascript-format
 msgid "Table size: %s × %s"
-msgstr ""
+msgstr "表格大小：%s × %s"
 
 #: source/tmp/win-main/PopoverTags.vue.ts:39
 #: source/win-preferences/schema/spellchecking.ts:227
@@ -2844,19 +2844,19 @@ msgstr "逆序"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:61
 msgid "Cog"
-msgstr ""
+msgstr "齿轮"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:62
 msgid "Cloud"
-msgstr ""
+msgstr "云"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:63
 msgid "Check"
-msgstr ""
+msgstr "对勾"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:64
 msgid "Times"
-msgstr ""
+msgstr "叉号"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:66
 msgid "Info"
@@ -2872,31 +2872,31 @@ msgstr "错误"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:70
 msgid "Bell"
-msgstr ""
+msgstr "铃铛"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:71
 msgid "Person"
-msgstr ""
+msgstr "人"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:72
 msgid "People"
-msgstr ""
+msgstr "人群"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:73
 msgid "Home"
-msgstr ""
+msgstr "首页"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:74
 msgid "Ban"
-msgstr ""
+msgstr "禁止"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:76
 msgid "Eye"
-msgstr ""
+msgstr "眼睛"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:77
 msgid "Eye (crossed)"
-msgstr ""
+msgstr "眼睛（划掉）"
 
 #. STATIC VARIABLES
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:78
@@ -2907,203 +2907,203 @@ msgstr "日历"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:79
 msgid "Calculator"
-msgstr ""
+msgstr "计算器"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:80
 msgid "Store"
-msgstr ""
+msgstr "商店"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:81
 msgid "Shopping bag"
-msgstr ""
+msgstr "购物袋"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:82
 msgid "Shopping cart"
-msgstr ""
+msgstr "购物车"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:83
 msgid "Factory"
-msgstr ""
+msgstr "工厂"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:84
 msgid "Heart"
-msgstr ""
+msgstr "爱心"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:85
 msgid "Heart (broken)"
-msgstr ""
+msgstr "破碎的爱心"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:86
 msgid "Bubbles"
-msgstr ""
+msgstr "多个气泡"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:87
 msgid "Bubble"
-msgstr ""
+msgstr "气泡"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:88
 msgid "Bubble (exclamation)"
-msgstr ""
+msgstr "气泡（感叹号）"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:89
 msgid "Colour Palette"
-msgstr ""
+msgstr "调色板"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:90
 msgid "Bars"
-msgstr ""
+msgstr "横条"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:91
 msgid "Thermometer"
-msgstr ""
+msgstr "温度计"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:92
 msgid "Book"
-msgstr ""
+msgstr "书"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:93
 msgid "Library"
-msgstr ""
+msgstr "图书馆"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:94
 msgid "Bug"
-msgstr ""
+msgstr "虫子"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:96
 msgid "Lightbulb"
-msgstr ""
+msgstr "灯泡"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:97
 msgid "Trash"
-msgstr ""
+msgstr "垃圾桶"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:98
 msgid "Snowflake"
-msgstr ""
+msgstr "雪花"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:99
 msgid "Asterisk"
-msgstr ""
+msgstr "星号"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:100
 msgid "Key"
-msgstr ""
+msgstr "钥匙"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:101
 msgid "Bolt"
-msgstr ""
+msgstr "闪电"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:102
 msgid "Wrench"
-msgstr ""
+msgstr "扳手"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:103
 msgid "Flame"
-msgstr ""
+msgstr "火焰"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:104
 msgid "Hourglass"
-msgstr ""
+msgstr "沙漏"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:105
 msgid "Briefcase"
-msgstr ""
+msgstr "公文包"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:106
 msgid "Tools"
-msgstr ""
+msgstr "工具"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:107
 msgid "Moon"
-msgstr ""
+msgstr "月亮"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:108
 msgid "Sun"
-msgstr ""
+msgstr "太阳"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:109
 msgid "Tree"
-msgstr ""
+msgstr "树"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:110
 msgid "Circle (dot)"
-msgstr ""
+msgstr "圆圈（圆点）"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:111
 msgid "Circle"
-msgstr ""
+msgstr "圆圈"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:112
 msgid "Video camera"
-msgstr ""
+msgstr "摄像机"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:113
 msgid "Film strip"
-msgstr ""
+msgstr "胶片"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:114
 msgid "Microphone"
-msgstr ""
+msgstr "麦克风"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:115
 msgid "Crown"
-msgstr ""
+msgstr "皇冠"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:116
 msgid "Star"
-msgstr ""
+msgstr "星星"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:117
 msgid "Flag"
-msgstr ""
+msgstr "旗帜"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:118
 msgid "Envelope"
-msgstr ""
+msgstr "信封"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:119
 msgid "Airplane"
-msgstr ""
+msgstr "飞机"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:120
 msgid "Happy emoji"
-msgstr ""
+msgstr "开心表情"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:121
 msgid "Neutral emoji"
-msgstr ""
+msgstr "中性表情"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:122
 msgid "Sad emoji"
-msgstr ""
+msgstr "难过表情"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:123
 msgid "Thumbs up"
-msgstr ""
+msgstr "竖大拇指"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:124
 msgid "Thumbs down"
-msgstr ""
+msgstr "大拇指向下"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:125
 msgid "Map"
-msgstr ""
+msgstr "地图"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:126
 msgid "Compass"
-msgstr ""
+msgstr "指南针"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:127
 msgid "Map marker"
-msgstr ""
+msgstr "地图标记"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:128
 msgid "Flask"
-msgstr ""
+msgstr "烧瓶"
 
 #: source/tmp/win-main/file-manager/util/PopoverDirProps.vue.ts:129
 msgid "CD/DVD"
-msgstr ""
+msgstr "CD/DVD"
 
 #: source/tmp/win-main/file-manager/util/PopoverFileProps.vue.ts:38
 msgid "Set writing target…"
@@ -3166,7 +3166,7 @@ msgstr "文件中不存在参考文献"
 #: source/tmp/win-main/sidebar/ReferencesTab.vue.ts:68
 #, javascript-format
 msgid "circa %s words"
-msgstr ""
+msgstr "约 %s 个词"
 
 #: source/tmp/win-main/sidebar/RelatedFilesTab.vue.ts:34
 msgid "No related files"
@@ -3200,11 +3200,11 @@ msgstr "Zettlr 已更新。您现在正在运行 Zettlr"
 
 #: source/tmp/win-onboarding/App.vue.ts:51
 msgid "Get started"
-msgstr ""
+msgstr "开始使用"
 
 #: source/tmp/win-onboarding/App.vue.ts:52
 msgid "See what's changed"
-msgstr ""
+msgstr "查看更新内容"
 
 #: source/tmp/win-onboarding/App.vue.ts:54
 #, javascript-format
@@ -3239,7 +3239,7 @@ msgstr "结束"
 
 #: source/tmp/win-onboarding/SupportLogos.vue.ts:4
 msgid "Support the development of Zettlr"
-msgstr ""
+msgstr "支持 Zettlr 的开发"
 
 #: source/tmp/win-onboarding/pages/CitingPage.vue.ts:7
 #: source/tmp/win-preferences/App.vue.ts:174
@@ -3251,74 +3251,74 @@ msgstr "引用"
 msgid ""
 "If you already have a library of references, you can select it here to make "
 "all your stored reference items available to Zettlr."
-msgstr ""
+msgstr "如果你已有引文数据库，可以在这里选择它，让 Zettlr 能使用你保存的所有引文条目。"
 
 #: source/tmp/win-onboarding/pages/CitingPage.vue.ts:9
 msgid "Learn how to export your Zotero library"
-msgstr ""
+msgstr "了解如何导出你的 Zotero 引文数据库"
 
 #: source/tmp/win-onboarding/pages/CitingPage.vue.ts:10
 msgid ""
 "Different academic fields have different citation styles. Here you choose "
 "which one Zettlr uses when you autocomplete citations."
-msgstr ""
+msgstr "不同学科领域有不同的引文样式。在这里选择 Zettlr 在自动补全引文时使用的样式。"
 
 #: source/tmp/win-onboarding/pages/FinishPage.vue.ts:5
 msgid "You're All Set!"
-msgstr ""
+msgstr "一切就绪！"
 
 #: source/tmp/win-onboarding/pages/FinishPage.vue.ts:6
 msgid ""
 "We wish you a great writing experience! Remember to take a look at the "
 "preferences to tweak Zettlr even more."
-msgstr ""
+msgstr "祝你写作愉快！记得看看偏好设置，进一步把 Zettlr 调整成你喜欢的样子。"
 
 #: source/tmp/win-onboarding/pages/FinishPage.vue.ts:7
 msgid ""
 "If anything comes up, and you need help, encounter a bug, or have an idea "
 "for a new feature, please get in touch with us. Zettlr is maintained by a "
 "global community of excellent volunteers who will help you out."
-msgstr ""
+msgstr "如果遇到任何问题、需要帮助、发现程序错误，或有新功能想法，请联系我们。Zettlr 由全球优秀的志愿者社区维护，他们会为你提供帮助。"
 
 #: source/tmp/win-onboarding/pages/FinishPage.vue.ts:9
 msgid "Join our Discord Server"
-msgstr ""
+msgstr "加入我们的 Discord 服务器"
 
 #: source/tmp/win-onboarding/pages/FinishPage.vue.ts:10
 msgid "Join our Community Forum"
-msgstr ""
+msgstr "加入我们的社区论坛"
 
 #: source/tmp/win-onboarding/pages/FinishPage.vue.ts:11
 msgid "View Source Code on GitHub"
-msgstr ""
+msgstr "在 GitHub 上查看源代码"
 
 #: source/tmp/win-onboarding/pages/LookAndFeelPage.vue.ts:8
 msgid "Look and Feel"
-msgstr ""
+msgstr "外观与风格"
 
 #: source/tmp/win-onboarding/pages/LookAndFeelPage.vue.ts:9
 msgid ""
 "Zettlr supports both light and dark mode. You can turn it on manually here."
-msgstr ""
+msgstr "Zettlr 支持浅色和深色模式。你可以在这里手动开启。"
 
 #: source/tmp/win-onboarding/pages/LookAndFeelPage.vue.ts:10
 msgid "Activate dark mode"
-msgstr ""
+msgstr "启用深色模式"
 
 #: source/tmp/win-onboarding/pages/LookAndFeelPage.vue.ts:11
 msgid "Do you wish to let Zettlr automatically switch to dark mode?"
-msgstr ""
+msgstr "是否希望 Zettlr 自动切换到深色模式？"
 
 #: source/tmp/win-onboarding/pages/LookAndFeelPage.vue.ts:18
 #, javascript-format
 msgid ""
 "Zettlr will turn on dark mode between %s and %s. You can adjust these times "
 "in the settings."
-msgstr ""
+msgstr "Zettlr 将在 %s 到 %s 之间开启深色模式。你可以在设置中调整这些时间。"
 
 #: source/tmp/win-onboarding/pages/LookAndFeelPage.vue.ts:21
 msgid "Do not automatically toggle light/dark mode"
-msgstr ""
+msgstr "不要自动切换浅色/深色模式"
 
 #: source/tmp/win-onboarding/pages/LookAndFeelPage.vue.ts:22
 #: source/win-preferences/schema/appearance.ts:42
@@ -3327,11 +3327,11 @@ msgstr "遵循操作系统设置"
 
 #: source/tmp/win-onboarding/pages/LookAndFeelPage.vue.ts:23
 msgid "Schedule dark mode"
-msgstr ""
+msgstr "定时开启深色模式"
 
 #: source/tmp/win-onboarding/pages/OtherFilesPage.vue.ts:8
 msgid "Images and PDFs in Zettlr"
-msgstr ""
+msgstr "Zettlr 中的图片和 PDF"
 
 #: source/tmp/win-onboarding/pages/OtherFilesPage.vue.ts:9
 msgid ""
@@ -3339,11 +3339,11 @@ msgid ""
 "to reference plots or literature directly while writing. If you do not "
 "activate this, images and PDF files will only be shown in the sidebar and "
 "open with your computer's default viewer."
-msgstr ""
+msgstr "Zettlr 可以直接在 Zettlr 中预览图片和 PDF 文件。这样你就能在写作时直接参考图表或文献。如果不启用，图片和 PDF 文件将只显示在侧边栏中，并用你电脑的默认查看器打开。"
 
 #: source/tmp/win-onboarding/pages/OtherFilesPage.vue.ts:10
 msgid "Activate Image and PDF Previews in Zettlr"
-msgstr ""
+msgstr "在 Zettlr 中启用图片和 PDF 预览"
 
 #. Just as with the navigation, we have to re-translate the page's strings
 #. once the user toggles the app lang.
@@ -3359,52 +3359,52 @@ msgstr "你会说哪种语言？"
 msgid ""
 "Based on your operating system settings, we have selected %s as the "
 "application language. If you wish, you can select a different language here."
-msgstr ""
+msgstr "根据你的操作系统设置，我们已选择 %s 作为应用语言。如果你愿意，可以在这里选择其他语言。"
 
 #: source/tmp/win-onboarding/pages/SetAppLang.vue.ts:23
 #: source/tmp/win-onboarding/pages/SetAppLang.vue.ts:29
 msgid "The changes apply from the next slide."
-msgstr ""
+msgstr "更改将从下一页起生效。"
 
 #: source/tmp/win-onboarding/pages/UpdatingPage.vue.ts:6
 msgid "Staying Up To Date"
-msgstr ""
+msgstr "保持更新"
 
 #: source/tmp/win-onboarding/pages/UpdatingPage.vue.ts:7
 msgid ""
 "Zettlr will from time to time check for updates. If you installed Zettlr via "
 "a package manager (e.g., APT or Pacman, Homebrew, or winget or chocolatey), "
 "you should turn this off."
-msgstr ""
+msgstr "Zettlr 会不时检查更新。如果你是通过包管理器（例如 APT 或 Pacman、Homebrew，或 winget 或 chocolatey）安装的 Zettlr，则应关闭此项。"
 
 #: source/tmp/win-onboarding/pages/UpdatingPage.vue.ts:8
 msgid "Check for Updates"
-msgstr ""
+msgstr "检查更新"
 
 #: source/tmp/win-onboarding/pages/UpdatingPage.vue.ts:9
 msgid ""
 "From time to time, we also release beta updates. The more users test these "
 "early versions, the better the app becomes."
-msgstr ""
+msgstr "我们也会不时发布测试版更新。测试这些早期版本的用户越多，应用就会变得越好。"
 
 #: source/tmp/win-onboarding/pages/UpdatingPage.vue.ts:10
 msgid "Test Beta Versions"
-msgstr ""
+msgstr "测试 Beta 版本"
 
 #: source/tmp/win-onboarding/pages/WelcomePage.vue.ts:4
 msgid "Hello!"
-msgstr ""
+msgstr "你好！"
 
 #: source/tmp/win-onboarding/pages/WelcomePage.vue.ts:5
 msgid ""
 "Thank your for choosing Zettlr as your new one-stop publication workbench."
-msgstr ""
+msgstr "感谢你选择 Zettlr 作为你新的一站式出版工作台。"
 
 #: source/tmp/win-onboarding/pages/WelcomePage.vue.ts:6
 msgid ""
 "Before we get started, let us first make sure Zettlr looks and feels as you "
 "expect it to."
-msgstr ""
+msgstr "在开始之前，让我们先确保 Zettlr 的外观和使用感受符合你的预期。"
 
 #: source/tmp/win-onboarding/pages/WelcomePage.vue.ts:7
 msgid ""
@@ -3412,58 +3412,58 @@ msgid ""
 "settings for a great writing experience. Zettlr ships with sensible "
 "defaults, so you may skip this wizard at any time, and adjust your settings "
 "later on."
-msgstr ""
+msgstr "在接下来的页面中，我们将引导你调整一系列对良好写作体验至关重要的设置。Zettlr 自带合理的默认设置，因此你可以随时跳过此向导，稍后再调整设置。"
 
 #: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:8
 msgid "Check your writing"
-msgstr ""
+msgstr "检查你的写作"
 
 #: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:9
 msgid ""
 "Here you can configure how you wish to check for spelling errors. You can "
 "select a built-in dictionary, or set up LanguageTool."
-msgstr ""
+msgstr "在这里你可以配置希望如何检查拼写错误。你可以选择内置词典，或设置 LanguageTool。"
 
 #: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:11
 #, javascript-format
 msgid "Set %s as a spellchecking dictionary"
-msgstr ""
+msgstr "将 %s 设置为拼写检查词典"
 
 #: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:13
 msgid ""
 "Zettlr integrates with LanguageTool, a free grammar and spellchecker. You "
 "can turn it on with simple defaults."
-msgstr ""
+msgstr "Zettlr 集成了 LanguageTool，一款免费的语法和拼写检查工具。你可以使用简单的默认设置将其开启。"
 
 #: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:14
 msgid "Activate LanguageTool (uses online service)"
-msgstr ""
+msgstr "启用 LanguageTool（使用在线服务）"
 
 #: source/tmp/win-onboarding/pages/WritingCheckPage.vue.ts:15
 msgid ""
 "You can choose a custom server and provide your LanguageTool username later "
 "in the settings."
-msgstr ""
+msgstr "你可以稍后在设置中选择自定义服务器并提供你的 LanguageTool 用户名。"
 
 #: source/tmp/win-onboarding/pages/WritingMarkdownPage.vue.ts:5
 msgid "Writing Markdown"
-msgstr ""
+msgstr "撰写 Markdown"
 
 #: source/tmp/win-onboarding/pages/WritingMarkdownPage.vue.ts:6
 msgid ""
 "The core of Zettlr is writing Markdown, which can be shown using either its "
 "raw syntax, or in a WYSIWYG mode. Which one do you prefer?"
-msgstr ""
+msgstr "Zettlr 的核心是撰写 Markdown，它既可以显示原始语法，也可以采用所见即所得模式。你更喜欢哪一种？"
 
 #: source/tmp/win-onboarding/pages/WritingMarkdownPage.vue.ts:7
 msgid "Raw Syntax"
-msgstr ""
+msgstr "原始语法"
 
 #: source/tmp/win-onboarding/pages/WritingMarkdownPage.vue.ts:8
 msgid ""
 "Some people prefer an app automatically saving your work; others want to "
 "manually save. Which do you prefer?"
-msgstr ""
+msgstr "有些人喜欢应用自动保存你的工作；另一些人则希望手动保存。你更喜欢哪一种？"
 
 #: source/tmp/win-onboarding/pages/WritingMarkdownPage.vue.ts:9
 msgid "Save manually"
@@ -3534,11 +3534,11 @@ msgstr "自动纠错"
 
 #: source/tmp/win-preferences/App.vue.ts:179
 msgid "Shortcuts"
-msgstr ""
+msgstr "快捷键"
 
 #: source/tmp/win-preferences/App.vue.ts:184
 msgid "Zettelkasten"
-msgstr ""
+msgstr "卡片盒笔记法"
 
 #: source/tmp/win-preferences/App.vue.ts:194
 msgid "Import and Export"
@@ -3583,7 +3583,7 @@ msgstr "项目标题"
 
 #: source/tmp/win-project-properties/App.vue.ts:44
 msgid "CSL Stylesheet"
-msgstr ""
+msgstr "CSL 样式表"
 
 #: source/tmp/win-project-properties/App.vue.ts:45
 msgid "LaTeX Template"
@@ -3620,7 +3620,7 @@ msgstr "一些被选择用于导出的文件已不存在于文件夹内。"
 
 #: source/tmp/win-project-properties/App.vue.ts:68
 msgid "Profiles"
-msgstr ""
+msgstr "配置文件"
 
 #. Static properties
 #: source/tmp/win-stats/App.vue.ts:34 source/tmp/win-stats/ChartView.vue.ts:34
@@ -4007,18 +4007,18 @@ msgstr "过滤"
 
 #: source/win-preferences/schema/advanced.ts:310
 msgid "Allowed URI protocols"
-msgstr ""
+msgstr "允许的 URI 协议"
 
 #: source/win-preferences/schema/advanced.ts:311
 msgid ""
 "Some links can cause your computer to perform actions such as controlling "
 "other apps. Zettlr always asks you to confirm before following untrusted "
 "links. The list below lists all previously trusted protocols."
-msgstr ""
+msgstr "某些链接可能会让你的电脑执行操作，例如控制其他应用。Zettlr 在打开不受信任的链接之前，始终会请你确认。下面的列表列出了所有此前已信任的协议。"
 
 #: source/win-preferences/schema/advanced.ts:320
 msgid "Protocol"
-msgstr ""
+msgstr "协议"
 
 #: source/win-preferences/schema/advanced.ts:327
 msgid "Watchdog polling"
@@ -4087,15 +4087,15 @@ msgstr "为编辑器选择一个颜色与字体主题。"
 
 #: source/win-preferences/schema/appearance.ts:77
 msgid "Follow App"
-msgstr ""
+msgstr "跟随应用"
 
 #: source/win-preferences/schema/appearance.ts:78
 msgid "Light Theme"
-msgstr ""
+msgstr "浅色主题"
 
 #: source/win-preferences/schema/appearance.ts:79
 msgid "Dark Theme"
-msgstr ""
+msgstr "深色主题"
 
 #: source/win-preferences/schema/appearance.ts:129
 msgid "Toolbar buttons"
@@ -4334,7 +4334,7 @@ msgstr "渲染 Pandoc div 与 span 元素"
 
 #: source/win-preferences/schema/editor.ts:130
 msgid "Render admonitions"
-msgstr ""
+msgstr "渲染提示框"
 
 #: source/win-preferences/schema/editor.ts:136
 msgid "Render horizontal rules"
@@ -4454,16 +4454,16 @@ msgstr "字体大小"
 
 #: source/win-preferences/schema/editor.ts:309
 msgid "Font size in pixels:"
-msgstr ""
+msgstr "字体大小（像素）："
 
 #: source/win-preferences/schema/editor.ts:316
 msgid "Indentation"
-msgstr ""
+msgstr "缩进"
 
 #. TODO
 #: source/win-preferences/schema/editor.ts:319
 msgid "Adjust your editor indentation settings"
-msgstr ""
+msgstr "调整你的编辑器缩进设置"
 
 #: source/win-preferences/schema/editor.ts:323
 msgid "Tab size (in number of spaces)"
@@ -4487,16 +4487,16 @@ msgstr ""
 
 #: source/win-preferences/schema/editor.ts:342
 msgid "Snippet Autocompletion"
-msgstr ""
+msgstr "代码片段自动补全"
 
 #. TODO
 #: source/win-preferences/schema/editor.ts:345
 msgid "Control the snippet autocompletion functionality"
-msgstr ""
+msgstr "控制代码片段自动补全功能"
 
 #: source/win-preferences/schema/editor.ts:350
 msgid "Autocomplete trigger character:"
-msgstr ""
+msgstr "自动补全触发字符："
 
 #: source/win-preferences/schema/editor.ts:360
 msgid "Suggest emojis during autocompletion"
@@ -4524,11 +4524,11 @@ msgstr "显示链接预览"
 
 #: source/win-preferences/schema/editor.ts:392
 msgid "Accept autocomplete suggestion with Enter"
-msgstr ""
+msgstr "用 Enter 接受自动补全建议"
 
 #: source/win-preferences/schema/editor.ts:397
 msgid "Accept autocomplete suggestion with Tab"
-msgstr ""
+msgstr "用 Tab 接受自动补全建议"
 
 #: source/win-preferences/schema/editor.ts:403
 msgid "Automatically close matching character pairs"
@@ -4833,7 +4833,7 @@ msgid ""
 "Specify custom commands to run the exporter with. Each command receives as "
 "its first argument the file or project folder to be exported. If necessary, "
 "you may also have Zettlr run a command in the shell."
-msgstr ""
+msgstr "指定用于运行导出器的自定义命令。每个命令的第一个参数为要导出的文件或项目文件夹。如有必要，你也可以让 Zettlr 在 shell 中运行命令。"
 
 #: source/win-preferences/schema/import-export.ts:119
 msgid "Display name"
@@ -4845,105 +4845,105 @@ msgstr "命令"
 
 #: source/win-preferences/schema/import-export.ts:119
 msgid "Shell"
-msgstr ""
+msgstr "Shell"
 
 #: source/win-preferences/schema/import-export.ts:129
 msgid "Pandoc Extensions"
-msgstr ""
+msgstr "Pandoc 扩展"
 
 #: source/win-preferences/schema/import-export.ts:130
 msgid ""
 "Add support for certain Markdown syntax elements during exports. We "
 "recommend to keep all enabled, unless you know what you are doing."
-msgstr ""
+msgstr "在导出时添加对某些 Markdown 语法元素的支持。建议保持全部启用，除非你清楚自己在做什么。"
 
 #: source/win-preferences/schema/import-export.ts:136
 msgid "Mark extension"
-msgstr ""
+msgstr "Mark 扩展"
 
 #: source/win-preferences/schema/import-export.ts:137
 msgid "Enable support for ==highlighted== text."
-msgstr ""
+msgstr "启用对 ==highlighted== 文本的支持。"
 
 #: source/win-preferences/schema/import-export.ts:142
 msgid "Alerts extension"
-msgstr ""
+msgstr "Alerts 扩展"
 
 #: source/win-preferences/schema/import-export.ts:143
 msgid "Enable support for admonitions (also known as alerts or callouts)."
-msgstr ""
+msgstr "启用对提示框（也称为 alerts 或 callouts）的支持。"
 
 #: source/win-preferences/schema/shortcuts.ts:122
 msgid "Editor Shortcuts"
-msgstr ""
+msgstr "编辑器快捷键"
 
 #: source/win-preferences/schema/shortcuts.ts:123
 msgid "Customize available editor shortcuts."
-msgstr ""
+msgstr "自定义可用的编辑器快捷键。"
 
 #: source/win-preferences/schema/shortcuts.ts:129
 msgid "Find next search result"
-msgstr ""
+msgstr "查找下一个搜索结果"
 
 #: source/win-preferences/schema/shortcuts.ts:136
 msgid "Find previous search result"
-msgstr ""
+msgstr "查找上一个搜索结果"
 
 #: source/win-preferences/schema/shortcuts.ts:143
 msgid "Insert a comment at the cursor position"
-msgstr ""
+msgstr "在光标位置插入注释"
 
 #: source/win-preferences/schema/shortcuts.ts:151
 msgid "Table Shortcuts"
-msgstr ""
+msgstr "表格快捷键"
 
 #: source/win-preferences/schema/shortcuts.ts:152
 msgid "Customize the available table shortcuts for the editor."
-msgstr ""
+msgstr "自定义编辑器可用的表格快捷键。"
 
 #: source/win-preferences/schema/shortcuts.ts:158
 msgid "Align Markdown table under cursor"
-msgstr ""
+msgstr "对齐光标所在的 Markdown 表格"
 
 #: source/win-preferences/schema/shortcuts.ts:165
 msgid "Align table column left"
-msgstr ""
+msgstr "表格列左对齐"
 
 #: source/win-preferences/schema/shortcuts.ts:172
 msgid "Align table column center"
-msgstr ""
+msgstr "表格列居中对齐"
 
 #: source/win-preferences/schema/shortcuts.ts:179
 msgid "Align table column right"
-msgstr ""
+msgstr "表格列右对齐"
 
 #: source/win-preferences/schema/shortcuts.ts:187
 msgid "Transform Shortcuts"
-msgstr ""
+msgstr "转换快捷键"
 
 #: source/win-preferences/schema/shortcuts.ts:188
 msgid "Assign shortcuts to your frequently used text transformations here."
-msgstr ""
+msgstr "在这里为你常用的文本转换分配快捷键。"
 
 #: source/win-preferences/schema/shortcuts.ts:194
 msgid "Zap Gremlins"
-msgstr ""
+msgstr "清除隐藏字符"
 
 #: source/win-preferences/schema/shortcuts.ts:293
 msgid "UI Shortcuts"
-msgstr ""
+msgstr "界面快捷键"
 
 #: source/win-preferences/schema/shortcuts.ts:294
 msgid "Customize general user interface shortcuts here."
-msgstr ""
+msgstr "在这里自定义通用用户界面快捷键。"
 
 #: source/win-preferences/schema/shortcuts.ts:300
 msgid "Switch to next tab"
-msgstr ""
+msgstr "切换到下一个标签页"
 
 #: source/win-preferences/schema/shortcuts.ts:307
 msgid "Switch to previous tab"
-msgstr ""
+msgstr "切换到上一个标签页"
 
 #: source/win-preferences/schema/snippets.ts:30
 msgid "Open snippets editor"
