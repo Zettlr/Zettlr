@@ -2,6 +2,16 @@
 
 ## GUI and Functionality
 
+* The dictionary provider has been rewritten. Specifically, we have made a few
+  changes to improve resiliency and allow users greater freedom in choosing
+  dictionaries. First, we have improved error handling in case a faulty
+  dictionary is specified (see also PR #6719). In addition, dictionaries can now
+  have arbitrary names (as long as the folder structure still adheres to the
+  requirements, that is, having one `*.dic` and one `*.aff` file inside the
+  folder that are either named like the folder or `index`). Those names will
+  then be shown without mapping them to language names where applicable. Lastly,
+  the language map now also accepts POSIX-compatible codes (`pt_BR` instead of
+  `pt-BR`) and attempts to normalize them if possible (#6717).
 * The "save changes" dialog that appears when quitting the app with unsaved
   documents now lists up to five modified documents to give you a better idea of
   which files you will discard all changes to, or save changes from (#6558;

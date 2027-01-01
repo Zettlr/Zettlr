@@ -65,6 +65,7 @@ export function mapLangCodeToName (): Record<string, string> {
     eu: trans('Basque'),
     fa: trans('Persian (Farsi)'),
     fi: trans('Finnish'),
+    fil: trans('Filipino'), // Alternative to `tl`
     fo: trans('Faroese'),
     'fr-BE': trans('French (Belgium)'),
     'fr-CH': trans('French (Switzerland)'),
@@ -123,7 +124,7 @@ export function mapLangCodeToName (): Record<string, string> {
     sv: trans('Swedish'),
     ta: trans('Tamil (India)'),
     th: trans('Thai'),
-    tl: trans('Tagalog (Filipino)'),
+    tl: trans('Tagalog (Filipino)'), // Considered "legacy" against `fil`
     tr: trans('Turkish'),
     uk: trans('Ukrainian'),
     ur: trans('Urdu'),
@@ -180,6 +181,7 @@ export function mapLangCodeToFlag (): Record<string, string> {
     eu: '🇪🇸',
     fa: '🇮🇷',
     fi: '🇫🇮',
+    fil: '🇵🇭', // Alias of `tl`
     fo: '🇫🇴',
     'fr-BE': '🇧🇪',
     'fr-CH': '🇨🇭',
@@ -234,7 +236,7 @@ export function mapLangCodeToFlag (): Record<string, string> {
     sv: '🇸🇪',
     ta: '🇮🇳',
     th: '🇹🇭',
-    tl: '🇵🇭',
+    tl: '🇵🇭', // Considered "legacy" by the ECMA committee against `fil`
     tr: '🇹🇷',
     uk: '🇺🇦',
     ur: '🇵🇰',
@@ -268,6 +270,13 @@ export function resolveLangCode (code: string, which: 'name'|'flag' = 'name'): s
   } else if (shortCode in map) {
     return map[shortCode]
   } else {
-    return code
+    try {
+      const canonicalCode = Intl.getCanonicalLocales(code.replace(/_/g, '-'))[0]
+      return canonicalCode !== code
+        ? resolveLangCode(canonicalCode, which)
+        : code
+    } catch (err: unknown) {
+      return code
+    }
   }
 }

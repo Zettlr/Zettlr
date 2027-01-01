@@ -22,7 +22,6 @@ import safeAssign from '@common/util/safe-assign'
 import isDir from '@common/util/is-dir'
 import broadcastIpcMessage from '@common/util/broadcast-ipc-message'
 import { getConfigTemplate, type ConfigOptions } from './get-config-template'
-import enumDictFiles from '@common/util/enum-dict-files'
 import ProviderContract from '../provider-contract'
 import type LogProvider from '../log'
 import { loadData, trans } from '@common/i18n-main'
@@ -325,17 +324,6 @@ export default class ConfigProvider extends ProviderContract {
 
     // Now sort the paths.
     this.sortPaths()
-
-    const dicts = enumDictFiles().map(item => item.tag)
-
-    // We have to run over the spellchecking dictionaries and see whether or
-    // not they are still valid or if they have been deleted.
-    for (let i = 0; i < this.config.selectedDicts.length; i++) {
-      if (!dicts.includes(this.config.selectedDicts[i])) {
-        this.config.selectedDicts.splice(i, 1)
-        --i
-      }
-    }
   }
 
   /**
