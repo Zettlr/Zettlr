@@ -92,6 +92,8 @@ const tagStore = useTagsStore()
 
 // UNREFFED STUFF
 let currentEditor: MarkdownEditor|null = null
+// Path of a file that is currently being saved under a new name, if any
+let saveAsSource: string|undefined
 
 // EVENT LISTENERS
 ipcRenderer.on('citeproc-database-updated', (_event, _dbPath: string) => {
@@ -124,6 +126,24 @@ ipcRenderer.on('shortcut', (event, command) => {
         }
       })
       .catch(e => console.error(e))
+  } else if (command === 'save-file-as') {
+    // Main shows the save dialog and swaps the file in this leaf afterwards,
+    // so it needs to know which leaf we are.
+    const sourcePath = props.file.path
+    saveAsSource = sourcePath
+    ipcRenderer.invoke('documents-provider', {
+      command: 'save-file-as',
+      payload: { windowId: props.windowId, leafId: props.leafId, path: sourcePath }
+    } as DocumentManagerIPCAPI)
+      .then((newPath: string|undefined) => {
+        if (newPath === undefined || newPath === sourcePath) {
+          saveAsSource = undefined // The file in this leaf won't be swapped
+        }
+      })
+      .catch(e => {
+        saveAsSource = undefined
+        console.error(e)
+      })
   } else if (command === 'search') {
     currentEditor.toggleSearchPanel()
   } else if (command === 'toggle-typewriter-mode') {
@@ -206,7 +226,13 @@ onUpdated(() => {
   if (currentFilePath !== props.activeFile?.path) {
     // File path has changed -> unmount and remount (duplicate code from
     // onMounted and onBeforeUnmount hooks).
-    props.persistentStateMap.set(currentFilePath, currentEditor.persistentState)
+    const { persistentState } = currentEditor
+    props.persistentStateMap.set(currentFilePath, persistentState)
+    if (saveAsSource === currentFilePath) {
+      // The new file has the same contents, so keep cursor and scroll position.
+      props.persistentStateMap.set(props.file.path, persistentState)
+      saveAsSource = undefined
+    }
     currentEditor.unmount()
     loadDocument().catch(err => console.error(err))
   }

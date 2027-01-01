@@ -21,7 +21,7 @@ import { constants as FSConstants } from 'fs'
 import ProviderContract, { type IPCAPI } from '@providers/provider-contract'
 import broadcastIpcMessage from '@common/util/broadcast-ipc-message'
 import { type AppServiceContainer } from '../../app-service-container'
-import { ipcMain, app, dialog, type BrowserWindow, shell } from 'electron'
+import { ipcMain, app, dialog, BrowserWindow, shell } from 'electron'
 import { DocumentTree, type DTLeaf } from './document-tree'
 import PersistentDataContainer from '@common/modules/persistent-data-container'
 import { type TabManager } from '@providers/documents/document-tree/tab-manager'
@@ -142,6 +142,7 @@ export type DocumentManagerIPCAPI = IPCAPI<{
   'set-pinned': LeafLoc & { path: string, pinned: boolean }
   'retrieve-tab-config': { windowId: string }
   'save-file': { path: string }
+  'save-file-as': LeafLoc & { path: string }
   'open-file': LeafLoc & { path: string, newTab: boolean }
   'open-file-url': LeafLoc & { url: string, newTab: boolean }
   'close-file': LeafLoc & { path: string }
@@ -300,6 +301,11 @@ export default class DocumentManager extends ProviderContract {
         }
         case 'save-file': {
           return await this.saveFile(payload.path)
+        }
+        case 'save-file-as': {
+          const { windowId, leafId, path } = payload
+          const win = BrowserWindow.fromWebContents(event.sender)
+          return await this.saveFileAs(windowId, leafId, path, win)
         }
         case 'open-file': {
           const { windowId, leafId, path, newTab } = payload
@@ -1614,6 +1620,114 @@ current contents from the editor somewhere else, and restart the application.`
     this.broadcastEvent(DP_EVENTS.FILE_SAVED, { filePath })
 
     return true
+  }
+
+  /**
+   * Asks the user for a new location and writes the current editor contents
+   * of an open document there. Afterwards, the new file replaces the original
+   * one in the given leaf. The original file on disk is left untouched: Any
+   * unsaved changes travel with the new file instead of being written back.
+   *
+   * @param   {string}              windowId  The window containing the leaf
+   * @param   {string}              leafId    The leaf in which the file is open
+   * @param   {string}              filePath  The path of the file to save
+   * @param   {BrowserWindow|null}  win       Optional window to attach the dialog to
+   *
+   * @return  {Promise<string|undefined>}     The path the file has been saved
+   *                                          to, or undefined if it wasn't
+   */
+  public async saveFileAs (windowId: string, leafId: string, filePath: string, win: BrowserWindow|null = null): Promise<string|undefined> {
+    const doc = this.documents.find(doc => doc.filePath === filePath)
+    if (doc === undefined) {
+      this._app.log.error(`[Document Provider] Could not save file ${filePath} as: Not found in loaded documents!`)
+      return undefined
+    }
+
+    const leaf = this._windows[windowId]?.findLeaf(leafId)
+    if (leaf === undefined) {
+      this._app.log.error(`[Document Provider] Could not save file ${filePath} as: Editor pane not found.`)
+      return undefined
+    }
+
+    const chosenPath = await this._app.windows.saveFile(filePath, win)
+    if (chosenPath === undefined) {
+      return undefined // The user aborted the dialog
+    }
+
+    // If the user removed the extension (or chose one Zettlr cannot open),
+    // keep the original one so that the new file can be opened in the editor.
+    let newPath = chosenPath
+    if (!hasMdOrCodeExt(newPath)) {
+      newPath += path.extname(filePath)
+      // The dialog only confirmed overwriting the path *without* extension
+      if (await this._app.fsal.pathExists(newPath) && !await this._app.windows.shouldOverwriteFile(path.basename(newPath))) {
+        return undefined
+      }
+    }
+
+    if (newPath === filePath) {
+      // The user just picked the same file, so this is a regular save.
+      return await this.saveFile(filePath) ? filePath : undefined
+    }
+
+    // The user has already confirmed overwriting the target. If it is open in
+    // Zettlr, we have to unload it first, since its buffer is about to be
+    // replaced by the new contents.
+    if (this.documents.some(d => d.filePath === newPath)) {
+      await this.closeFileEverywhere(newPath)
+    }
+
+    // Write the editor contents (not what's on disk) to the new location. See
+    // saveFile for why we join on LF and then apply the file's linefeeds.
+    const content = [...doc.document.iterLines()].join('\n')
+    const fileContents = doc.descriptor.type === 'file'
+      ? doc.descriptor.bom + content.split('\n').join(doc.descriptor.linefeed)
+      : content
+
+    try {
+      await this._app.fsal.writeTextFile(newPath, fileContents)
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        dialog.showErrorBox(trans('Could not save file'), trans('Could not save file %s: %s', path.basename(newPath), err.message))
+      }
+      throw err
+    }
+
+    this._app.log.info(`[DocumentManager] File ${filePath} saved as ${newPath}.`)
+
+    // Swap the files in the leaf. The tab manager inserts the new file right
+    // behind the active one, so it takes the place of the original tab.
+    const wasPinned = leaf.tabMan.openFiles.find(f => f.path === filePath)?.pinned === true
+    if (!await this.openFile(windowId, leafId, newPath, true)) {
+      return newPath // Saved, but not opened, so the original has to stay open
+    }
+
+    // If this leaf held the last instance of the original file, its unsaved
+    // changes now live in the new file, so we must not ask the user to save
+    // them into the original when closing it.
+    let numOpenInstances = 0
+    await this.forEachLeaf(async tabMan => {
+      if (tabMan.openFiles.some(f => f.path === filePath)) {
+        numOpenInstances++
+      }
+      return false
+    })
+
+    if (numOpenInstances === 1) {
+      doc.lastSavedVersion = doc.currentVersion
+    }
+
+    // Neither the original nor a replaced target may keep their modified marker
+    this.broadcastEvent(DP_EVENTS.CHANGE_FILE_STATUS, { filePath, status: 'modification' })
+
+    // Pinned tabs refuse to close, so move the pinned status to the new file
+    if (wasPinned) {
+      this.setPinnedStatus(windowId, leafId, filePath, false)
+      this.setPinnedStatus(windowId, leafId, newPath, true)
+    }
+
+    await this.closeFile(windowId, leafId, filePath)
+    return newPath
   }
 
   private _updateFocusLeaf (windowId: string, leafId: string): void {

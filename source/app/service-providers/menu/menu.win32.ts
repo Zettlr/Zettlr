@@ -186,6 +186,14 @@ export default function getMenu (
           }
         },
         {
+          id: 'menu.save_as',
+          label: trans('Save as…'),
+          accelerator: 'Ctrl+Shift+S',
+          click: function (_menuItem, focusedWindow) {
+            (focusedWindow as BrowserWindow|undefined)?.webContents.send('shortcut', 'save-file-as')
+          }
+        },
+        {
           type: 'separator'
         },
         {
