@@ -138,6 +138,16 @@ watch(selectedDirectory, (value, _oldValue) => {
   }
 })
 
+// The watcher above only fires when the directory changes. After startup, the
+// directory from the last session is already selected, so show its contents once
+// the workspaces are loaded, unless that directory does not exist anymore.
+watch(() => workspaceStore.isLoading, () => {
+  const dir = selectedDirectory.value
+  if (dir !== null && workspaceStore.descriptorMap.has(dir) && !isFileListVisible.value) {
+    toggleFileList()
+  }
+})
+
 watch(fileManagerMode, () => {
   // Reset all properties from the resize operations.
   const fileTree = fileTreeComponent.value?.$el

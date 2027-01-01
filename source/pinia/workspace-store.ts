@@ -282,5 +282,5 @@ export const useWorkspaceStore = defineStore('workspace', () => {
     otherFiles.value = att
   })
 
-  return { workspaceMap, pathList, descriptorMap, rootDescriptors, otherFiles }
+  return { isLoading, workspaceMap, pathList, descriptorMap, rootDescriptors, otherFiles }
 })
