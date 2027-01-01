@@ -14,7 +14,7 @@
       <email>dorin.jorea@gmail.com</email>
     </translator>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
-    <updated>2025-10-16T03:24:00+00:00</updated>
+    <updated>2026-12-13T15:30:00+00:00</updated>
   </info>
   <style-options punctuation-in-quote="false"/>
   <date form="text">
@@ -85,6 +85,7 @@
     <!-- SHORT GENERAL TERMS -->
     <term name="anonymous" form="short">anon.</term>
     <term name="circa" form="short">cca.</term>
+    <term name="ibid" form="short">ibid.</term>
     <term name="no date" form="short">f.a.</term>
     <term name="no-place" form="short">f. l.</term>
     <term name="no-publisher" form="short">f. e.</term>
@@ -151,6 +152,7 @@
     <!-- chapter is in the list of locator terms -->
     <term name="document" form="short">doc.</term>
     <!-- figure is in the list of locator terms -->
+    <term name="event" form="short">ev.</term>
     <term name="graphic" form="short">graf.</term>
     <term name="interview" form="short">interv.</term>
     <term name="manuscript" form="short">MS</term>
@@ -546,7 +548,10 @@
       <single>producător</single>
       <multiple>producători</multiple>
     </term>
-    <term name="recipient"/> <!-- generally blank -->
+    <term name="recipient">
+      <single>destinatar</single>
+      <multiple>destinatari</multiple>
+    </term>
     <term name="reviewed-author"/> <!-- generally blank -->
     <term name="script-writer">
       <single>scriitor</single>
@@ -598,6 +603,10 @@
       <single>prod. exec.</single>
       <multiple>prod. exec.</multiple>
     </term>
+    <term name="guest" form="short">
+      <single>invit.</single>
+      <multiple>invit.</multiple>
+    </term>
     <term name="illustrator" form="short">
       <single>ilustr.</single>
       <multiple>ilustr.</multiple>
@@ -612,11 +621,15 @@
     </term>
     <term name="performer" form="short">
       <single>interpr.</single>
-      <multiple>interpr..</multiple>
+      <multiple>interpr.</multiple>
     </term>
     <term name="producer" form="short">
       <single>prod.</single>
       <multiple>prod.</multiple>
+    </term>
+    <term name="recipient" form="short">
+      <single>dest.</single>
+      <multiple>dest.</multiple>
     </term>
     <term name="script-writer" form="short">
       <single>scriit.</single>
@@ -652,7 +665,7 @@
     <term name="organizer" form="verb">organizat de</term>
     <term name="performer" form="verb">realizat de</term>
     <term name="producer" form="verb">produs de</term>
-    <term name="recipient" form="verb">în</term>
+    <term name="recipient" form="verb">către</term>
     <term name="reviewed-author" form="verb">de</term>
     <term name="script-writer" form="verb">scris de</term>
     <term name="series-creator" form="verb">colecție editată de</term>
@@ -696,14 +709,14 @@
 
     <!-- SHORT MONTH FORMS -->
     <term name="month-01" form="short">ian.</term>
-    <term name="month-02" form="short">feb.</term>
-    <term name="month-03" form="short">mar.</term>
+    <term name="month-02" form="short">febr.</term>
+    <term name="month-03" form="short">mart.</term>
     <term name="month-04" form="short">apr.</term>
     <term name="month-05" form="short">mai</term>
     <term name="month-06" form="short">iun.</term>
     <term name="month-07" form="short">iul.</term>
     <term name="month-08" form="short">aug.</term>
-    <term name="month-09" form="short">sep.</term>
+    <term name="month-09" form="short">sept.</term>
     <term name="month-10" form="short">oct.</term>
     <term name="month-11" form="short">nov.</term>
     <term name="month-12" form="short">dec.</term>

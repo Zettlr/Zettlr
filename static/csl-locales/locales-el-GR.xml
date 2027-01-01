@@ -10,8 +10,11 @@
     <translator>
       <name>Patrick O'Brien</name>
     </translator>
+    <translator>
+      <name>Spilios Dimakopoulos</name>
+    </translator>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
-    <updated>2026-01-10T00:00:00+00:00</updated>
+    <updated>2026-12-24T00:00:00+00:00</updated>
   </info>
   <style-options punctuation-in-quote="false"/>
   <date form="text">
@@ -28,154 +31,154 @@
     <!-- LONG GENERAL TERMS -->
     <term name="accessed">ημερομηνία πρόσβασης</term>
     <term name="advance-online-publication">advance online publication</term>
-    <term name="album">album</term>
+    <term name="album">άλμπουμ</term>
     <term name="and">και</term>
     <term name="and others">και άλλοι</term>
     <term name="anonymous">ανώνυμο</term>
     <term name="at">εφ.</term>
-    <term name="audio-recording">audio recording</term>
+    <term name="audio-recording">ηχογράφηση</term>
     <term name="available at">διαθέσιμο στο</term>
     <term name="by">από</term>
     <term name="circa">περίπου</term>
     <term name="cited">παρατίθεται</term>
     <term name="et-al">κ.ά.</term>
-    <term name="film">film</term>
+    <term name="film">ταινία</term>
     <term name="forthcoming">προσεχές</term>
     <term name="from">από</term>
-    <term name="henceforth">henceforth</term>
+    <term name="henceforth">στο εξής</term>
     <term name="ibid">στο ίδιο</term>
     <term name="in">στο</term>
     <term name="in press">υπό έκδοση</term>
     <term name="internet">διαδίκτυο</term>
     <term name="letter">επιστολή</term>
-    <term name="loc-cit">loc. cit.</term> <!-- like ibid., the abbreviated form is the regular form  -->
+    <term name="loc-cit">ό.π.</term> <!-- like ibid., the abbreviated form is the regular form  -->
     <term name="no date">χωρίς χρονολογία</term>
-    <term name="no-place">no place</term>
-    <term name="no-publisher">no publisher</term> <!-- sine nomine -->
-    <term name="on">on</term>
+    <term name="no-place">χωρίς τόπο</term>
+    <term name="no-publisher">χωρίς εκδότη</term> <!-- sine nomine -->
+    <term name="on">στο</term>
     <term name="online">έκδοση σε ψηφιακή μορφή</term>
-    <term name="op-cit">op. cit.</term> <!-- like ibid., the abbreviated form is the regular form  -->
-    <term name="original-work-published">original work published</term>
+    <term name="op-cit">ό.π.</term> <!-- like ibid., the abbreviated form is the regular form  -->
+    <term name="original-work-published">πρώτη έκδοση</term>
     <term name="personal-communication">προσωπική επικοινωνία</term>
     <term name="podcast">podcast</term>
-    <term name="podcast-episode">podcast episode</term>
-    <term name="preprint">preprint</term>
+    <term name="podcast-episode">επεισόδιο podcast</term>
+    <term name="preprint">προδημοσίευση</term>
     <term name="presented at">παρουσιάστηκε στο</term>
-    <term name="radio-broadcast">radio broadcast</term>
-    <term name="radio-series">radio series</term>
-    <term name="radio-series-episode">radio series episode</term>
+    <term name="radio-broadcast">ραδιοφωνική εκπομπή</term>
+    <term name="radio-series">ραδιοφωνική σειρά</term>
+    <term name="radio-series-episode">επεισόδιο ραδιοφωνικής σειράς</term>
     <term name="reference">
       <single>παραπομπή</single>
       <multiple>παραπομπές</multiple>
     </term>
     <term name="retrieved">ανακτήθηκε</term>
-    <term name="review-of">review of</term>
+    <term name="review-of">κριτική:</term>
     <term name="scale">κλίμακα</term>
-    <term name="special-issue">special issue</term>
-    <term name="special-section">special section</term>
-    <term name="television-broadcast">television broadcast</term>
-    <term name="television-series">television series</term>
-    <term name="television-series-episode">television series episode</term>
-    <term name="video">video</term>
-    <term name="working-paper">working paper</term>
+    <term name="special-issue">ειδικό τεύχος</term>
+    <term name="special-section">ειδική ενότητα</term>
+    <term name="television-broadcast">τηλεοπτική εκπομπή</term>
+    <term name="television-series">τηλεοπτική σειρά</term>
+    <term name="television-series-episode">επεισόδιο τηλεοπτικής σειράς</term>
+    <term name="video">βίντεο</term>
+    <term name="working-paper">δοκίμιο εργασίας</term>
 
     <!-- SHORT GENERAL TERMS -->
     <term name="anonymous" form="short">ανών.</term>
     <term name="circa" form="short">περ.</term>
     <term name="no date" form="short">χ.χ.</term>
-    <term name="no-place" form="short">n.p.</term>
-    <term name="no-publisher" form="short">n.p.</term>
+    <term name="no-place" form="short">χ.τ.</term>
+    <term name="no-publisher" form="short">χ.ε.</term>
     <term name="reference" form="short">
       <single>παρ.</single>
       <multiple>παρ.</multiple>
     </term>
-    <term name="review-of" form="short">rev. of</term>
+    <term name="review-of" form="short">κριτική του έργου</term>
 
     <!-- SYMBOLIC GENERAL FORMS -->
 
     <!-- LONG ITEM TYPE FORMS -->
-    <term name="article">preprint</term>
-    <term name="article-journal">journal article</term>
-    <term name="article-magazine">magazine article</term>
-    <term name="article-newspaper">newspaper article</term>
-    <term name="bill">bill</term>
+    <term name="article">προδημοσίευση</term>
+    <term name="article-journal">άρθρο επιστημονικού περιοδικού</term>
+    <term name="article-magazine">άρθρο περιοδικού</term>
+    <term name="article-newspaper">άρθρο εφημερίδας</term>
+    <term name="bill">νομοσχέδιο</term>
     <!-- book is in the list of locator terms -->
-    <term name="broadcast">broadcast</term>
+    <term name="broadcast">εκπομπή</term>
     <!-- chapter is in the list of locator terms -->
-    <term name="classic">classic</term>
-    <term name="collection">collection</term>
-    <term name="dataset">dataset</term>
-    <term name="document">document</term>
-    <term name="entry">entry</term>
-    <term name="entry-dictionary">dictionary entry</term>
-    <term name="entry-encyclopedia">encyclopedia entry</term>
-    <term name="event">event</term>
+    <term name="classic">κλασικό έργο</term>
+    <term name="collection">συλλογή</term>
+    <term name="dataset">σύνολο δεδομένων</term>
+    <term name="document">έγγραφο</term>
+    <term name="entry">λήμμα</term>
+    <term name="entry-dictionary">λήμμα λεξικού</term>
+    <term name="entry-encyclopedia">λήμμα εγκυκλοπαίδειας</term>
+    <term name="event">εκδήλωση</term>
     <!-- figure is in the list of locator terms -->
-    <term name="graphic">graphic</term>
-    <term name="hearing">hearing</term>
+    <term name="graphic">εικόνα</term>
+    <term name="hearing">ακρόαση</term>
     <term name="interview">συνέντευξη</term>
-    <term name="legal_case">legal case</term>
-    <term name="legislation">legislation</term>
-    <term name="manuscript">manuscript</term>
-    <term name="map">map</term>
-    <term name="motion_picture">video recording</term>
-    <term name="musical_score">musical score</term>
-    <term name="pamphlet">pamphlet</term>
-    <term name="paper-conference">conference paper</term>
-    <term name="patent">patent</term>
-    <term name="performance">performance</term>
-    <term name="periodical">periodical</term>
+    <term name="legal_case">υπόθεση</term>
+    <term name="legislation">νομοθεσία</term>
+    <term name="manuscript">χειρόγραφο</term>
+    <term name="map">χάρτης</term>
+    <term name="motion_picture">βίντεο</term>
+    <term name="musical_score">παρτιτούρα</term>
+    <term name="pamphlet">φυλλάδιο</term>
+    <term name="paper-conference">ανακοίνωση σε συνέδριο</term>
+    <term name="patent">δίπλωμα ευρεσιτεχνίας</term>
+    <term name="performance">παράσταση</term>
+    <term name="periodical">περιοδικό</term>
     <term name="personal_communication">προσωπική επικοινωνία</term>
-    <term name="post">post</term>
-    <term name="post-weblog">blog post</term>
-    <term name="regulation">regulation</term>
-    <term name="report">report</term>
-    <term name="review">review</term>
-    <term name="review-book">book review</term>
-    <term name="software">software</term>
-    <term name="song">audio recording</term>
-    <term name="speech">presentation</term>
-    <term name="standard">standard</term>
-    <term name="thesis">thesis</term>
-    <term name="treaty">treaty</term>
-    <term name="webpage">webpage</term>
+    <term name="post">ανάρτηση</term>
+    <term name="post-weblog">ανάρτηση σε ιστολόγιο</term>
+    <term name="regulation">κανονιστική πράξη</term>
+    <term name="report">έκθεση</term>
+    <term name="review">κριτική</term>
+    <term name="review-book">βιβλιοκριτική</term>
+    <term name="software">λογισμικό</term>
+    <term name="song">ηχογράφηση</term>
+    <term name="speech">παρουσίαση</term>
+    <term name="standard">πρότυπο</term>
+    <term name="thesis">διατριβή</term>
+    <term name="treaty">συνθήκη</term>
+    <term name="webpage">ιστοσελίδα</term>
 
     <!-- SHORT ITEM TYPE FORMS -->
-    <term name="article-journal" form="short">journal art.</term>
-    <term name="article-magazine" form="short">mag. art.</term>
-    <term name="article-newspaper" form="short">newspaper art.</term>
+    <term name="article-journal" form="short">άρθρο επιστ. περιοδικού</term>
+    <term name="article-magazine" form="short">άρθρο περιοδικού</term>
+    <term name="article-newspaper" form="short">άρθρο εφημερίδας</term>
     <!-- book is in the list of locator terms -->
     <!-- chapter is in the list of locator terms -->
-    <term name="document" form="short">doc.</term>
+    <term name="document" form="short">έγγραφο</term>
     <!-- figure is in the list of locator terms -->
-    <term name="graphic" form="short">graph.</term>
-    <term name="interview" form="short">interv.</term>
-    <term name="manuscript" form="short">MS</term>
-    <term name="motion_picture" form="short">video rec.</term>
-    <term name="report" form="short">rep.</term>
-    <term name="review" form="short">rev.</term>
-    <term name="review-book" form="short">bk. rev.</term>
-    <term name="song" form="short">audio rec.</term>
+    <term name="graphic" form="short">εικ.</term>
+    <term name="interview" form="short">συνέντευξη</term>
+    <term name="manuscript" form="short">χφ.</term>
+    <term name="motion_picture" form="short">βίντεο</term>
+    <term name="report" form="short">έκθεση</term>
+    <term name="review" form="short">κριτική</term>
+    <term name="review-book" form="short">βιβλιοκριτική</term>
+    <term name="song" form="short">ηχογράφηση</term>
 
     <!-- LONG VERB ITEM TYPE FORMS -->
     <!-- Only where applicable -->
-    <term name="hearing" form="verb">testimony of</term>
-    <term name="review" form="verb">review of</term>
-    <term name="review-book" form="verb">review of the book</term>
+    <term name="hearing" form="verb">κατάθεση</term>
+    <term name="review" form="verb">κριτική του έργου</term>
+    <term name="review-book" form="verb">κριτική του βιβλίου</term>
 
     <!-- SHORT VERB ITEM TYPE FORMS -->
 
     <!-- HISTORICAL ERA TERMS -->
     <term name="ad">μ.Χ.</term>
     <term name="bc">π.Χ.</term>
-    <term name="bce">BCE</term>
-    <term name="ce">CE</term>
+    <term name="bce">π.Χ.</term>
+    <term name="ce">μ.Χ.</term>
 
     <!-- PUNCTUATION -->
-    <term name="open-quote">‘</term>
-    <term name="close-quote">’</term>
-    <term name="open-inner-quote">'</term>
-    <term name="close-inner-quote">'</term>
+    <term name="open-quote">«</term>
+    <term name="close-quote">»</term>
+    <term name="open-inner-quote">“</term>
+    <term name="close-inner-quote">”</term>
     <term name="page-range-delimiter">–</term>
     <term name="colon">:</term>
     <term name="comma">,</term>
@@ -200,24 +203,24 @@
 
     <!-- LONG LOCATOR FORMS -->
     <term name="act">
-      <single>act</single>
-      <multiple>acts</multiple>
+      <single>πράξη</single>
+      <multiple>πράξεις</multiple>
     </term>
     <term name="appendix">
-      <single>appendix</single>
-      <multiple>appendices</multiple>
+      <single>παράρτημα</single>
+      <multiple>παραρτήματα</multiple>
     </term>
     <term name="article-locator">
-      <single>article</single>
-      <multiple>articles</multiple>
+      <single>άρθρο</single>
+      <multiple>άρθρα</multiple>
     </term>
     <term name="book">
       <single>βιβλίο</single>
       <multiple>βιβλία</multiple>
     </term>
     <term name="canon">
-      <single>canon</single>
-      <multiple>canons</multiple>
+      <single>κανόνας</single>
+      <multiple>κανόνες</multiple>
     </term>
     <term name="chapter">
       <single>κεφάλαιο</single>
@@ -232,16 +235,16 @@
       <multiple>locations</multiple>
     </term>
     <term name="equation">
-      <single>equation</single>
-      <multiple>equations</multiple>
+      <single>εξίσωση</single>
+      <multiple>εξισώσεις</multiple>
     </term>
     <term name="figure">
       <single>εικόνα</single>
       <multiple>εικόνες</multiple>
     </term>
     <term name="folio">
-      <single>φάκελος</single>
-      <multiple>φάκελοι</multiple>
+      <single>φύλλο</single>
+      <multiple>φύλλα</multiple>
     </term>
     <term name="issue">
       <single>τεύχος</single>
@@ -272,12 +275,12 @@
       <multiple>μέρη</multiple>
     </term>
     <term name="rule">
-      <single>rule</single>
-      <multiple>rules</multiple>
+      <single>κανόνας</single>
+      <multiple>κανόνες</multiple>
     </term>
     <term name="scene">
-      <single>scene</single>
-      <multiple>scenes</multiple>
+      <single>σκηνή</single>
+      <multiple>σκηνές</multiple>
     </term>
     <term name="section">
       <single>τμήμα</single>
@@ -288,20 +291,20 @@
       <multiple>λήμματα</multiple>
     </term>
     <term name="supplement">
-      <single>supplement</single>
-      <multiple>supplements</multiple>
+      <single>συμπλήρωμα</single>
+      <multiple>συμπληρώματα</multiple>
     </term>
     <term name="table">
-      <single>table</single>
-      <multiple>tables</multiple>
+      <single>πίνακας</single>
+      <multiple>πίνακες</multiple>
     </term>
     <term name="timestamp"> <!-- generally blank -->
       <single/>
       <multiple/>
     </term>
     <term name="title-locator">
-      <single>title</single>
-      <multiple>titles</multiple>
+      <single>τίτλος</single>
+      <multiple>τίτλοι</multiple>
     </term>
     <term name="verse">
       <single>στίχος</single>
@@ -314,12 +317,12 @@
 
     <!-- SHORT LOCATOR FORMS -->
     <term name="appendix" form="short">
-      <single>app.</single>
-      <multiple>apps.</multiple>
+      <single>παραρτ.</single>
+      <multiple>παραρτ.</multiple>
     </term>
     <term name="article-locator" form="short">
-      <single>art.</single>
-      <multiple>arts.</multiple>
+      <single>άρθρ.</single>
+      <multiple>άρθρ.</multiple>
     </term>
     <term name="book" form="short">βιβ.</term>
     <term name="chapter" form="short">κεφ.</term>
@@ -329,11 +332,11 @@
       <multiple>locs.</multiple>
     </term>
     <term name="equation" form="short">
-      <single>eq.</single>
-      <multiple>eqs.</multiple>
+      <single>εξίσωση</single>
+      <multiple>εξισώσεις</multiple>
     </term>
     <term name="figure" form="short">εικ.</term>
-    <term name="folio" form="short">φάκ</term>
+    <term name="folio" form="short">φ.</term>
     <term name="issue" form="short">τχ.</term>
     <term name="line" form="short">γρ.</term>
     <term name="note" form="short">σημ.</term>
@@ -345,12 +348,12 @@
     <term name="paragraph" form="short">παρ.</term>
     <term name="part" form="short">μέρ.</term>
     <term name="rule" form="short">
-      <single>r.</single>
-      <multiple>rr.</multiple>
+      <single>κανόνας</single>
+      <multiple>κανόνες</multiple>
     </term>
     <term name="scene" form="short">
-      <single>sc.</single>
-      <multiple>scs.</multiple>
+      <single>σκηνή</single>
+      <multiple>σκηνές</multiple>
     </term>
     <term name="section" form="short">τμ.</term>
     <term name="sub-verbo" form="short">
@@ -358,20 +361,20 @@
       <multiple>λήμ.</multiple>
     </term>
     <term name="supplement" form="short">
-      <single>supp.</single>
-      <multiple>supps.</multiple>
+      <single>συμπλήρωμα</single>
+      <multiple>συμπληρώματα</multiple>
     </term>
     <term name="table" form="short">
-      <single>tbl.</single>
-      <multiple>tbls.</multiple>
+      <single>πίν.</single>
+      <multiple>πίν.</multiple>
     </term>
     <term name="timestamp" form="short"> <!-- generally blank -->
       <single/>
       <multiple/>
     </term>
     <term name="title-locator" form="short">
-      <single>tit.</single>
-      <multiple>tits.</multiple>
+      <single>τίτλος</single>
+      <multiple>τίτλοι</multiple>
     </term>
     <term name="verse" form="short">
       <single>στ.</single>
@@ -394,16 +397,16 @@
 
     <!-- LONG NUMBER VARIABLE FORMS -->
     <term name="chapter-number">
-      <single>chapter</single>
-      <multiple>chapters</multiple>
+      <single>κεφάλαιο</single>
+      <multiple>κεφάλαια</multiple>
     </term>
     <term name="citation-number">
-      <single>citation</single>
-      <multiple>citations</multiple>
+      <single>παραπομπή</single>
+      <multiple>παραπομπές</multiple>
     </term>
     <term name="collection-number">
-      <single>τεύχος</single>
-      <multiple>τεύχη</multiple>
+      <single>αριθμός</single>
+      <multiple>αριθμοί</multiple>
     </term>
     <term name="edition" gender="feminine">
       <single>έκδοση</single>
@@ -414,87 +417,87 @@
       <multiple>σημειώσεις</multiple>
     </term>
     <term name="number">
-      <single>number</single>
-      <multiple>numbers</multiple>
+      <single>αριθμός</single>
+      <multiple>αριθμοί</multiple>
     </term>
     <term name="number-of-pages">
       <single>σελίδα</single>
       <multiple>σελίδες</multiple>
     </term>
     <term name="number-of-volumes">
-      <single>volume</single>
-      <multiple>volumes</multiple>
+      <single>τόμος</single>
+      <multiple>τόμοι</multiple>
     </term>
     <term name="page-first">
-      <single>page</single>
-      <multiple>pages</multiple>
+      <single>σελίδα</single>
+      <multiple>σελίδες</multiple>
     </term>
     <term name="printing">
-      <single>printing</single>
-      <multiple>printings</multiple>
+      <single>ανατύπωση</single>
+      <multiple>ανατυπώσεις</multiple>
     </term>
     <term name="version">εκδοχή</term>
 
     <!-- SHORT NUMBER VARIABLE FORMS -->
     <term name="chapter-number" form="short">
-      <single>chap.</single>
-      <multiple>chaps.</multiple>
+      <single>κεφ.</single>
+      <multiple>κεφ.</multiple>
     </term>
     <term name="citation-number" form="short">
-      <single>cit.</single>
-      <multiple>cits.</multiple>
+      <single>παραπομπή</single>
+      <multiple>παραπομπές</multiple>
     </term>
-    <term name="collection-number" form="short">τχ.</term>
+    <term name="collection-number" form="short">αρ.</term>
     <term name="edition" form="short">έκδ.</term>
     <term name="first-reference-note-number" form="short">σημ.</term>
     <term name="number" form="short">
-      <single>no.</single>
-      <multiple>nos.</multiple>
+      <single>αρ.</single>
+      <multiple>αρ.</multiple>
     </term>
     <term name="number-of-pages" form="short">
       <single>σ.</single>
       <multiple>σσ.</multiple>
     </term>
     <term name="number-of-volumes" form="short">
-      <single>vol.</single>
-      <multiple>vols.</multiple>
+      <single>τόμ.</single>
+      <multiple>τόμ.</multiple>
     </term>
     <term name="page-first" form="short">
-      <single>p.</single>
-      <multiple>pp.</multiple>
+      <single>σελ.</single>
+      <multiple>σελ.</multiple>
     </term>
     <term name="printing" form="short">
-      <single>print.</single>
-      <multiple>prints.</multiple>
+      <single>ανατ.</single>
+      <multiple>ανατ.</multiple>
     </term>
 
     <!-- LONG ROLE FORMS -->
     <term name="author"/> <!-- generally blank -->
     <term name="chair">
-      <single>chair</single>
-      <multiple>chairs</multiple>
+      <single>πρόεδρος</single>
+      <multiple>πρόεδροι</multiple>
     </term>
     <term name="collection-editor">
-      <single>ed.</single>
-      <multiple>eds.</multiple>
+      <single>διευθυντής σειράς</single>
+      <multiple>διευθυντές σειράς</multiple>
     </term>
     <term name="compiler">
-      <single>compiler</single>
-      <multiple>compilers</multiple>
+      <single>συμπιλητής</single>
+      <multiple>συμπιλητές</multiple>
     </term>
     <term name="composer"/> <!-- generally blank -->
     <term name="container-author"/> <!-- generally blank -->
     <term name="contributor">
-      <single>contributor</single>
-      <multiple>contributors</multiple>
+      <single>συνεργάτης</single>
+      <multiple>συνεργάτες</multiple>
     </term>
     <term name="curator">
-      <single>curator</single>
-      <multiple>curators</multiple>
+      <single>επιμελητής έκθεσης</single>
+      <multiple>επιμελητές έκθεσης</multiple>
     </term>
     <term name="director">
-      <single>Διευθυντής</single>
-      <multiple>Διευθυντές</multiple>
+      <single>σκηνοθέτης</single>
+      <multiple>σκηνοθέτες</multiple>
     </term>
     <term name="editor">
       <single>επιμελητής</single>
@@ -509,20 +512,20 @@
       <multiple>μεταφραστές και επιμελητές</multiple>
     </term>
     <term name="editorial-director">
-      <single>διευθυντής σειράς</single>
-      <multiple>διευθυντές σειράς</multiple>
+      <single>διευθυντής έκδοσης</single>
+      <multiple>διευθυντές έκδοσης</multiple>
     </term>
     <term name="executive-producer">
-      <single>executive producer</single>
-      <multiple>executive producers</multiple>
+      <single>εκτελεστικός παραγωγός</single>
+      <multiple>εκτελεστικοί παραγωγοί</multiple>
     </term>
     <term name="guest">
-      <single>guest</single>
-      <multiple>guests</multiple>
+      <single>καλεσμένος</single>
+      <multiple>καλεσμένοι</multiple>
     </term>
     <term name="host">
-      <single>host</single>
-      <multiple>hosts</multiple>
+      <single>παρουσιαστής</single>
+      <multiple>παρουσιαστές</multiple>
     </term>
     <term name="illustrator">
       <single>εικονογράφος</single>
@@ -530,31 +533,31 @@
     </term>
     <term name="interviewer"/> <!-- generally blank -->
     <term name="narrator">
-      <single>narrator</single>
-      <multiple>narrators</multiple>
+      <single>αφηγητής</single>
+      <multiple>αφηγητές</multiple>
     </term>
     <term name="organizer">
-      <single>organizer</single>
-      <multiple>organizers</multiple>
+      <single>διοργανωτής</single>
+      <multiple>διοργανωτές</multiple>
     </term>
     <term name="original-author"/> <!-- generally blank -->
     <term name="performer">
-      <single>performer</single>
-      <multiple>performers</multiple>
+      <single>ερμηνευτής</single>
+      <multiple>ερμηνευτές</multiple>
     </term>
     <term name="producer">
-      <single>producer</single>
-      <multiple>producers</multiple>
+      <single>παραγωγός</single>
+      <multiple>παραγωγοί</multiple>
     </term>
     <term name="recipient"/> <!-- generally blank -->
     <term name="reviewed-author"/> <!-- generally blank -->
     <term name="script-writer">
-      <single>writer</single>
-      <multiple>writers</multiple>
+      <single>σεναριογράφος</single>
+      <multiple>σεναριογράφοι</multiple>
     </term>
     <term name="series-creator">
-      <single>series creator</single>
-      <multiple>series creators</multiple>
+      <single>δημιουργός σειράς</single>
+      <multiple>δημιουργοί σειράς</multiple>
     </term>
     <term name="translator">
       <single>μεταφραστής</single>
@@ -562,21 +565,25 @@
     </term>
 
     <!-- SHORT ROLE FORMS -->
+    <term name="collection-editor" form="short">
+      <single>δ/ντής σειράς</single>
+      <multiple>δ/ντές σειράς</multiple>
+    </term>
     <term name="compiler" form="short">
-      <single>comp.</single>
-      <multiple>comps.</multiple>
+      <single>συμπιλητής</single>
+      <multiple>συμπιλητές</multiple>
     </term>
     <term name="contributor" form="short">
-      <single>contrib.</single>
-      <multiple>contribs.</multiple>
+      <single>συνεργάτης</single>
+      <multiple>συνεργάτες</multiple>
     </term>
     <term name="curator" form="short">
-      <single>cur.</single>
-      <multiple>curs.</multiple>
+      <single>επιμελητής έκθεσης</single>
+      <multiple>επιμελητές έκθεσης</multiple>
     </term>
     <term name="director" form="short">
-      <single>δ/ντης.</single>
-      <multiple>δ/ντές.</multiple>
+      <single>σκηνοθέτης</single>
+      <multiple>σκηνοθέτες</multiple>
     </term>
     <term name="editor" form="short">
       <single>επιμ.</single>
@@ -591,40 +598,40 @@
       <multiple>μτφ. και επιμ.</multiple>
     </term>
     <term name="editorial-director" form="short">
-      <single>δ/ντής σειράς</single>
-      <multiple>δ/ντές σειρας</multiple>
+      <single>δ/ντής έκδοσης</single>
+      <multiple>δ/ντές έκδοσης</multiple>
     </term>
     <term name="executive-producer" form="short">
-      <single>exec. prod.</single>
-      <multiple>exec. prods.</multiple>
+      <single>εκτελεστικός παραγωγός</single>
+      <multiple>εκτελεστικοί παραγωγοί</multiple>
     </term>
     <term name="illustrator" form="short">
       <single>εικ.</single>
-      <multiple>εικ..</multiple>
+      <multiple>εικ.</multiple>
     </term>
     <term name="narrator" form="short">
-      <single>narr.</single>
-      <multiple>narrs.</multiple>
+      <single>αφηγητής</single>
+      <multiple>αφηγητές</multiple>
     </term>
     <term name="organizer" form="short">
-      <single>org.</single>
-      <multiple>orgs.</multiple>
+      <single>διοργανωτής</single>
+      <multiple>διοργανωτές</multiple>
     </term>
     <term name="performer" form="short">
-      <single>perf.</single>
-      <multiple>perfs.</multiple>
+      <single>ερμηνευτής</single>
+      <multiple>ερμηνευτές</multiple>
     </term>
     <term name="producer" form="short">
-      <single>prod.</single>
-      <multiple>prods.</multiple>
+      <single>παραγωγός</single>
+      <multiple>παραγωγοί</multiple>
     </term>
     <term name="script-writer" form="short">
-      <single>writ.</single>
-      <multiple>writs.</multiple>
+      <single>σεναριογράφος</single>
+      <multiple>σεναριογράφοι</multiple>
     </term>
     <term name="series-creator" form="short">
-      <single>cre.</single>
-      <multiple>cres.</multiple>
+      <single>δημιουργός σειράς</single>
+      <multiple>δημιουργοί σειράς</multiple>
     </term>
     <term name="translator" form="short">
       <single>μτφ.</single>
@@ -632,52 +639,52 @@
     </term>
 
     <!-- VERB ROLE FORMS -->
-    <term name="chair" form="verb">chaired by</term>
-    <term name="collection-editor" form="verb">edited by</term>
-    <term name="compiler" form="verb">compiled by</term>
+    <term name="chair" form="verb">προεδρία</term>
+    <term name="collection-editor" form="verb">διεύθυνση σειράς</term>
+    <term name="compiler" form="verb">συμπίληση</term>
     <term name="container-author" form="verb">στον συλλ. τόμο</term>
-    <term name="contributor" form="verb">with</term>
-    <term name="curator" form="verb">curated by</term>
-    <term name="director" form="verb">διεύθυνση</term>
+    <term name="contributor" form="verb">συνεργασία</term>
+    <term name="curator" form="verb">επιμέλεια έκθεσης</term>
+    <term name="director" form="verb">σκηνοθεσία</term>
     <term name="editor" form="verb">επιμέλεια</term>
     <term name="editor-translator" form="verb">μετάφραση και επιμέλεια</term>
     <term name="editortranslator" form="verb">μετάφραση και επιμέλεια</term>
-    <term name="editorial-director" form="verb">διεύθυνση σειράς</term>
-    <term name="executive-producer" form="verb">executive produced by</term>
-    <term name="guest" form="verb">with guest</term>
-    <term name="host" form="verb">hosted by</term>
+    <term name="editorial-director" form="verb">διεύθυνση έκδοσης</term>
+    <term name="executive-producer" form="verb">εκτελεστική παραγωγή</term>
+    <term name="guest" form="verb">συμμετοχή</term>
+    <term name="host" form="verb">παρουσίαση</term>
     <term name="illustrator" form="verb">εικονογράφηση:</term>
     <term name="interviewer" form="verb">συνέντευξη</term>
-    <term name="narrator" form="verb">narrated by</term>
-    <term name="organizer" form="verb">organized by</term>
-    <term name="performer" form="verb">performed by</term>
-    <term name="producer" form="verb">produced by</term>
+    <term name="narrator" form="verb">αφήγηση</term>
+    <term name="organizer" form="verb">διοργάνωση</term>
+    <term name="performer" form="verb">ερμηνεία</term>
+    <term name="producer" form="verb">παραγωγή</term>
     <term name="recipient" form="verb">παραλήπτης</term>
     <term name="reviewed-author" form="verb">συγγραφέας:</term>
-    <term name="script-writer" form="verb">written by</term>
-    <term name="series-creator" form="verb">created by</term>
+    <term name="script-writer" form="verb">σενάριο</term>
+    <term name="series-creator" form="verb">δημιουργία σειράς</term>
     <term name="translator" form="verb">μετάφραση</term>
 
     <!-- SHORT VERB ROLE FORMS -->
-    <term name="collection-editor" form="verb-short">ed. by</term>
-    <term name="compiler" form="verb-short">comp. by</term>
-    <term name="contributor" form="verb-short">w.</term>
-    <term name="curator" form="verb-short">cur. by</term>
-    <term name="director" form="verb-short">διευθ.</term>
+    <term name="collection-editor" form="verb-short">δ/νση σειράς</term>
+    <term name="compiler" form="verb-short">συμπίληση</term>
+    <term name="contributor" form="verb-short">συνεργασία</term>
+    <term name="curator" form="verb-short">επιμέλεια έκθεσης</term>
+    <term name="director" form="verb-short">σκηνοθεσία</term>
     <term name="editor" form="verb-short">επιμέλ.</term>
     <term name="editor-translator" form="verb-short">μετάφρ. και επιμέλ.</term>
     <term name="editortranslator" form="verb-short">μετάφρ. και επιμέλ.</term>
-    <term name="editorial-director" form="verb-short">δ/νση σειράς</term>
-    <term name="executive-producer" form="verb-short">exec. prod. by</term>
-    <term name="guest" form="verb-short">w. guest</term>
-    <term name="host" form="verb-short">hosted by</term>
+    <term name="editorial-director" form="verb-short">δ/νση έκδοσης</term>
+    <term name="executive-producer" form="verb-short">εκτελεστική παραγωγή</term>
+    <term name="guest" form="verb-short">συμμετοχή</term>
+    <term name="host" form="verb-short">παρουσίαση</term>
     <term name="illustrator" form="verb-short">εικον.</term>
-    <term name="narrator" form="verb-short">narr. by</term>
-    <term name="organizer" form="verb-short">org. by</term>
-    <term name="performer" form="verb-short">perf. by</term>
-    <term name="producer" form="verb-short">prod. by</term>
-    <term name="script-writer" form="verb-short">writ. by</term>
-    <term name="series-creator" form="verb-short">cre. by</term>
+    <term name="narrator" form="verb-short">αφήγηση</term>
+    <term name="organizer" form="verb-short">διοργάνωση</term>
+    <term name="performer" form="verb-short">ερμηνεία</term>
+    <term name="producer" form="verb-short">παραγωγή</term>
+    <term name="script-writer" form="verb-short">σενάριο</term>
+    <term name="series-creator" form="verb-short">δημιουργία σειράς</term>
     <term name="translator" form="verb-short">μετάφρ.</term>
 
     <!-- LONG MONTH FORMS -->
