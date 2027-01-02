@@ -27,6 +27,12 @@
 * Update translations:
   * `ja-JP` (#6705).
   * `pt-BR` (#6711).
+* Use CSS styling for spelling and linter diagnostics. Users can customize the color
+  of the underlines via the `--zettlr-editor-error-color`,
+  `--zettlr-editor-warning-color`, `--zettlr-editor-info-color`, and
+  `--zettlr-editor-hint-color` CSS variables, which accept a CSS color value. The
+  styling of the underline can be customized via `--zettlr-editor-lint-decoration`,
+  which accepts a `text-decoration` value (#6640).
 
 ## Under the Hood
 
