@@ -112,7 +112,11 @@ onMounted(() => {
 })
 
 function searchAndClose (tagName: string): void {
-  emit('search-tag', `#${tagName}`)
+  // Tags from the YAML frontmatter can contain spaces, which the search would
+  // split into several terms, so search for these as an exact phrase. A tag
+  // that contains a quote itself would end that phrase early and stays as is.
+  const asPhrase = tagName.includes(' ') && !tagName.includes('"')
+  emit('search-tag', asPhrase ? `"#${tagName}"` : `#${tagName}`)
   emit('close')
 }
 </script>
