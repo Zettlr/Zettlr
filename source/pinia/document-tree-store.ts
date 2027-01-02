@@ -238,6 +238,10 @@ export const useDocumentTreeStore = defineStore('document-tree', () => {
               break
           }
 
+          if (paneData.value.every(pane => pane.openFiles.length === 0)) {
+            windowStateStore.activeDocumentInfo = undefined
+          }
+
           // NOTE: We must ensure the paneData is correct before we potentially
           // set the leaf IDs
           if (event === DP_EVENTS.ACTIVE_FILE) {

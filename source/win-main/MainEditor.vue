@@ -471,7 +471,7 @@ async function getEditorFor (doc: string): Promise<MarkdownEditor> {
 
   // Update the document info on corresponding events
   editor.on('loaded', () => {
-    if (currentEditor === editor) {
+    if (currentEditor === editor && mainEditorWrapper.value !== null) {
       windowStateStore.activeDocumentInfo = currentEditor.documentInfo
       windowStateStore.tableOfContents = currentEditor.tableOfContents
     }
