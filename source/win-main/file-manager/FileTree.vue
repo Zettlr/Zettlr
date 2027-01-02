@@ -381,6 +381,18 @@ function collapseAll (collapseRoots: boolean): void {
   }
 }
 
+/**
+ * Recursively expands all workspace directories
+ * and their subdirectories.
+ */
+function expandAll (): void {
+  const directories = [...workspaceStore.descriptorMap.values()]
+    .filter(d => d.type === 'directory')
+    .map(d => d.path)
+
+  windowStateStore.uncollapsedDirectories = [...new Set(directories)]
+}
+
 // Context menu for the `Workspaces` header
 function workspaceRootContextMenu (event: MouseEvent): void {
   const twoStep = configStore.config.fileManager.twoStepCollapseWorkspaces
@@ -395,6 +407,11 @@ function workspaceRootContextMenu (event: MouseEvent): void {
       label: collapseRoots ? trans('Collapse workspaces') : trans('Collapse subfolders'),
       type: 'normal',
       action () { collapseAll(collapseRoots) }
+    },
+    {
+      label: trans('Expand workspaces'),
+      type: 'normal',
+      action () { expandAll() }
     },
     {
       label: trans('Sort workspaces…'),
